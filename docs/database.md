@@ -1,145 +1,143 @@
-# Database Schema & Persistence Architecture — HUST Nihongo
+# Thiết Kế Cơ Sở Dữ Liệu — HUST Nihongo
 
-This document describes the complete relational database design verified directly from `server/db/schema.sql`, `server/db/database.ts`, and `server/db/seeds.ts`.
+Tài liệu này mô tả đầy đủ kiến trúc cơ sở dữ liệu quan hệ của **HUST Nihongo**, đối chiếu 100% với `server/db/schema.sql`, `server/db/database.ts` và `server/db/seeds.ts`.
 
 ---
 
-## 1. Engine & Runtime Configuration
+## 1. Hệ quản trị & Cấu hình Vận hành
 
-- **Engine:** SQLite 3 via Node.js built-in `node:sqlite` (`DatabaseSync` — zero external C++ build toolchain).
-- **Default File:** `./hust_nihongo.db` (overridable via `DB_PATH`; automated tests run against `:memory:`).
-- **Active Pragmas (`server/db/database.ts`):**
+- **Hệ quản trị:** SQLite 3 qua module tích hợp `node:sqlite` (`DatabaseSync` — không cần biên dịch native addon C++).
+- **Tệp dữ liệu mặc định:** `./hust_nihongo.db` (tùy biến qua biến `DB_PATH`; bộ kiểm thử tự động chạy trên `:memory:`).
+- **Các PRAGMA bắt buộc (`server/db/database.ts`):**
   - `PRAGMA foreign_keys = ON;`
-  - `PRAGMA journal_mode = WAL;` (enabled for file-backed DBs)
+  - `PRAGMA journal_mode = WAL;` (bật với cơ sở dữ liệu dạng tệp)
   - `PRAGMA busy_timeout = 5000;`
-- **Transactions:** `db.transaction(cb)` opens `BEGIN IMMEDIATE TRANSACTION;` at top level and uses named `SAVEPOINT sp_<depth>` for nested calls, guaranteeing atomic updates on Streak calculations, Coin Shop purchases, and Milestone claims.
-- **Schema Totals:** **47 tables** and **17 secondary indexes** in `server/db/schema.sql`, plus **57 idempotent `ALTER TABLE` column migrations** and 2 legacy `CHECK`-constraint rebuild migrations in `server/db/database.ts`.
+- **Cơ chế giao dịch:** `db.transaction(cb)` mở `BEGIN IMMEDIATE TRANSACTION;` ở tầng ngoài cùng và tự dùng `SAVEPOINT sp_<depth>` cho giao dịch lồng nhau, đảm bảo tính nguyên tử khi tính Streak, trừ Coin mua vật phẩm hoặc nhận mốc thưởng.
+- **Quy mô lược đồ:** **47 bảng** và **17 chỉ mục phụ** trong `server/db/schema.sql`, kèm **57 migration cột tự động** và 2 migration nâng cấp ràng buộc `CHECK` cho cơ sở dữ liệu cũ trong `server/db/database.ts`.
 
 ---
 
-## 2. Core Entity-Relationship Diagram (ERD)
+## 2. Sơ đồ Thực thể – Quan hệ (ERD)
 
 ```mermaid
 erDiagram
-  users ||--|| user_profiles : "has profile"
-  users ||--o{ user_sessions : "owns devices"
-  users ||--o{ email_verifications : "verifies"
-  users ||--o{ password_reset_tokens : "resets"
-  users ||--|| user_streaks : "tracks streak"
-  users ||--o{ streak_days : "daily log"
-  users ||--o{ user_streak_milestones : "unlocks"
-  streak_milestones ||--o{ user_streak_milestones : "defines"
-  users ||--o{ reward_transactions : "ledger"
-  users ||--o{ vocabulary_progress : "SRS SM-2"
-  users ||--o{ user_mistakes : "mistake SRS"
-  users ||--o{ lesson_attempts : "attempts"
-  users ||--o{ lesson_completion_events : "validated completions"
-  users ||--o{ game_sessions : "plays"
-  game_definitions ||--o{ game_sessions : "defines 18 modes"
-  game_sessions ||--o{ game_answers : "per-question"
-  users ||--o{ mock_test_attempts : "takes exams"
-  mock_tests ||--o{ mock_test_attempts : "defines 10 sets"
+  users ||--|| user_profiles : "ho_so"
+  users ||--o{ user_sessions : "phien_dang_nhap"
+  users ||--o{ email_verifications : "xac_minh_email"
+  users ||--o{ password_reset_tokens : "dat_lai_mat_khau"
+  users ||--|| user_streaks : "trang_thai_streak"
+  users ||--o{ streak_days : "nhat_ky_ngay_hoc"
+  users ||--o{ user_streak_milestones : "moc_da_dat"
+  streak_milestones ||--o{ user_streak_milestones : "dinh_nghia_9_moc"
+  users ||--o{ reward_transactions : "so_cai_thuong"
+  users ||--o{ vocabulary_progress : "srs_tu_vung"
+  users ||--o{ user_mistakes : "so_loi_sm2"
+  users ||--o{ lesson_attempts : "luot_hoc"
+  users ||--o{ lesson_completion_events : "su_kien_hoan_thanh"
+  users ||--o{ game_sessions : "van_choi"
+  game_definitions ||--o{ game_sessions : "18_tro_choi"
+  game_sessions ||--o{ game_answers : "cau_tra_loi"
+  users ||--o{ mock_test_attempts : "luot_thi_thu"
+  mock_tests ||--o{ mock_test_attempts : "10_de_thi_thu"
 
-  jlpt_levels ||--o{ curriculum_units : "contains 87"
-  curriculum_units ||--o{ lessons : "contains 348"
-  jlpt_levels ||--o{ vocabulary_items : "5637 words"
-  jlpt_levels ||--o{ grammar_points : "554 patterns"
-  jlpt_levels ||--o{ kanji_items : "2330 kanji"
-  vocabulary_items ||--o{ vocabulary_progress : "tracked by"
+  jlpt_levels ||--o{ curriculum_units : "87_unit"
+  curriculum_units ||--o{ lessons : "348_bai_hoc"
+  jlpt_levels ||--o{ vocabulary_items : "5637_tu_vung"
+  jlpt_levels ||--o{ grammar_points : "554_ngu_phap"
+  jlpt_levels ||--o{ kanji_items : "2330_kanji"
+  vocabulary_items ||--o{ vocabulary_progress : "theo_doi_srs"
 
-  users ||--o{ custom_decks : "creates"
-  custom_decks ||--o{ custom_deck_cards : "contains"
-  study_clans ||--o{ study_clan_members : "members"
-  users ||--o{ study_clan_members : "joins"
-  classrooms ||--o{ classroom_assignments : "assigns"
+  users ||--o{ custom_decks : "bo_the_tu_tao"
+  custom_decks ||--o{ custom_deck_cards : "chua_the"
+  study_clans ||--o{ study_clan_members : "thanh_vien"
+  users ||--o{ study_clan_members : "tham_gia"
+  classrooms ||--o{ classroom_assignments : "giao_bai_tap"
 ```
 
 ---
 
-## 3. Complete Table Catalog (47 Tables)
+## 3. Danh mục Đầy đủ 47 Bảng Dữ liệu
 
-### 3.1. Identity, Auth & Preferences (7 Tables)
+### 3.1. Định danh, Xác thực & Cài đặt (7 Bảng)
 
-| Table | Primary Key | Key Columns & Constraints | Purpose |
+| Tên bảng | Khóa chính | Cột & Ràng buộc trọng yếu | Mục đích |
 | --- | --- | --- | --- |
-| `users` | `id TEXT` | `email UNIQUE`, `password_hash`, `role IN ('user','admin')`, `is_verified`, `profile_completed`, `status IN ('pending','active','suspended','deleted')` | Core account record (soft-status + bcryptjs cost 10 password hash). |
-| `user_profiles` | `id TEXT` | `user_id UNIQUE FK->users`, `current_level`, `target_level`, `timezone`, `timezone_updated_at`, `xp`, `coins`, `learning_level`, `total_study_minutes`, `words_learned`, `words_mastered`, `lessons_completed` | Learner stats, goals, avatar URL, and timezone cooldown tracking. |
-| `user_sessions` | `id TEXT` | `user_id FK->users`, `refresh_token` (SHA-256 hash), `device_info`, `ip_address`, `expires_at`, `revoked_at` | Multi-device session registry & refresh token rotation / reuse detection. |
-| `email_verifications` | `id TEXT` | `user_id FK->users`, `email`, `code_hash` (SHA-256), `expires_at`, `attempts`, `verified_at` | Email verification codes (max 5 failed attempts). |
-| `password_reset_tokens` | `id TEXT` | `user_id FK->users`, `token` (SHA-256), `expires_at`, `is_used` | Single-use password reset tokens. |
-| `user_settings` | `id TEXT` | `user_id UNIQUE FK->users`, `streak_reminder_enabled`, `reminder_time`, `quiet_hours_start/end`, `reduce_motion`, `haptic_enabled`, `show_romaji` | Accessibility, motion, and reminder preferences. |
-| `notifications` | `id TEXT` | `user_id FK->users`, `type IN ('streak','milestone','reward','lesson','review','security','system')`, `is_read` | In-app notification feed. |
+| `users` | `id TEXT` | `email UNIQUE`, `password_hash`, `role IN ('user','admin')`, `is_verified`, `profile_completed`, `status IN ('pending','active','suspended','deleted')` | Thông tin tài khoản cốt lõi (mật khẩu băm `bcryptjs` cost 10). |
+| `user_profiles` | `id TEXT` | `user_id UNIQUE FK->users`, `current_level`, `target_level`, `timezone`, `timezone_updated_at`, `xp`, `coins`, `learning_level`, `total_study_minutes`, `words_learned`, `words_mastered`, `lessons_completed` | Chỉ số học tập, mục tiêu JLPT, ảnh đại diện và giới hạn đổi múi giờ 24h. |
+| `user_sessions` | `id TEXT` | `user_id FK->users`, `refresh_token` (SHA-256), `device_info`, `ip_address`, `expires_at`, `revoked_at` | Quản lý thiết bị đăng nhập, xoay vòng token & phát hiện dùng lại token. |
+| `email_verifications` | `id TEXT` | `user_id FK->users`, `email`, `code_hash` (SHA-256), `expires_at`, `attempts`, `verified_at` | Mã xác minh email (tối đa 5 lần nhập sai). |
+| `password_reset_tokens` | `id TEXT` | `user_id FK->users`, `token` (SHA-256), `expires_at`, `is_used` | Mã đặt lại mật khẩu dùng một lần. |
+| `user_settings` | `id TEXT` | `user_id UNIQUE FK->users`, `streak_reminder_enabled`, `reminder_time`, `quiet_hours_start/end`, `reduce_motion`, `haptic_enabled`, `show_romaji` | Cài đặt nhắc học, giờ yên lặng và trợ năng giao diện. |
+| `notifications` | `id TEXT` | `user_id FK->users`, `type IN ('streak','milestone','reward','lesson','review','security','system')`, `is_read` | Hộp thông báo trong ứng dụng. |
 
-### 3.2. JLPT N5–N1 Curriculum & Assessments (11 Tables)
+### 3.2. Giáo trình JLPT N5–N1 & Đánh giá (12 Bảng)
 
-| Table | Primary Key | Seeded Rows (Verified) | Purpose |
+| Tên bảng | Khóa chính | Dữ liệu Seed đã xác minh | Mục đích |
 | --- | --- | --- | --- |
-| `jlpt_levels` | `id TEXT` | `5` (`N5`–`N1`) | Level metadata, target vocab/kanji/grammar, learning outcomes JSON. |
-| `curriculum_units` | `id TEXT` | `87` (`25/25/15/12/10`) | Structured study units with dialogue JSON (552 turns) & attribution. |
-| `lessons` | `id TEXT` | `348` | 4 lessons/unit (`vocabulary`, `grammar`, `kanji`, `listening`, `reading`, `unit_test`), `min_pass_score`, `quiz_json`. |
-| `lesson_attempts` | `id TEXT` | runtime | Server-tracked lesson attempt lifecycle (`in_progress`, `completed`, `abandoned`). |
-| `lesson_completion_events` | `id TEXT` | runtime | Immutable validated lesson completions with `idempotency_key UNIQUE`, `local_date`, `timezone`. |
-| `vocabulary_items` | `id TEXT` | `5,637` | Kanji, Hiragana, Katakana, Furigana, Romaji, Vietnamese meaning, POS, examples, collocations. |
-| `vocabulary_progress` | `id TEXT` | runtime | Per-user SM-2 SRS state (`interval_days`, `repetition`, `ease_factor`, `due_date`, `status`, `is_favorite`, `personal_note`), `UNIQUE(user_id, vocabulary_id)`. |
-| `grammar_points` | `id TEXT` | `554` | Patterns, structure, Vietnamese explanation, similar patterns, common mistakes, quizzes. |
-| `kanji_items` | `id TEXT` | `2,330` (`220` N5) | Han-Viet, On/Kun, radicals, stroke count, compounds, N5 book unit/number/mnemonic/structure/pictogram fields. |
-| `skill_exercises` | `id TEXT` | `40` | Four-skills exercises (`listening`, `reading`, `writing`, `speaking`) across N5–N1. |
-| `mock_tests` & `mock_test_attempts` | `id TEXT` | `10` tests | 2 full JLPT mock sets per level N5–N1 + idempotent server-graded attempt history (`sections_json`, `score_estimated`). |
+| `jlpt_levels` | `id TEXT` | `5` (`N5`–`N1`) | Thông tin 5 cấp độ, mục tiêu từ/Kanji/ngữ pháp và chuẩn đầu ra JSON. |
+| `curriculum_units` | `id TEXT` | `87` (`25/25/15/12/10`) | 87 Unit học tập kèm hội thoại JSON (552 lượt) và nguồn biên soạn. |
+| `lessons` | `id TEXT` | `348` | 4 bài/Unit (`vocabulary`, `grammar`, `kanji`, `listening`, `reading`, `unit_test`), `min_pass_score`, `quiz_json`. |
+| `lesson_attempts` | `id TEXT` | dữ liệu học viên | Theo dõi vòng đời phiên làm bài (`in_progress`, `completed`, `abandoned`) chống gian lận. |
+| `lesson_completion_events` | `id TEXT` | dữ liệu học viên | Bản ghi hoàn thành hợp lệ bất biến có `idempotency_key UNIQUE`, `local_date`, `timezone`. |
+| `vocabulary_items` | `id TEXT` | `5.637` | Kanji, Hiragana, Katakana, Furigana, Romaji, nghĩa tiếng Việt, từ loại, ví dụ, cụm từ đi kèm. |
+| `vocabulary_progress` | `id TEXT` | dữ liệu học viên | Tiến độ SM-2 theo người dùng (`interval_days`, `repetition`, `ease_factor`, `due_date`, `status`, `is_favorite`, `personal_note`), `UNIQUE(user_id, vocabulary_id)`. |
+| `grammar_points` | `id TEXT` | `554` | Mẫu câu, cấu trúc, giải thích tiếng Việt, mẫu dễ nhầm, lỗi thường gặp và bài tập. |
+| `kanji_items` | `id TEXT` | `2.330` (`220` N5) | Hán Việt, On/Kun, bộ thủ, số nét, từ ghép, kèm các trường sách N5 (`mnemonic_vi`, `structure_type`, `components_json`, `book_unit`, `book_number`, `pictogram_key`). |
+| `skill_exercises` | `id TEXT` | `40` | Bài luyện 4 kỹ năng (`listening`, `reading`, `writing`, `speaking`) trải đều N5–N1. |
+| `mock_tests` | `id TEXT` | `10` | 2 bộ đề thi thử chuẩn cấu trúc cho mỗi cấp độ N5–N1. |
+| `mock_test_attempts` | `id TEXT` | dữ liệu học viên | Lịch sử thi thử chấm điểm phía server (`sections_json`, `score_estimated`, `idempotency_key UNIQUE`). |
 
-*(Note: `mock_tests` and `mock_test_attempts` are counted as 2 distinct tables, making 12 tables in this group alongside the 10 above — total across all groups = 47.)*
+### 3.3. Daily Streak, Gamification, Phần thưởng & Lịch sử (12 Bảng)
 
-### 3.3. Daily Streak, Gamification, Rewards & History (11 Tables)
-
-| Table | Primary Key | Key Constraints / Seeded Rows | Purpose |
+| Tên bảng | Khóa chính | Ràng buộc / Số lượng Seed | Mục đích |
 | --- | --- | --- | --- |
-| `user_streaks` | `id TEXT` | `user_id UNIQUE FK->users`, `current_streak`, `longest_streak`, `total_study_days`, `last_active_date`, `streak_freezes_left` | Authoritative learner streak state. |
-| `streak_days` | `id TEXT` | `UNIQUE(user_id, local_date)`, `completed_lessons_count`, `study_minutes`, `xp_earned`, `is_valid_study_day`, `is_frozen` | Calendar heatmap day-by-day record. |
-| `streak_milestones` | `id TEXT` | `9` rows (`1, 3, 7, 14, 30, 60, 100, 180, 365` days) | Milestone reward definitions (XP, Coins, bonus freeze config). |
-| `user_streak_milestones` | `id TEXT` | `UNIQUE(user_id, milestone_id)`, `reward_status IN ('pending','claimed')` | Single-claim milestone tracking per user. |
-| `reward_transactions` | `id TEXT` | `reward_type IN ('xp','coins','badge','freeze')`, `reward_source` | Append-only XP/Coin/Freeze reward ledger. |
-| `game_definitions` | `id TEXT` | `18` rows (`counts_for_streak = 0`) | 18 official interactive game configurations. |
-| `game_sessions` | `id TEXT` | `idempotency_key UNIQUE`, `questions_json`, `mistakes_json` | Server-managed game session records. |
-| `game_answers` | `id TEXT` | `UNIQUE(session_id, question_id)` | Per-question server answer verification. |
-| `achievements` | `id TEXT` | `12` rows | Achievement badge definitions. |
-| `user_achievements` | `id TEXT` | `UNIQUE(user_id, achievement_id)` | Per-user achievement unlock progress. |
-| `learning_plans` & `study_sessions` | `id TEXT` | `user_id UNIQUE` (`learning_plans`) | Personal study goal plans and unified activity log (`lesson`, `vocab`, `grammar`, `kanji`, `game`, `mock_test`, `review`, `skill`). |
+| `user_streaks` | `id TEXT` | `user_id UNIQUE FK->users`, `current_streak`, `longest_streak`, `total_study_days`, `last_active_date`, `streak_freezes_left` | Trạng thái chuỗi ngày học chính thức của học viên. |
+| `streak_days` | `id TEXT` | `UNIQUE(user_id, local_date)`, `completed_lessons_count`, `study_minutes`, `xp_earned`, `is_valid_study_day`, `is_frozen` | Dữ liệu từng ngày hiển thị trên Lịch Heatmap. |
+| `streak_milestones` | `id TEXT` | `9` dòng (`1, 3, 7, 14, 30, 60, 100, 180, 365` ngày) | Cấu hình phần thưởng XP, Coin và Freeze thưởng theo mốc. |
+| `user_streak_milestones` | `id TEXT` | `UNIQUE(user_id, milestone_id)`, `reward_status IN ('pending','claimed')` | Đảm bảo mỗi mốc chỉ nhận thưởng 1 lần duy nhất. |
+| `reward_transactions` | `id TEXT` | `reward_type IN ('xp','coins','badge','freeze')`, `reward_source` | Sổ cái lịch sử cộng/trừ XP, Coin và Streak Freeze. |
+| `game_definitions` | `id TEXT` | `18` dòng (`counts_for_streak = 0`) | Khai báo 18 chế độ trò chơi chính thức. |
+| `game_sessions` | `id TEXT` | `idempotency_key UNIQUE`, `questions_json`, `mistakes_json` | Phiên chơi được quản lý và chấm điểm phía máy chủ. |
+| `game_answers` | `id TEXT` | `UNIQUE(session_id, question_id)` | Xác thực từng câu trả lời trong ván chơi. |
+| `achievements` | `id TEXT` | `12` dòng | Danh mục 12 huy hiệu thành tựu. |
+| `user_achievements` | `id TEXT` | `UNIQUE(user_id, achievement_id)` | Tiến độ và thời điểm mở khóa huy hiệu từng học viên. |
+| `learning_plans` | `id TEXT` | `user_id UNIQUE FK->users` | Kế hoạch học tập cá nhân (mục tiêu ngày thi, phút học/ngày). |
+| `study_sessions` | `id TEXT` | `activity_type IN ('lesson','vocab','grammar','kanji','game','mock_test','review','skill')` | Nhật ký hoạt động học tập hợp nhất. |
 
-### 3.4. Admin Governance (1 Table)
+### 3.4. Quản trị & Kiểm toán (1 Bảng)
 
-| Table | Primary Key | Key Constraints | Purpose |
+| Tên bảng | Khóa chính | Ràng buộc chính | Mục đích |
 | --- | --- | --- | --- |
-| `admin_audit_logs` | `id TEXT` | `admin_user_id FK->users ON DELETE SET NULL`, `action`, `target_type`, `target_id`, `reason`, `details_json` | Immutable administrative action audit trail (user status, milestones, CMS CRUD, classrooms, assignments, video uploads). |
+| `admin_audit_logs` | `id TEXT` | `admin_user_id FK->users ON DELETE SET NULL`, `action`, `target_type`, `target_id`, `reason`, `details_json` | Nhật ký kiểm toán bất biến cho mọi thao tác quản trị (khóa user, sửa mốc, CRUD học liệu, lớp học, giao bài tập, upload video). |
 
-### 3.5. HUST Nihongo 2.0 Advanced Modules (11 Tables)
+### 3.5. Phân hệ Nâng cao HUST Nihongo 2.0 (11 Bảng)
 
-| Table | Primary Key | Key Constraints | Purpose |
+| Tên bảng | Khóa chính | Ràng buộc chính | Mục đích |
 | --- | --- | --- | --- |
-| `user_mistakes` | `id TEXT` | `UNIQUE(user_id, item_type, item_key)`, SM-2 fields | Unified Smart Mistake Notebook across `vocab`, `kanji`, `grammar`, `speaking`, `conjugation`, `exam`. |
-| `placement_plans` | `user_id TEXT` | `FK->users` | Adaptive placement result + JLPT exam countdown date & daily KPI targets. |
-| `journal_entries` | `id TEXT` | `user_id FK->users`, `ai_score`, `errors_json` | Daily 3-sentence Japanese journal with AI corrections. |
-| `custom_decks` | `id TEXT` | `share_code UNIQUE`, `user_id` (`NULL` for 3 system starter decks), `is_public` | Shareable specialty decks & Anki CSV sets. |
-| `custom_deck_cards` | `id TEXT` | `deck_id FK->custom_decks CASCADE` | Cards inside each custom deck (capped at 500/deck). |
-| `study_clans` | `id TEXT` | `code UNIQUE`, `owner_id FK->users` | Study groups for collective Streak motivation. |
-| `study_clan_members` | `(clan_id, user_id)` | Composite PK, `role IN ('owner','member')` | Clan membership roster. |
-| `arena_matches` | `id TEXT` | `room_code UNIQUE`, `status IN ('waiting','active','completed')` | Live 1v1 Arena match history & weekly league scoring. |
-| `classrooms` | `id TEXT` | `code UNIQUE`, `teacher_id FK->users` | Admin/teacher managed Japanese classrooms. |
-| `classroom_assignments` | `id TEXT` | `classroom_id FK->classrooms CASCADE` | Unit homework assignments linked to classrooms. |
-| `uploaded_kaiwa_videos` | `id TEXT` | `UNIQUE(level_code, unit_number)` | Metadata for Admin-uploaded Kaiwa MP4 videos. |
+| `user_mistakes` | `id TEXT` | `UNIQUE(user_id, item_type, item_key)`, các cột SM-2 | Sổ tay Lỗi sai hợp nhất (`vocab`, `kanji`, `grammar`, `speaking`, `conjugation`, `exam`). |
+| `placement_plans` | `user_id TEXT` | `FK->users` | Kết quả kiểm tra đầu vào & KPI đếm ngược kỳ thi JLPT. |
+| `journal_entries` | `id TEXT` | `user_id FK->users`, `ai_score`, `errors_json` | Nhật ký 3 câu tiếng Nhật hằng ngày kèm nhận xét sửa lỗi AI. |
+| `custom_decks` | `id TEXT` | `share_code UNIQUE`, `user_id` (`NULL` với 3 bộ mẫu hệ thống), `is_public` | Bộ thẻ chuyên ngành tự tạo và chia sẻ qua mã/Anki CSV. |
+| `custom_deck_cards` | `id TEXT` | `deck_id FK->custom_decks CASCADE` | Thẻ từ trong từng bộ thẻ (giới hạn 500 thẻ/bộ). |
+| `study_clans` | `id TEXT` | `code UNIQUE`, `owner_id FK->users` | Nhóm học tập cùng giữ Streak. |
+| `study_clan_members` | `(clan_id, user_id)` | Khóa chính tổ hợp, `role IN ('owner','member')` | Thành viên từng Study Clan. |
+| `arena_matches` | `id TEXT` | `room_code UNIQUE`, `status IN ('waiting','active','completed')` | Lịch sử trận đấu 1v1 và tính điểm Bảng xếp hạng Tuần. |
+| `classrooms` | `id TEXT` | `code UNIQUE`, `teacher_id FK->users` | Lớp học quản lý trong Admin CMS. |
+| `classroom_assignments` | `id TEXT` | `classroom_id FK->classrooms CASCADE` | Bài tập giao theo Unit cho từng lớp học. |
+| `uploaded_kaiwa_videos` | `id TEXT` | `UNIQUE(level_code, unit_number)` | Metadata các video Kaiwa MP4 do Admin tải lên. |
 
-### 3.6. HUST Nihongo 3.0 Practical Japan Modules (4 Tables)
+### 3.6. Phân hệ Thực chiến HUST Nihongo 3.0 (4 Bảng)
 
-| Table | Primary Key | Key Constraints | Purpose |
+| Tên bảng | Khóa chính | Ràng buộc chính | Mục đích |
 | --- | --- | --- | --- |
-| `kana_progress` | `(user_id, kana_char)` | `script_type IN ('hiragana','katakana')` | Mastery & practice count across 104 Hiragana + 104 Katakana. |
-| `sakura_garden_items` | `(user_id, item_code)` | Composite PK | Unlocked Sakura Garden items purchased atomically with Coins. |
-| `japanese_resumes` | `user_id TEXT` | `FK->users`, `education_json`, `licenses_json` | Persistent Japanese `履歴書` (Rirekisho) CV data. |
-| `survival_progress` | `(user_id, stage_id)` | Composite PK | Completed stages across the 6-stage Japan Survival Simulator. |
+| `kana_progress` | `(user_id, kana_char)` | `script_type IN ('hiragana','katakana')` | Mức độ thành thạo 104 Hiragana + 104 Katakana. |
+| `sakura_garden_items` | `(user_id, item_code)` | Khóa chính tổ hợp | Vật phẩm Vườn Anh Đào đã mở khóa bằng Coin. |
+| `japanese_resumes` | `user_id TEXT` | `FK->users`, `education_json`, `licenses_json` | Lưu trữ dữ liệu CV chuẩn Nhật `履歴書`. |
+| `survival_progress` | `(user_id, stage_id)` | Khóa chính tổ hợp | Tiến độ hoàn thành 6 chặng Sinh tồn tại Nhật. |
 
 ---
 
-## 4. Secondary Indexes (17 Indexes)
-
-Verified in `server/db/schema.sql`:
+## 4. Danh sách 17 Chỉ mục Phụ (`server/db/schema.sql`)
 
 - `idx_user_sessions_user` (`user_sessions(user_id, revoked_at)`)
 - `idx_streak_days_user_date` (`streak_days(user_id, local_date)`)
@@ -161,10 +159,10 @@ Verified in `server/db/schema.sql`:
 
 ---
 
-## 5. Migrations, Seeding & Backup/Restore
+## 5. Migration Tự động, Seeding & Sao lưu / Khôi phục
 
-- **Auto-Migrations:** On startup, `DatabaseManager.init()` runs `migrateExistingTables()` (adds any missing columns from `COLUMN_MIGRATIONS`), executes `schema.sql`, and upgrades legacy `CHECK` constraints if needed.
-- **Idempotent Seeding (`npm run seed`):** Executes `server/db/seeds.ts` inside a transaction (`ensureDatabaseSeeded()` also triggers automatically on server boot if core tables are empty). In `NODE_ENV=production`, default development accounts are **never** seeded unless `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD` (>= 12 chars) are explicitly provided via environment variables.
-- **WAL Hot Backup & Restore:**
-  - Because SQLite runs in `WAL` mode, stop the Node.js process (or run SQLite `VACUUM INTO 'backup.db'`) before copying the database so `hust_nihongo.db`, `hust_nihongo.db-wal`, and `hust_nihongo.db-shm` stay consistent.
-  - To restore, stop the server, replace `hust_nihongo.db` (and remove stale `-wal`/`-shm` sidecars if restoring from a checkpointed snapshot), and restart the server.
+- **Migration tự động:** Khi khởi chạy, `DatabaseManager.init()` chạy `migrateExistingTables()` bổ sung cột còn thiếu từ `COLUMN_MIGRATIONS`, thực thi `schema.sql` và tự động nâng cấp ràng buộc `CHECK` cũ nếu cần.
+- **Khởi tạo dữ liệu (`npm run seed`):** Chạy `server/db/seeds.ts` trong giao dịch nguyên tử (an toàn chạy lại nhiều lần). Ở `NODE_ENV=production`, script tuyệt đối không tạo tài khoản mẫu mặc định trừ khi khai báo `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD` (>= 12 ký tự) qua biến môi trường.
+- **Sao lưu & Khôi phục ở chế độ WAL:**
+  - Để sao lưu nóng an toàn khi máy chủ đang chạy, dùng lệnh SQLite `VACUUM INTO './backup_hust_nihongo.db'`; hoặc dừng tiến trình Node.js rồi sao chép trọn bộ `hust_nihongo.db`, `hust_nihongo.db-wal`, `hust_nihongo.db-shm`.
+  - Khi khôi phục, dừng server, thay tệp `hust_nihongo.db` (xóa `-wal`/`-shm` cũ nếu khôi phục từ bản `VACUUM INTO`) và khởi động lại máy chủ.

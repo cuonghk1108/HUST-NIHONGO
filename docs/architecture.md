@@ -1,59 +1,57 @@
-# System Architecture — HUST Nihongo
+# Kiến Trúc Hệ Thống — HUST Nihongo
 
-This document provides a technical overview of the **HUST Nihongo** architecture verified directly from the repository source code (`server.ts`, `server/app.ts`, `server/db/`, `server/routes/`, `server/services/`, `src/`, `public/sw.js`, and `capacitor.config.ts`).
-
----
-
-## 1. Architectural Style
-
-HUST Nihongo is implemented as a **Client–Server Modular Monolith** combining:
-
-1. **Single-Page Application (SPA) + Progressive Web App (PWA)** (`src/`, `public/manifest.json`, `public/sw.js`) built with React 19, TypeScript (Strict Mode), React Router v7, and Tailwind CSS v4.
-2. **Layered REST API + Real-Time WebSocket Server** (`server.ts`, `server/app.ts`, `server/routes/`, `server/services/`, `server/middleware/`) built on Node.js native HTTP + Express 4 + `ws`.
-3. **Embedded Relational Persistence Layer** (`server/db/database.ts`, `server/db/schema.sql`) powered by Node.js built-in `node:sqlite` (`DatabaseSync`) with WAL journaling, foreign keys enabled, and atomic `BEGIN IMMEDIATE` / `SAVEPOINT` transactions.
-4. **Hybrid Mobile Packaging Target** (`capacitor.config.ts`, `android/`) configured to package `dist/` as an Android Capacitor application (`appId: vn.edu.hust.nihongo`).
-
-In **development** (`npm run dev`), `server.ts` mounts Vite in `middlewareMode: true` directly inside the Express server so the SPA, REST API (`/api/v1/*`), media streamer (`/api/v1/media/*`), and WebSocket server (`/ws/arena`) share one port and origin. In **production** (`npm start`), `server.ts` serves static assets compiled into `dist/` alongside the API and WebSocket server.
+Tài liệu này mô tả chi tiết kiến trúc kỹ thuật của **HUST Nihongo**, được đối chiếu trực tiếp từ mã nguồn thực tế (`server.ts`, `server/app.ts`, `server/db/`, `server/routes/`, `server/services/`, `src/`, `public/sw.js` và `capacitor.config.ts`).
 
 ---
 
-## 2. High-Level System Architecture
+## 1. Phong cách Kiến trúc
 
-The diagram below shows all runtime components, protocol boundaries, and external integrations present in the repository.
+**HUST Nihongo** được xây dựng theo mô hình **Client–Server Modular Monolith** gồm 4 thành phần chính:
+
+1. **Ứng dụng Trang đơn (SPA) + Progressive Web App (PWA)** (`src/`, `public/manifest.json`, `public/sw.js`): Xây dựng trên React 19, TypeScript (Strict Mode), React Router v7 và Tailwind CSS v4.
+2. **Máy chủ REST API Phân lớp + WebSocket Thời gian thực** (`server.ts`, `server/app.ts`, `server/routes/`, `server/services/`, `server/middleware/`): Chạy trên Node.js HTTP gốc, Express 4 và `ws`.
+3. **Tầng Lưu trữ Quan hệ Nhúng** (`server/db/database.ts`, `server/db/schema.sql`): Sử dụng `node:sqlite` (`DatabaseSync`) tích hợp sẵn trong Node.js, chế độ WAL, bật khóa ngoại (`PRAGMA foreign_keys = ON`) và giao dịch nguyên tử `BEGIN IMMEDIATE` / `SAVEPOINT`.
+4. **Đóng gói Di động Hybrid** (`capacitor.config.ts`, `android/`): Cấu hình sẵn Capacitor Android đóng gói thư mục `dist/` với `appId: vn.edu.hust.nihongo`.
+
+Ở chế độ **Phát triển** (`npm run dev`), `server.ts` nhúng Vite với `middlewareMode: true` trực tiếp trong Express nên giao diện SPA, REST API (`/api/v1/*`), bộ phát video (`/api/v1/media/*`) và WebSocket (`/ws/arena`) dùng chung một cổng và một nguồn gốc (same-origin). Ở chế độ **Production** (`npm start`), `server.ts` phục vụ tệp tĩnh đã biên dịch trong `dist/` song song với API và WebSocket.
+
+---
+
+## 2. Sơ đồ Kiến trúc Tổng thể
 
 ```mermaid
 flowchart TB
-  subgraph Client["Client Layer (Browser / PWA / Capacitor WebView)"]
-    SPA["React 19 SPA\n37 Routes • In-Memory Access Token"]
-    SW["PWA Service Worker (public/sw.js)\nPublic Catalog Offline Cache Only"]
+  subgraph Client["Tầng Client (Trình duyệt / PWA / Capacitor WebView)"]
+    SPA["React 19 SPA\n37 Tuyến đường • Access Token chỉ lưu RAM"]
+    SW["PWA Service Worker (public/sw.js)\nChỉ cache danh mục học công khai"]
     WSClient["Arena WebSocket Client\n/ws/arena"]
   end
 
-  subgraph Edge["Edge Middleware Layer (server/app.ts & server/middleware/)"]
+  subgraph Edge["Tầng Middleware Phòng Thủ Biên (server/app.ts & server/middleware/)"]
     CORS["CORS Allowlist\nisAllowedOrigin()"]
-    Headers["Security Headers + CSP\nHSTS (prod) • no-store"]
-    BodyGuard["Route-Scoped JSON Limits\n512KB / 8MB OCR / 55MB Auth Admin"]
-    RateLimit["Bounded Rate Limiters\n300 req/min Global + Route Buckets"]
-    AuthMW["JWT HS256 (iss/aud) + Session Check\n+ RBAC (adminOnly) + CSRF Origin Guard"]
+    Headers["Security Headers + CSP\nHSTS (Prod) • Cache-Control no-store"]
+    BodyGuard["Giới hạn Payload theo Route\n512KB / 8MB OCR / 55MB Admin đã xác thực"]
+    RateLimit["Rate Limit giới hạn bộ nhớ\n300 req/phút toàn cục + từng nhóm API"]
+    AuthMW["JWT HS256 (iss/aud) + Kiểm tra Phiên\n+ RBAC (adminOnly) + CSRF Origin Guard"]
   end
 
-  subgraph Core["Application Core (server/routes/ & server/services/)"]
-    Routers["11 Express v1 Routers\n+ 6 Direct Health/AI Endpoints"]
+  subgraph Core["Lõi Ứng Dụng (server/routes/ & server/services/)"]
+    Routers["11 Express v1 Routers\n+ 6 Endpoint Health/AI trực tiếp"]
     Services["10 Domain Services\nAuth • Learning • Streak • Reward • Game\nAdmin • Advanced V2 • Linguistics • Speaking"]
-    Media["HTTP 206 Range Streamer\nmediaRoutes.ts"]
-    ArenaWS["WebSocket Server\narenaWsServer.ts (16KB maxPayload)"]
+    Media["Bộ phát Video HTTP 206 Range\nmediaRoutes.ts"]
+    ArenaWS["Máy chủ WebSocket\narenaWsServer.ts (tối đa 16KB/khung)"]
   end
 
-  subgraph Data["Persistence & External Integrations"]
-    SQLite[("SQLite 3 (node:sqlite)\nhust_nihongo.db\n47 Tables • 17 Indexes • WAL")]
-    LocalMedia["Local File Storage\nmedia/kaiwa-n5/ (25 MP4)\nmedia/kaiwa-uploads/"]
-    Gemini["Google Gemini API\n@google/genai (Optional)"]
-    KanjiVG["KanjiVG SVG Upstream\n3.5s Timeout + Local Cache"]
+  subgraph Data["Lưu Trữ & Tích Hợp Bên Thứ Ba"]
+    SQLite[("SQLite 3 (node:sqlite)\nhust_nihongo.db\n47 Bảng • 17 Chỉ mục • WAL")]
+    LocalMedia["Lưu trữ Media cục bộ\nmedia/kaiwa-n5/ (25 MP4)\nmedia/kaiwa-uploads/"]
+    Gemini["Google Gemini API\n@google/genai (Tùy chọn)"]
+    KanjiVG["KanjiVG SVG Upstream\nTimeout 3.5s + Cache cục bộ"]
   end
 
   SPA -->|HTTPS/JSON + HttpOnly Cookie| CORS
-  SW -->|GET Public Catalog Only| CORS
-  WSClient -->|WS/WSS Upgrade + Origin Check| ArenaWS
+  SW -->|Chỉ GET danh mục công khai| CORS
+  WSClient -->|Nâng cấp WS/WSS + Kiểm tra Origin| ArenaWS
 
   CORS --> Headers --> BodyGuard --> RateLimit --> AuthMW
   AuthMW --> Routers
@@ -62,133 +60,133 @@ flowchart TB
   ArenaWS --> Services
 
   Services -->|Parameterized SQL| SQLite
-  Media -->|Strict Filename Regex + fs.createReadStream| LocalMedia
-  Services -->|Save Validated ftyp MP4| LocalMedia
-  Services -.->|If GEMINI_API_KEY set| Gemini
-  Services -.->|Japanese Unicode Only| KanjiVG
+  Media -->|Regex tên tệp chặt + createReadStream| LocalMedia
+  Services -->|Lưu MP4 đã xác thực ftyp| LocalMedia
+  Services -.->|Nếu có GEMINI_API_KEY| Gemini
+  Services -.->|Chỉ ký tự Unicode Nhật| KanjiVG
 ```
 
 ---
 
-## 3. Component Design & Responsibility Boundaries
+## 3. Phân tách Trách nhiệm Các Thành phần
 
-### 3.1. Backend Layered Structure (`server/`)
+### 3.1. Kiến trúc Phân lớp Backend (`server/`)
 
-| Layer | Files | Responsibility |
+| Tầng | Tệp nguồn | Trách nhiệm chính |
 | --- | --- | --- |
-| **Bootstrap** | `server.ts`, `server/index.ts`, `server/app.ts` | Loads `.env`, runs idempotent DB seeding (`ensureDatabaseSeeded`), mounts security middleware, registers 11 routers + 6 direct endpoints, binds Vite (dev) or `dist/` (prod), attaches `/ws/arena`. |
-| **Middleware** | `server/middleware/auth.ts`, `server/middleware/errorHandler.ts` | JWT HS256 signing/verification (`iss`/`aud` pinned), `user_sessions` revocation/expiry lookup, `adminOnly` RBAC guard, `verifySameOriginMiddleware` CSRF guard, bounded in-memory rate limiting, centralized error normalization (`AppError`, `ZodError`, `INVALID_JSON`, `PAYLOAD_TOO_LARGE`, `CONFLICT`). |
-| **Routes** | `server/routes/*.ts` (11 files) | HTTP binding, request parsing, Zod schema validation, route-level rate limiting and RBAC guards, cookie handling. |
-| **Domain Services** | `server/services/*.ts` (10 files) | Pure business logic, server-side grading, SM-2 spaced repetition calculation, timezone-aware Daily Streak state machine, atomic Coin/Reward ledgers, anti-cheat enforcement, audit logging, linguistics & AI orchestration. |
-| **Data & Curriculum** | `server/db/database.ts`, `schema.sql`, `seeds.ts`, `curriculum/*` | SQLite connection & WAL setup, 57 idempotent `ALTER TABLE` column migrations, transaction manager (`BEGIN IMMEDIATE` / `SAVEPOINT`), N5–N1 curriculum catalogs and idempotent seeder. |
+| **Khởi tạo (Bootstrap)** | `server.ts`, `server/index.ts`, `server/app.ts` | Nạp `.env`, tự động seed dữ liệu (`ensureDatabaseSeeded`), gắn các lớp middleware bảo mật, đăng ký 11 Router + 6 endpoint trực tiếp, gắn Vite (dev) hoặc `dist/` (prod) và `/ws/arena`. |
+| **Middleware** | `server/middleware/auth.ts`, `server/middleware/errorHandler.ts` | Ký & xác thực JWT HS256 (ghim `iss`/`aud`), tra cứu trạng thái phiên `user_sessions`, bảo vệ RBAC `adminOnly`, chống CSRF `verifySameOriginMiddleware`, giới hạn tốc độ có trần bộ nhớ, chuẩn hóa lỗi tập trung (`AppError`, `ZodError`, `INVALID_JSON`, `PAYLOAD_TOO_LARGE`, `CONFLICT`). |
+| **Định tuyến (Routes)** | `server/routes/*.ts` (11 tệp) | Gắn phương thức HTTP, xác thực đầu vào Zod, áp dụng rate limit/RBAC riêng từng route, quản lý HttpOnly Cookie. |
+| **Nghiệp vụ (Services)** | `server/services/*.ts` (10 tệp) | Toàn bộ logic cốt lõi: chấm điểm phía server, tính lặp lại SM-2, máy trạng thái Daily Streak theo múi giờ, sổ cái thưởng/Coin nguyên tử, chống gian lận, Audit Log, phân tích ngôn ngữ Nhật & điều phối AI. |
+| **Dữ liệu & Giáo trình** | `server/db/database.ts`, `schema.sql`, `seeds.ts`, `curriculum/*` | Quản lý kết nối SQLite WAL, 57 migration `ALTER TABLE` tự động, giao dịch lồng `BEGIN IMMEDIATE` / `SAVEPOINT`, kho giáo trình N5–N1 và bộ nạp dữ liệu chuẩn. |
 
-### 3.2. Frontend Architecture (`src/`)
+### 3.2. Kiến trúc Frontend (`src/`)
 
-| Layer | Files | Responsibility |
+| Tầng | Tệp nguồn | Trách nhiệm chính |
 | --- | --- | --- |
-| **Entry & Shell** | `src/main.tsx`, `src/App.tsx`, `src/components/AppShell.tsx`, `ErrorBoundary.tsx`, `SplashGate.tsx` | Registers `/sw.js` in production builds, defines 37 client routes with `ShellRoute`, `AuthOnlyRoute`, `AdminRoute`, and `GuestOrPublicRoute` guards, renders mobile-first navigation shell. |
-| **State Contexts** | `src/context/AuthContext.tsx`, `src/context/StreakContext.tsx` | Manages authenticated session hydration (via silent refresh cookie), Guest Mode state & merge flow, and synchronized Daily Streak state across views. |
-| **Typed API Clients** | `src/api/client.ts` + 8 domain clients (`authApi`, `learningApi`, `streakApi`, `rewardApi`, `gameApi`, `adminApi`, `v2Api`, `v3Api`) | Keeps JWT Access Token strictly in JavaScript RAM (never `localStorage`), automatically sends `credentials: 'include'`, deduplicates concurrent 401 silent refreshes via `refreshPromise`. |
-| **Pages & Modules** | `src/pages/*.tsx` (30 files) & `src/components/` | Feature views covering N5–N1 curriculum, 220 N5 Kanji Academy, SRS, 18 Games, JLPT Mock Tests, AI Tutor/Speaking Coach, V2 Advanced Studio/Career/Arena, V3 Kana/Expressions/Japan-Life/Sakura Garden, Profile, and Admin CMS. |
+| **Khởi chạy & Khung ứng dụng** | `src/main.tsx`, `src/App.tsx`, `AppShell.tsx`, `ErrorBoundary.tsx`, `SplashGate.tsx` | Đăng ký `/sw.js` khi chạy Production, khai báo 37 tuyến đường kèm các lớp bảo vệ `ShellRoute`, `AuthOnlyRoute`, `AdminRoute`, `GuestOrPublicRoute`. |
+| **Quản lý Trạng thái (Context)** | `src/context/AuthContext.tsx`, `src/context/StreakContext.tsx` | Phục hồi phiên tự động qua cookie refresh, quản lý Chế độ Khách & gộp tiến độ, đồng bộ Daily Streak xuyên suốt ứng dụng. |
+| **API Clients có kiểu** | `src/api/client.ts` + 8 module API (`authApi`, `learningApi`, `streakApi`, `rewardApi`, `gameApi`, `adminApi`, `v2Api`, `v3Api`) | Lưu Access Token hoàn toàn trên RAM trình duyệt (cấm `localStorage`), tự gửi `credentials: 'include'`, chống gọi trùng refresh khi nhiều yêu cầu cùng nhận `401`. |
+| **Trang & Thành phần UI** | `src/pages/*.tsx` (30 tệp) & `src/components/` | Toàn bộ giao diện giáo trình N5–N1, Học viện 220 Kanji N5, SRS, 18 Game, Đề thi thử, AI Sensei/Luyện nói, Studio/Công sở/Đấu trường V2, Kana/Tượng thanh/Sinh tồn/Sakura V3, Hồ sơ và Admin CMS. |
 
 ---
 
-## 4. Authentication & Token Rotation Data Flow
+## 4. Luồng Xác thực & Xoay vòng Refresh Token
 
-Access tokens are stored exclusively in browser memory (`src/api/client.ts`). Long-lived sessions rely on an `HttpOnly`, `SameSite=Lax` cookie (`hust_refresh_token`, `Secure` in production, scoped to `/api/v1/auth`) backed by SHA-256 hashes in `user_sessions`.
+Access Token chỉ lưu trên RAM (`src/api/client.ts`). Phiên dài hạn dùng cookie `HttpOnly; SameSite=Lax` (`hust_refresh_token`, bật `Secure` ở Production, phạm vi `/api/v1/auth`) đối chiếu với mã băm SHA-256 trong `user_sessions`.
 
 ```mermaid
 sequenceDiagram
-  actor User
+  actor HocVien as Người dùng
   participant SPA as React SPA (src/api/client.ts)
-  participant Auth as Express Auth Router (/api/v1/auth)
+  participant Auth as Auth Router (/api/v1/auth)
   participant DB as SQLite (users & user_sessions)
 
-  User->>SPA: Submit email + password
-  SPA->>Auth: POST /api/v1/auth/login (rate-limited 25/15m)
-  Auth->>DB: Verify bcryptjs hash + status='active'
-  Auth->>DB: INSERT user_sessions (SHA-256 refresh hash)
+  HocVien->>SPA: Nhập email & mật khẩu
+  SPA->>Auth: POST /api/v1/auth/login (giới hạn 25 lần/15p)
+  Auth->>DB: Xác minh bcryptjs & status='active'
+  Auth->>DB: INSERT user_sessions (băm SHA-256 refresh token)
   Auth-->>SPA: 200 OK { accessToken (2h) } + Set-Cookie hust_refresh_token (HttpOnly, 30d)
-  SPA->>SPA: Store accessToken in RAM only
+  SPA->>SPA: Lưu accessToken trên RAM (không ghi localStorage)
 
-  Note over SPA,Auth: Subsequent API call when accessToken expires
-  SPA->>Auth: GET /api/v1/users/me (expired Bearer)
+  Note over SPA,Auth: Khi accessToken hết hạn
+  SPA->>Auth: GET /api/v1/users/me (Bearer hết hạn)
   Auth-->>SPA: 401 TOKEN_EXPIRED
-  SPA->>Auth: POST /api/v1/auth/refresh (Origin checked + HttpOnly Cookie)
-  Auth->>DB: Match SHA-256 hash in user_sessions
-  alt Valid current refresh token
-    Auth->>DB: Rotate refresh_token hash in user_sessions
-    Auth-->>SPA: 200 OK { new accessToken } + rotated HttpOnly cookie
-    SPA->>Auth: Retry original request with new Bearer
-  else Reused / already rotated token detected
-    Auth->>DB: Revoke ALL user_sessions for user_id
-    Auth-->>SPA: 401 + Clear-Cookie (Token Reuse Detection)
+  SPA->>Auth: POST /api/v1/auth/refresh (kiểm tra Origin + HttpOnly Cookie)
+  Auth->>DB: Đối chiếu băm SHA-256 trong user_sessions
+  alt Refresh token hợp lệ và mới nhất
+    Auth->>DB: Xoay vòng mã băm refresh_token mới
+    Auth-->>SPA: 200 OK { accessToken mới } + Cookie xoay vòng
+    SPA->>Auth: Tự động gửi lại yêu cầu ban đầu
+  else Phát hiện dùng lại token cũ (Token Reuse)
+    Auth->>DB: Thu hồi TOÀN BỘ phiên user_sessions của tài khoản
+    Auth-->>SPA: 401 + Clear-Cookie (ngăn chiếm đoạt phiên)
   end
 ```
 
 ---
 
-## 5. Core Business Workflow: Verified Lesson Completion & Daily Streak
+## 5. Luồng Nghiệp vụ Chính: Bài học Xác thực & Daily Streak
 
-To prevent streak inflation or replay attacks, Daily Streak can **only** advance through a server-tracked, server-graded lesson completion that passes the minimum score threshold (default `>= 60%`) with a unique `idempotencyKey`. Mini-games, Kana drills, SRS reviews, and Pomodoro sessions explicitly do **not** increment Daily Streak.
+Daily Streak **chỉ** tăng khi học viên hoàn thành một bài học thật do máy chủ theo dõi (`lesson_attempts`) và chấm đạt ngưỡng tối thiểu (`>= 60%`), kèm `idempotencyKey`. Mini-game, luyện Kana, ôn SRS và Pomodoro không được phép cộng ảo Daily Streak.
 
 ```mermaid
 flowchart TD
-  Start(["Learner opens Lesson (/lessons/:lessonId)"]) --> Init["POST /api/v1/learning/lessons/:id/start\nCreates lesson_attempts row (in_progress)"]
-  Init --> Study["Learner studies Vocab / Grammar / Kanji\nand submits Quiz answers + idempotencyKey"]
-  Study --> Submit["POST /api/v1/learning/lessons/:id/complete"]
-  Submit --> CheckIdem{"idempotency_key\nalready recorded?"}
-  CheckIdem -->|Yes| ReturnIdem["Return existing result\n(0 duplicate XP / 0 streak bump)"]
-  CheckIdem -->|No| Grade["Server grades answers against\nlessons.quiz_json (client score ignored)"]
-  Grade --> PassCheck{"Score >= min_pass_score\n(default 60%)?"}
-  PassCheck -->|No| FailOut["Record attempt (failed)\n0 XP • Streak unchanged"]
-  PassCheck -->|Yes| Tx["BEGIN IMMEDIATE Transaction"]
-  Tx --> LocalDate["Compute user local_date using\nuser_profiles.timezone (anti-rollback check)"]
-  LocalDate --> UpdateStreak["Upsert streak_days + update user_streaks\n(1st valid lesson today increments streak;\n2nd+ same day keeps streak constant)"]
-  UpdateStreak --> Rewards["Award XP/Coins + reward_transactions\nUnlock eligible Milestones (1..365d) & Achievements"]
-  Rewards --> Commit["COMMIT + Return updated streak & rewards"]
+  Start(["Học viên mở bài học (/lessons/:lessonId)"]) --> Init["POST /api/v1/learning/lessons/:id/start\nTạo phiên lesson_attempts (in_progress)"]
+  Init --> Study["Học từ vựng / ngữ pháp / Kanji\nvà làm bài kiểm tra cuối bài"]
+  Study --> Submit["POST /api/v1/learning/lessons/:id/complete\nGửi đáp án + idempotencyKey"]
+  Submit --> CheckIdem{"idempotency_key\nđã tồn tại?"}
+  CheckIdem -->|Có| ReturnIdem["Trả lại kết quả đã lưu\n(Không cộng đúp XP / Streak)"]
+  CheckIdem -->|Không| Grade["Máy chủ chấm điểm theo lessons.quiz_json\n(Bỏ qua điểm do client tự gửi)"]
+  Grade --> PassCheck{"Điểm >= min_pass_score\n(mặc định 60%)?"}
+  PassCheck -->|Không| FailOut["Ghi nhận chưa đạt\n0 XP • Giữ nguyên Streak"]
+  PassCheck -->|Có| Tx["Mở giao dịch BEGIN IMMEDIATE"]
+  Tx --> LocalDate["Tính local_date theo user_profiles.timezone\n(Chống lùi ngày hệ thống)"]
+  LocalDate --> UpdateStreak["Cập nhật streak_days & user_streaks\n(Bài đạt đầu tiên trong ngày tăng Streak;\nbài thứ 2+ cùng ngày giữ nguyên)"]
+  UpdateStreak --> Rewards["Cộng XP/Coin + ghi reward_transactions\nMở khóa Mốc (1..365 ngày) & Huy hiệu"]
+  Rewards --> Commit["COMMIT + Trả về Streak & phần thưởng mới"]
 ```
 
 ---
 
-## 6. Real-Time Live Arena WebSocket Flow (`/ws/arena`)
+## 6. Luồng Đấu trường 1v1 Thời gian thực (`/ws/arena`)
 
 ```mermaid
 sequenceDiagram
-  participant P1 as Player 1 Browser
+  participant P1 as Người chơi 1
   participant WS as arenaWsServer.ts (/ws/arena)
-  participant P2 as Player 2 Browser
+  participant P2 as Người chơi 2
   participant API as POST /api/v1/v2/arena/complete
 
-  P1->>WS: WS Upgrade (verifyClient checks isAllowedOrigin)
+  P1->>WS: WS Upgrade (verifyClient kiểm tra isAllowedOrigin)
   P1->>WS: { type: "create", level: "N5", mode: "vocab", name }
-  WS-->>P1: { type: "room_created", roomCode (6 hex chars) }
+  WS-->>P1: { type: "room_created", roomCode (6 ký tự hex) }
 
-  P2->>WS: WS Upgrade (Origin verified)
+  P2->>WS: WS Upgrade (đã xác thực Origin)
   P2->>WS: { type: "join", roomCode, name }
   WS-->>P1: { type: "match_start", players, questions }
   WS-->>P2: { type: "match_start", players, questions }
 
-  loop Each question (max updates = questions.length)
+  loop Mỗi câu hỏi (tối đa = questions.length lượt)
     P1->>WS: { type: "score_update", deltaScore }
-    Note over WS: Server clamps deltaScore to 0 or 100\nMax payload 16 KB • Max 200 rooms • 30m TTL
+    Note over WS: Máy chủ kẹp deltaScore chỉ nhận 0 hoặc 100\nGiới hạn 16 KB/khung • Tối đa 200 phòng • TTL 30 phút
     WS-->>P1: { type: "scores", players }
     WS-->>P2: { type: "scores", players }
   end
 
   P1->>API: POST /api/v1/v2/arena/complete (Bearer JWT + roomCode)
-  Note over API: Zod bounds (0..600) + Idempotency on roomCode\n+ Rate limit (15/15m)
+  Note over API: Zod giới hạn điểm 0..600 + Idempotency theo roomCode\n+ Rate limit 15 lần / 15 phút
   API-->>P1: 200 OK { xpEarned, coinsEarned, match }
 ```
 
 ---
 
-## 7. Architecture Decisions (ADR Summary)
+## 7. Tóm tắt Các Quyết định Kiến trúc (ADR)
 
-| ID | Decision | Rationale (Observed in Code) | Trade-Off / Scaling Path |
+| Mã ADR | Quyết định | Lý do thực tế (từ mã nguồn) | Đánh đổi / Hướng mở rộng |
 | --- | --- | --- | --- |
-| **ADR-01** | Node.js native `node:sqlite` (`DatabaseSync`) with WAL | Zero native C++ build dependencies on Windows/Linux/macOS; single-file embedded deployment; supports `:memory:` for fast deterministic tests (57 tests in ~2.9s). | Single-writer SQLite suits single-node deployments; migrate to PostgreSQL if horizontal multi-instance write concurrency (>500 CCU) is required. |
-| **ADR-02** | In-memory Access Token + `HttpOnly` Refresh Cookie | Prevents XSS exfiltration of tokens from `localStorage` (enforced by static guard in `scripts/lint.mjs`); supports multi-device revocation and token reuse detection. | Requires HTTPS reverse proxy in production so `Secure` cookies are sent over TLS. |
-| **ADR-03** | Single Express process serving Vite (dev) or `dist/` (prod) + `/ws/arena` | Eliminates CORS complexity in same-origin deployments and simplifies local startup (`npm run dev` / `star.bat`). | Standalone API mode remains supported via `npm run server` (`server/index.ts`) and `VITE_API_URL` for Capacitor/cross-origin builds. |
-| **ADR-04** | Optional Gemini AI with Graceful Degradation | Keeps all N5–N1 curriculum, SRS, 18 games, mock exams, conjugation drills, and deterministic speaking heuristics functional even without `GEMINI_API_KEY`. | Generative explanations on `/api/v1/ai/tutor` return HTTP `503` when `GEMINI_API_KEY` is unset. |
-| **ADR-05** | Public-Only PWA Service Worker Allowlist | Prevents leaking authenticated user data (SRS queue, mistakes, journal, profile) on shared computers while retaining offline access to public curriculum catalogs. | Personalized offline mutation syncing is not implemented; authenticated operations require connectivity. |
+| **ADR-01** | Dùng `node:sqlite` (`DatabaseSync`) chế độ WAL | Không cần biên dịch native addon C++ trên Windows/Linux/macOS; triển khai gọn 1 tệp; hỗ trợ `:memory:` chạy 57 bài test chỉ ~2.9 giây. | SQLite phù hợp triển khai đơn máy chủ; chuyển sang PostgreSQL nếu cần nhiều máy chủ ghi song song (>500 CCU). |
+| **ADR-02** | Access Token lưu RAM + Refresh Cookie `HttpOnly` | Ngăn XSS đánh cắp token từ `localStorage` (có kiểm tra tĩnh trong `scripts/lint.mjs`); hỗ trợ thu hồi từng thiết bị và phát hiện dùng lại token. | Cần chạy sau HTTPS Reverse Proxy ở Production để cookie `Secure` hoạt động. |
+| **ADR-03** | Gộp Express + Vite/dist + `/ws/arena` chung một tiến trình | Tránh phức tạp CORS ở triển khai cùng miền, đơn giản hóa khởi chạy cục bộ (`npm run dev` / `star.bat`). | Vẫn giữ điểm vào API độc lập (`npm run server` / `server/index.ts`) và `VITE_API_URL` cho bản di động Capacitor. |
+| **ADR-04** | Tích hợp Gemini AI tùy chọn, tự hạ cấp mượt | Đảm bảo toàn bộ bài học N5–N1, SRS, 18 game, thi thử, chia thể và đánh giá phát âm cơ bản chạy ổn định ngay cả khi chưa cấu hình `GEMINI_API_KEY`. | Riêng `/api/v1/ai/tutor` trả mã `503` kèm thông báo thân thiện nếu chưa đặt khóa Gemini. |
+| **ADR-05** | Service Worker PWA chỉ cache danh mục công khai | Ngăn rò rỉ dữ liệu cá nhân (SRS, sổ lỗi, nhật ký, hồ sơ) trên máy tính dùng chung, vẫn cho phép đọc lại học liệu công khai khi mất mạng. | Chưa hỗ trợ hàng đợi đồng bộ ghi dữ liệu cá nhân khi ngoại tuyến. |

@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="./public/logo.png" alt="HUST Nihongo Logo" width="112" height="112" />
+  <img src="./public/logo.png" alt="Logo HUST Nihongo" width="112" height="112" />
   <h1>HUST Nihongo</h1>
-  <p><strong>Master Japanese. One Day at a Time.</strong><br /><em>Mỗi ngày một bước – Chinh phục tiếng Nhật từ JLPT N5 đến N1.</em></p>
+  <p><strong>Mỗi ngày một bước – Chinh phục tiếng Nhật từ JLPT N5 đến N1.</strong><br /><em>Master Japanese. One Day at a Time.</em></p>
 
   <p>
     <img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19.3.1" />
@@ -9,648 +9,650 @@
     <img src="https://img.shields.io/badge/Express-4.22.3-000000?style=flat-square&logo=express&logoColor=white" alt="Express 4.22.3" />
     <img src="https://img.shields.io/badge/SQLite-node%3Asqlite_WAL-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite WAL" />
     <img src="https://img.shields.io/badge/Vite-8.3.8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8.3.8" />
-    <img src="https://img.shields.io/badge/Tests-57%2F57_Passing-16A34A?style=flat-square" alt="Tests 57/57 Passing" />
-    <img src="https://img.shields.io/badge/npm_audit-0_CVEs-16A34A?style=flat-square" alt="npm audit 0 CVEs" />
+    <img src="https://img.shields.io/badge/Kiểm_thử-57%2F57_PASS-16A34A?style=flat-square" alt="Kiểm thử 57/57 PASS" />
+    <img src="https://img.shields.io/badge/npm_audit-0_CVE-16A34A?style=flat-square" alt="npm audit 0 CVE" />
   </p>
 
   <p>
-    <a href="#project-overview">Overview</a> •
-    <a href="#key-features">Features</a> •
-    <a href="#system-architecture">Architecture</a> •
-    <a href="#installation-guide">Installation</a> •
-    <a href="#api-documentation">API</a> •
-    <a href="#database-schema--erd">Database</a> •
-    <a href="#security-architecture">Security</a> •
-    <a href="#-author--contact">Author</a>
+    <a href="#tổng-quan-dự-án">Tổng quan</a> •
+    <a href="#tính-năng-nổi-bật">Tính năng</a> •
+    <a href="#kiến-trúc-hệ-thống">Kiến trúc</a> •
+    <a href="#hướng-dẫn-cài-đặt">Cài đặt</a> •
+    <a href="#tài-liệu-api">API</a> •
+    <a href="#cơ-sở-dữ-liệu--sơ-đồ-erd">Cơ sở dữ liệu</a> •
+    <a href="#kiến-trúc-bảo-mật">Bảo mật</a> •
+    <a href="#-tác-giả--liên-hệ-author--contact">Tác giả</a>
   </p>
 </div>
 
 ---
 
-## Table of Contents
+## Mục lục
 
-- [Project Overview](#project-overview)
-- [Problem Statement & Project Objectives](#problem-statement--project-objectives)
-- [Key Features](#key-features)
-- [Feature Matrix](#feature-matrix)
-- [Visual Assets & Screenshots](#visual-assets--screenshots)
-- [System Architecture](#system-architecture)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Requirements](#requirements)
-- [Installation Guide](#installation-guide)
-- [Environment Variables](#environment-variables)
-- [Configuration & Startup Commands](#configuration--startup-commands)
-- [Getting Started & User Guide](#getting-started--user-guide)
-- [User Roles & Permission Matrix](#user-roles--permission-matrix)
-- [Main Business Workflows](#main-business-workflows)
-- [API Documentation](#api-documentation)
-- [Database Schema & ERD](#database-schema--erd)
-- [Security Architecture](#security-architecture)
-- [Testing & Quality Assurance](#testing--quality-assurance)
-- [CI/CD & Deployment](#cicd--deployment)
-- [Performance, Scalability & Maintenance](#performance-scalability--maintenance)
-- [Troubleshooting](#troubleshooting)
-- [Known Limitations & Roadmap](#known-limitations--roadmap)
-- [Contributing & Development Guidelines](#contributing--development-guidelines)
-- [Versioning & Changelog](#versioning--changelog)
-- [License & Acknowledgements](#license--acknowledgements)
-- [👨‍💻 Author & Contact](#-author--contact)
-- [Copyright](#copyright)
-
----
-
-## Project Overview
-
-**HUST Nihongo** is a full-stack, mobile-first Japanese learning EdTech web platform and Progressive Web App (PWA) designed specifically for Vietnamese learners progressing from **JLPT N5 to N1**. Built with **React 19**, **TypeScript (strict mode)**, **Express 4**, **WebSocket (`ws`)**, and **Node.js native SQLite (`node:sqlite`, WAL mode)**, the platform combines a complete structured curriculum (**87 Units / 348 Lessons / 5,637 Vocabulary / 2,330 Kanji / 554 Grammar points**) with server-verified Daily Streaks, SM-2 Spaced Repetition, 18 anti-cheat interactive games, 10 JLPT mock exams, synchronized N5 Kaiwa MP4 videos, AI speaking/tutoring tools, real-time 1v1 Arena duels, practical Japan survival & `履歴書` (Rirekisho) CV tools, and an RBAC-protected Admin CMS.
-
-### Target Audience
-
-- **Vietnamese Japanese Learners (Beginner → N1):** Self-learners, university students, and IT/engineering professionals preparing for JLPT exams or life and work in Japan.
-- **Japanese Teachers & Platform Administrators:** Managing learners, classrooms, unit homework assignments, Kaiwa MP4 video uploads, curriculum items, and streak reward policies via `/admin`.
-- **Developers & Technical Reviewers:** Engineers inspecting, deploying, extending, or auditing a modular full-stack TypeScript web application.
+- [Tổng quan dự án](#tổng-quan-dự-án)
+- [Bài toán thực tế & Mục tiêu xây dựng](#bài-toán-thực-tế--mục-tiêu-xây-dựng)
+- [Tính năng nổi bật](#tính-năng-nổi-bật)
+- [Ma trận tính năng & Trạng thái triển khai](#ma-trận-tính-năng--trạng-thái-triển-khai)
+- [Hình ảnh minh họa & Ảnh chụp màn hình](#hình-ảnh-minh-họa--ảnh-chụp-màn-hình)
+- [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
+- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
+- [Cấu trúc thư mục dự án](#cấu-trúc-thư-mục-dự-án)
+- [Yêu cầu hệ thống](#yêu-cầu-hệ-thống)
+- [Hướng dẫn cài đặt](#hướng-dẫn-cài-đặt)
+- [Biến môi trường](#biến-môi-trường)
+- [Cấu hình & Các lệnh khởi chạy](#cấu-hình--các-lệnh-khởi-chạy)
+- [Hướng dẫn bắt đầu & Sử dụng](#hướng-dẫn-bắt-đầu--sử-dụng)
+- [Vai trò người dùng & Ma trận phân quyền](#vai-trò-người-dùng--ma-trận-phân-quyền)
+- [Luồng nghiệp vụ chính](#luồng-nghiệp-vụ-chính)
+- [Tài liệu API](#tài-liệu-api)
+- [Cơ sở dữ liệu & Sơ đồ ERD](#cơ-sở-dữ-liệu--sơ-đồ-erd)
+- [Kiến trúc bảo mật](#kiến-trúc-bảo-mật)
+- [Kiểm thử & Đảm bảo chất lượng](#kiểm-thử--đảm-bảo-chất-lượng)
+- [CI/CD & Triển khai Production](#cicd--triển-khai-production)
+- [Hiệu năng, Mở rộng & Bảo trì](#hiệu-năng-mở-rộng--bảo-trì)
+- [Xử lý sự cố thường gặp](#xử-lý-sự-cố-thường-gặp)
+- [Giới hạn hiện tại & Lộ trình phát triển](#giới-hạn-hiện-tại--lộ-trình-phát-triển)
+- [Đóng góp & Quy chuẩn phát triển](#đóng-góp--quy-chuẩn-phát-triển)
+- [Phiên bản & Nhật ký thay đổi](#phiên-bản--nhật-ký-thay-đổi)
+- [Giấy phép & Ghi nhận nguồn](#giấy-phép--ghi-nhận-nguồn)
+- [👨‍💻 Tác giả & Liên hệ (Author & Contact)](#-tác-giả--liên-hệ-author--contact)
+- [Bản quyền](#bản-quyền)
 
 ---
 
-## Problem Statement & Project Objectives
+## Tổng quan dự án
 
-### Problems Addressed
+**HUST Nihongo** là nền tảng học tiếng Nhật Full-Stack (Web + Progressive Web App) thiết kế ưu tiên cho thiết bị di động, dành riêng cho người Việt chinh phục tiếng Nhật từ trình độ **JLPT N5 đến N1**.
 
-1. **Fragmented Study Ecosystem:** Learners typically split study across disconnected apps for Kana, Kanji stroke order, SRS flashcards, conjugation drills, mock tests, and Kaiwa listening.
-2. **Client-Side Cheating & Inflated Progress:** Many gamified platforms validate scores or streaks on the client, breaking habit integrity and leaderboards.
-3. **Gap Between Textbook Japanese and Living/Working in Japan:** Standard JLPT drills rarely cover ambient-noise listening, 3-level Keigo transformations, Japanese job interviews, `履歴書` CV era conversions (`昭和/平成/令和`), or day-to-day municipal procedures in Japan.
-4. **High Barrier for Vietnamese Kanji & Verb Conjugation Mastery:** Vietnamese learners benefit from Han-Viet readings, structured radical slicing, visual pictograms, and explicit Group I/II/III sound-change explanations.
+Hệ thống được phát triển bằng **React 19**, **TypeScript (Strict Mode)**, **Express 4**, **WebSocket (`ws`)** và **SQLite 3 tích hợp sẵn của Node.js (`node:sqlite`, chế độ WAL)**. Nền tảng kết hợp hoàn chỉnh giữa giáo trình chuẩn hóa (**87 Unit / 348 bài học / 5.637 từ vựng / 2.330 chữ Kanji / 554 mẫu ngữ pháp**) với cơ chế **Daily Streak** xác thực phía máy chủ theo múi giờ, ôn tập cách quãng **SRS SM-2**, **18 trò chơi tương tác chống gian lận**, **10 đề thi thử JLPT N5–N1**, **25 video Kaiwa N5 đồng bộ phụ đề**, công cụ **AI luyện nói & gia sư tiếng Nhật**, **Đấu trường 1v1 thời gian thực**, bộ công cụ **Thực chiến sống & làm việc tại Nhật** (`履歴書`, sinh tồn 6 chặng, nghe nhiễu nền) và hệ thống **Admin CMS phân quyền RBAC**.
 
-### Core Objectives
+### Đối tượng sử dụng
 
-- Deliver a unified **N5–N1 curriculum** backed by a normalized relational SQLite database (**47 tables**, **17 indexes**).
-- Enforce **server-side grading, idempotency, timezone-aware Daily Streak validation, and atomic reward ledgers**.
-- Provide **defense-in-depth application security** (in-memory JWT access tokens, `HttpOnly` rotating refresh cookies with reuse detection, strict CORS/CSRF/CSP, RBAC/BOLA guards, MP4 magic-byte validation, and zero npm CVEs).
-- Operate smoothly out-of-the-box on a single Node.js instance with zero mandatory paid third-party services (Gemini AI is optional with graceful fallback).
+- **Người Việt tự học tiếng Nhật (Sơ cấp → N1):** Sinh viên, người đi làm, kỹ sư CNTT/cơ khí chuẩn bị thi JLPT hoặc sang Nhật học tập, làm việc.
+- **Giảng viên & Quản trị viên hệ thống:** Quản lý tài khoản học viên, lớp học, giao bài tập theo Unit, tải lên video Kaiwa MP4, cập nhật giáo trình và theo dõi nhật ký kiểm toán qua `/admin`.
+- **Lập trình viên & Kỹ sư đánh giá kỹ thuật:** Nghiên cứu, cài đặt cục bộ, kiểm thử, kiểm toán bảo mật hoặc mở rộng kiến trúc ứng dụng TypeScript Full-Stack.
 
 ---
 
-## Key Features
+## Bài toán thực tế & Mục tiêu xây dựng
 
-### 1. Core Curriculum & 220 N5 Kanji Academy
-- **JLPT N5–N1 Roadmap (`/courses`, `/lessons/:lessonId`):** 5 JLPT levels, **87 Units** (`N5: 25`, `N4: 25`, `N3: 15`, `N2: 12`, `N1: 10`), **348 server-verified Lessons**, **5,637 Vocabulary items**, **554 Grammar points**, **552 Dialogue turns**, **45 Kaiwa roleplay scenarios**, and **40 four-skills exercises**.
-- **220 N5 Kanji Textbook Academy & 2,330 Total Kanji (`/kanji`):** Structured 20-unit N5 Kanji roadmap aligned with *Minna no Nihongo Shokyu I Kanji I* (35 basic strokes, 4 Ninja Reviews, 7 radical positions, visual mnemonic plates, KanjiVG stroke animation) plus full N4–N1 Kanji catalogs (`N5: 220`, `N4: 178`, `N3: 356`, `N2: 370`, `N1: 1,206`).
-- **Synchronized N5 Kaiwa Videos (`/courses/N5`, `/skills`):** 25 bundled MP4 videos (`media/kaiwa-n5/kaiwa-01.mp4`..`25.mp4`) streamed via HTTP `206 Partial Content` with synced Japanese/Furigana/Vietnamese subtitles, A–B shadowing loops, and on-line pronunciation evaluation.
+### Các vấn đề thực tế được giải quyết
 
-### 2. Spaced Repetition, Verified Daily Streak & Gamification
-- **SM-2 Smart Review & Mistake Notebook (`/review`, `/drills`):** Spaced repetition for vocabulary (`vocabulary_progress`) and unified mistake capture across lessons, 18 games, conjugation drills, speaking, and mock exams (`user_mistakes`).
-- **Timezone-Aware Daily Streak (`/streak`, `/rewards`, `/achievements`):** Advances strictly on server-graded lesson completions (`>= 60%` pass score, unique `idempotencyKey`, 24h timezone change cooldown, anti-rollback check), with interactive monthly Calendar Heatmap, **Streak Freeze**, **9 Streak Milestones** (`1` → `365` days), and **12 Achievements**.
-- **18 Interactive Anti-Cheat Games (`/games`):** Word Match, Flashcard Rush, Speed Vocabulary, Memory Card Flip, Listen & Pick, Word Builder, Kanji Match, Meaning Sprint, Sentence Master, Word Hunt, Image to Word, Survival Mode, Boss Battle, Daily Quest, Vocab Battle, Grammar Detective, Typo Spotter, and Word Snake (Shiritori). All graded per-question on the server (`counts_for_streak = 0`).
-- **10 Full-Structure JLPT Mock Tests (`/jlpt/mock-tests`):** 2 full sets per level (`N5`–`N1`), answer keys stripped from client responses, server-side section scoring, failing-score warnings (`< 19/60`), and skill radar visualization.
+1. **Học tập bị phân mảnh:** Người học thường phải dùng rời rạc nhiều ứng dụng khác nhau cho bảng chữ cái Kana, thứ tự nét Kanji, thẻ Flashcard SRS, luyện chia thể động từ, nghe Kaiwa và thi thử JLPT.
+2. **Dễ gian lận điểm số và chuỗi ngày học (Streak):** Nhiều ứng dụng chấm điểm hoặc cộng Streak ngay phía trình duyệt, làm mất tính trung thực của thói quen học và bảng xếp hạng.
+3. **Khoảng cách giữa giáo trình và đời sống tại Nhật:** Các nền tảng luyện thi truyền thống ít hỗ trợ nghe tiếng Nhật trong môi trường nhiễu thực tế (ga tàu JR, Konbini), chuyển đổi kính ngữ 3 cấp độ, phỏng vấn xin việc, viết CV `履歴書` tự đổi niên hiệu (`昭和/平成/令和`) hay thủ tục hành chính khi mới sang Nhật.
+4. **Rào cản học Kanji và chia thể với người Việt:** Người Việt cần âm Hán Việt, tư duy tách bộ thủ theo vị trí, tranh tượng hình dễ nhớ và giải thích chi tiết quy tắc biến âm động từ nhóm I/II/III.
 
-### 3. AI Coaching, Linguistics Studio & Career Japanese (V2.0)
-- **AI Sensei & Speaking Coach (`/ai-tutor`, `/studio`):** Optional Gemini-powered Q&A tutor (6 modes), speaking evaluation detecting particle/long-vowel/sokuon/politeness errors, interactive roleplay, hands-free Voice Call AI, Daily 3-Sentence AI Journal, Sentence X-Ray Parser, and 8 MB Image OCR Extractor.
-- **Linguistics & Reading Tools (`/drills`, `/reader`, `/placement`):** Unlimited Group I/II/III Conjugation Drill, Pitch Accent contour display, Japanese Counters & Confusables, **6 Graded Readers** with 1-tap SRS saving, and Adaptive Placement Test + JLPT Exam Countdown KPIs.
-- **Career, Custom Decks & Live 1v1 Arena (`/career`, `/decks`, `/arena`):** Japanese Job Interview practice, Business Email checker, 3-level Keigo transformer, Shareable Custom Flashcard Decks (3 starter IT/Mechanical/Service decks + sanitized Anki CSV Import/Export), real-time 1v1 WebSocket Arena (`/ws/arena`), Weekly Leagues, and Study Clans.
+### Mục tiêu cốt lõi
 
-### 4. Practical Japan & Foundational Mastery (V3.0)
-- **Hiragana & Katakana Academy (`/kana`):** Full **104 Hiragana + 104 Katakana** (Gojuon, Dakuten/Handakuten, Yoon), Vietnamese mnemonics, confusable pair drills, drawing canvas, normal/slow audio, and 2-way quiz.
-- **Expressions & Ambient-Noise Listening (`/expressions`):** 14 onomatopoeia (`擬音語・擬態語`), 10 idioms (`慣用句`), and 4 real-world Web Audio API ambient-noise scenarios (JR station, Konbini, airport, office).
-- **Japan Survival, `履歴書` CV Builder & Printable A4 Sheets (`/japan-life`):** 6 survival stages, persistent Japanese Rirekisho CV with automatic `昭和/平成/令和` era conversion and A4 print layout, plus printable A4 `原稿用紙` Kanji & grammar sheets generated from live DB data.
-- **Sakura Garden & Pomodoro Timer (`/garden`):** SVG Sakura tree linked to real Daily Streak, 8-item atomic Coin Shop, 25/5 & 50/10 Japanese Pomodoro timer with Web Audio API ambient sounds, and 1200×630 PNG achievement card export.
-
-### 5. Account Management, PWA & Admin CMS
-- **Secure Accounts (`/login`, `/register`, `/profile`, `/onboarding`):** Password strength enforcement, multi-device session revocation, JSON data export, Guest Mode merge, and safe account deletion.
-- **Admin CMS (`/admin`):** Real-time DAU/MAU analytics, user suspension/reactivation (revokes active sessions), milestone reward tuning, CMS content CRUD, Classrooms & Homework Assignments, validated MP4 Kaiwa Video Uploads (55 MB max), and immutable `admin_audit_logs`.
+- Cung cấp lộ trình học thống nhất **N5–N1** trên cơ sở dữ liệu quan hệ chuẩn hóa (**47 bảng**, **17 chỉ mục**).
+- Mọi thao tác quan trọng (chấm bài học, 18 game, 10 đề thi thử, Daily Streak, Coin Shop, nhận mốc thưởng) đều **xác thực và chấm điểm phía máy chủ**, có khóa chống trùng lặp (`idempotency_key`) và giao dịch nguyên tử (`BEGIN IMMEDIATE`).
+- Đảm bảo **bảo mật nhiều lớp** từ mã nguồn (JWT Access Token chỉ lưu RAM, `HttpOnly` Refresh Cookie xoay vòng phát hiện tái sử dụng, CORS/CSRF/CSP chặt chẽ, RBAC/BOLA, kiểm tra chữ ký nhị phân `ftyp` khi upload MP4, `0` lỗ hổng `npm audit`).
+- Vận hành gọn nhẹ chỉ với một tiến trình Node.js, không bắt buộc phụ thuộc dịch vụ trả phí (Gemini AI hoàn toàn tùy chọn và tự động hạ cấp mượt mà khi chưa cấu hình khóa).
 
 ---
 
-## Feature Matrix
+## Tính năng nổi bật
 
-| ID | Module | Feature | Description | Role | Status |
+### 1. Giáo trình JLPT N5–N1 & Học viện 220 Kanji N5
+- **Lộ trình N5–N1 chuẩn hóa (`/courses`, `/lessons/:lessonId`):** 5 cấp độ JLPT, **87 Unit** (`N5: 25`, `N4: 25`, `N3: 15`, `N2: 12`, `N1: 10`), **348 bài học có xác thực**, **5.637 từ vựng**, **554 mẫu ngữ pháp**, **552 lượt hội thoại**, **45 kịch bản đối đáp Kaiwa tương tác** và **40 bài luyện 4 kỹ năng**.
+- **Học viện 220 Kanji N5 theo giáo trình & 2.330 Kanji N5–N1 (`/kanji`):** Hệ thống hóa 220 chữ Kanji N5 theo cấu trúc *Minna no Nihongo Shokyu I Kanji I* (20 Unit, 35 nét cơ bản, 4 bài ôn Ninja, 7 vị trí bộ thủ, 6 bảng tranh minh họa trực quan, hoạt ảnh nét viết KanjiVG) kết hợp kho đầy đủ N4–N1 (`N5: 220`, `N4: 178`, `N3: 356`, `N2: 370`, `N1: 1.206`).
+- **25 Video Kaiwa N5 đồng bộ phụ đề (`/courses/N5`, `/skills`):** Phát trực tuyến chuẩn HTTP `206 Partial Content` với phụ đề Nhật – Furigana – Việt gắn mốc thời gian, tua trực tiếp từng câu, vòng lặp A–B để luyện nhại (Shadowing) và chấm phát âm ngay trên câu đang phát.
+
+### 2. Ôn tập SRS SM-2, Daily Streak & Gamification Chống Gian Lận
+- **Ôn tập Thông minh & Sổ tay Lỗi sai (`/review`, `/drills`):** Thuật toán lặp lại cách quãng **SM-2** cho từ vựng (`vocabulary_progress`) và gom tự động toàn bộ câu sai từ bài học, 18 trò chơi, luyện chia thể, luyện nói và đề thi thử vào một sổ lỗi duy nhất (`user_mistakes`).
+- **Daily Streak theo Múi giờ (`/streak`, `/rewards`, `/achievements`):** Chỉ tính khi hoàn thành bài học hợp lệ đạt điểm tối thiểu (`>= 60%`) do máy chủ chấm, khóa chống cộng đúp (`idempotency_key`), chống lùi ngày, giới hạn đổi múi giờ 24 giờ/lần, lịch Heatmap tương tác theo tháng, **Streak Freeze**, **9 cột mốc thưởng** (`1` → `365` ngày) và **12 huy hiệu thành tựu**.
+- **Trung tâm 18 Trò chơi Tương tác (`/games`):** Word Match, Flashcard Rush, Speed Vocabulary, Memory Card Flip, Listen & Pick, Word Builder, Kanji Match, Meaning Sprint, Sentence Master, Word Hunt, Image to Word, Survival Mode, Boss Battle, Daily Quest, Vocab Battle, Grammar Detective, Typo Spotter và Word Snake (Shiritori). Tất cả ẩn đáp án phía client, chấm từng câu trên server, đẩy từ sai vào SRS và không tăng ảo Daily Streak (`counts_for_streak = 0`).
+- **Phòng thi thử JLPT 10 Bộ đề (`/jlpt/mock-tests`):** 2 bộ đề đầy đủ cho mỗi cấp độ (`N5`–`N1`), chấm điểm từng phần phía máy chủ, cảnh báo điểm liệt (`< 19/60`) và vẽ biểu đồ Radar phân tích kỹ năng yếu.
+
+### 3. AI Sensei, Phòng Lab Ngôn ngữ & Tiếng Nhật Công sở (HUST Nihongo 2.0)
+- **AI Sensei & Huấn luyện viên Luyện nói (`/ai-tutor`, `/studio`):** Gia sư AI kết nối Gemini 2.5 Flash (6 chế độ giải thích), chấm lỗi nói tiếng Nhật (trợ từ, trường âm, âm ngắt `っ`, thể lịch sự), đối đáp Roleplay, gọi thoại rảnh tay Voice Call AI, Nhật ký 3 câu mỗi ngày có AI sửa lỗi, máy phân tích X-Ray cấu trúc câu và OCR trích xuất chữ Nhật từ ảnh (tối đa 8 MB).
+- **Công cụ Ngôn ngữ & Đọc hiểu (`/drills`, `/reader`, `/placement`):** Máy luyện chia thể động từ/tính từ nhóm I/II/III không giới hạn, hiển thị đường trọng âm Cao–Thấp (Pitch Accent), bảng từ đếm & từ dễ nhầm, **6 bài Đọc phân cấp (Graded Reader)** bật/tắt Furigana kèm tra từ & lưu SRS 1 chạm, bài kiểm tra đầu vào thích ứng và lộ trình đếm ngược ngày thi JLPT tính KPI mỗi ngày.
+- **Sự nghiệp, Bộ thẻ Anki CSV & Đấu trường 1v1 (`/career`, `/decks`, `/arena`):** Luyện phỏng vấn công ty Nhật, kiểm tra email doanh nghiệp, chuyển đổi kính ngữ 3 cấp độ (`Thân mật` / `丁寧語` / `尊敬語・謙譲語`), 3 bộ thẻ chuyên ngành mẫu (IT/BrSE, Cơ khí, Nhà hàng – Y tế) + tạo/chia sẻ bộ thẻ & nhập/xuất Anki CSV an toàn, Đấu trường 1v1 thời gian thực qua WebSocket (`/ws/arena`), Bảng xếp hạng Tuần và Hội nhóm giữ Streak (Study Clans).
+
+### 4. Bảng chữ cái Kana & Thực chiến Nhật Bản (HUST Nihongo 3.0)
+- **Học viện Hiragana & Katakana (`/kana`):** Đầy đủ **104 âm Hiragana + 104 âm Katakana** (46 Gojuon, 25 âm đục, 33 âm ghép), mẹo nhớ tiếng Việt, cảnh báo cặp dễ nhầm (`シ/ツ`, `ソ/ン`, `ぬ/め`, `る/ろ`), bảng tập viết tay, phát âm chuẩn/chậm và Quiz 2 chiều.
+- **Từ tượng thanh – Thành ngữ & Luyện nghe Nhiễu nền (`/expressions`):** 14 từ tượng thanh/tượng hình (`擬音語・擬態語`), 10 thành ngữ bộ phận cơ thể (`慣用句`) và 4 tình huống nghe môi trường nhiễu tổng hợp bằng Web Audio API (ga tàu JR, Konbini, sân bay, văn phòng).
+- **Sinh tồn tại Nhật, Tạo CV `履歴書` & Phiếu in A4 (`/japan-life`):** Bản đồ sinh tồn 6 chặng, trình tạo CV chuẩn Nhật `履歴書` tự động quy đổi niên hiệu (`昭和/平成/令和`) hỗ trợ in PDF A4, và máy tạo phiếu tập viết Kanji `原稿用紙` / bảng ngữ pháp 1 trang từ dữ liệu N5–N1 thực tế.
+- **Vườn Hoa Anh Đào & Pomodoro Nhật Bản (`/garden`):** Cây Sakura SVG nở hoa theo Daily Streak thực, cửa hàng 8 vật phẩm đổi bằng Coin nguyên tử, đồng hồ Pomodoro 25/5 & 50/10 kèm âm thanh nền Web Audio API và xuất thẻ thành tích PNG 1200×630.
+
+### 5. Quản lý Tài khoản, PWA & Admin CMS
+- **Tài khoản & Chế độ Khách (`/login`, `/register`, `/profile`, `/onboarding`):** Kiểm tra độ mạnh mật khẩu, quản lý thiết bị đăng nhập, đăng xuất từ xa, xuất toàn bộ dữ liệu cá nhân ra JSON, gộp tiến độ từ chế độ Khách sang tài khoản chính và xóa tài khoản có xác nhận mật khẩu.
+- **Admin CMS (`/admin`):** Thống kê DAU/MAU & tiến độ thực, khóa/mở khóa tài khoản (thu hồi phiên tức thì, bắt buộc nhập lý do), tùy chỉnh 9 mốc thưởng, thêm/xóa nội dung học liệu, quản lý Lớp học & Giao bài tập, tải lên Video Kaiwa MP4 (tối đa 55 MB) và Nhật ký Kiểm toán bất biến (`admin_audit_logs`).
+
+---
+
+## Ma trận tính năng & Trạng thái triển khai
+
+| Mã | Phân hệ | Tính năng | Mô tả ngắn gọn | Vai trò | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| `F-01` | Auth & Accounts | JWT + Rotating HttpOnly Cookie Auth | Register, login, refresh rotation, reuse detection, multi-device sessions, Guest merge | Guest / User / Admin | `IMPLEMENTED` |
-| `F-02` | Auth & Accounts | External SMTP Email Delivery | Sending verification / reset codes via external SMTP provider (tokens are generated & hashed in DB) | System | `PARTIALLY IMPLEMENTED` |
-| `F-03` | Core Curriculum | N5–N1 Catalog & Verified Lessons | 5 levels, 87 units, 348 server-graded lessons, 5,637 vocab, 554 grammar, 2,330 kanji | Guest (read) / User | `IMPLEMENTED` |
-| `F-04` | Kanji Academy | N5 220-Kanji Textbook Roadmap + KanjiVG | 20 book units, 35 strokes, 4 Ninja Reviews, 7 radical positions, visual plates, SVG stroke animation | Guest / User | `IMPLEMENTED` |
-| `F-05` | Kaiwa Media | 25 N5 Kaiwa MP4 Videos + Synced Subtitles | HTTP 206 streaming, interactive subtitle seek, A–B shadowing loop, pronunciation check | Guest / User | `IMPLEMENTED` |
-| `F-06` | Retention | SM-2 Vocabulary SRS & Mistake Notebook | Adaptive SM-2 scheduling across vocabulary, kanji, grammar, speaking, conjugation, exams | User | `IMPLEMENTED` |
-| `F-07` | Habit Engine | Timezone Daily Streak, Heatmap & 9 Milestones | Anti-cheat lesson-only streak, Freeze protection, 9 milestones (1..365d), 12 achievements | User | `IMPLEMENTED` |
-| `F-08` | Gamification | 18 Interactive Server-Graded Games | 18 distinct modes, hidden answers, anti-tamper grading, automatic SRS mistake feed | User | `IMPLEMENTED` |
-| `F-09` | Assessment | 10 JLPT Mock Tests (N5–N1) | 2 full sets per level, section grading, failing-score warnings, idempotency | Guest (view) / User | `IMPLEMENTED` |
-| `F-10` | AI & Linguistics | AI Sensei, Speaking Coach, Voice Call, OCR, Journal | Gemini API integration (`GEMINI_API_KEY`) + deterministic speaking/X-Ray/conjugation engines | Guest / User | `IMPLEMENTED` |
-| `F-11` | Social & Decks | Live 1v1 WebSocket Arena, Leagues, Clans & Anki CSV | `/ws/arena` real-time rooms, Weekly Leagues, Study Clans, 3 starter decks + CSV import/export | Guest (view) / User | `IMPLEMENTED` |
-| `F-12` | Practical Japan V3 | Kana 104×2, Expressions, Survival, Rirekisho CV, Garden | Kana Academy, 14 onomatopoeia, 10 idioms, 4 noise scenes, 6 survival stages, CV, A4 sheets, Pomodoro | Guest (view) / User | `IMPLEMENTED` |
-| `F-13` | Admin CMS | Analytics, User Moderation, Classrooms, Video Upload | RBAC-protected `/admin`, MP4 `ftyp` validation, mandatory reasons, immutable audit logs | Admin | `IMPLEMENTED` |
-| `F-14` | Offline / Mobile | PWA Public Catalog Cache & Capacitor Android | Public catalog SW cache (`public/sw.js`) + `capacitor.config.ts` / `android/` Gradle wrapper | All | `CONFIGURED` |
-| `F-15` | DevOps | Docker & CI/CD Workflows | Containerization (`Dockerfile`) and automated GitHub Actions pipelines | DevOps | `NOT IMPLEMENTED` |
+| `F-01` | Tài khoản & Auth | JWT + HttpOnly Cookie xoay vòng | Đăng ký, đăng nhập, xoay vòng token, phát hiện tái sử dụng, quản lý phiên, gộp Guest | Khách / Học viên / Admin | `IMPLEMENTED` |
+| `F-02` | Tài khoản & Auth | Gửi email SMTP thực tế | Sinh & băm mã xác minh/đặt lại mật khẩu trong SQLite; chưa nối dịch vụ SMTP ngoài | Hệ thống | `PARTIALLY IMPLEMENTED` |
+| `F-03` | Giáo trình cốt lõi | Lộ trình N5–N1 & Bài học xác thực | 5 cấp độ, 87 Unit, 348 bài học chấm điểm server, 5.637 từ, 554 ngữ pháp, 2.330 Kanji | Khách (đọc) / Học viên | `IMPLEMENTED` |
+| `F-04` | Học viện Kanji | 220 Kanji N5 + Hoạt ảnh KanjiVG | 20 Unit sách, 35 nét cơ bản, 4 ôn tập Ninja, 7 vị trí bộ thủ, 6 bảng minh họa, SVG nét viết | Khách / Học viên | `IMPLEMENTED` |
+| `F-05` | Video Kaiwa | 25 Video Kaiwa N5 + Phụ đề đồng bộ | Stream HTTP 206, tua theo câu, vòng lặp A–B Shadowing, chấm phát âm | Khách / Học viên | `IMPLEMENTED` |
+| `F-06` | Ghi nhớ dài hạn | SRS SM-2 Từ vựng & Sổ lỗi hợp nhất | Lên lịch ôn tập SM-2 cho từ vựng, Kanji, ngữ pháp, luyện nói, chia thể, đề thi | Học viên | `IMPLEMENTED` |
+| `F-07` | Thói quen học | Daily Streak, Heatmap & 9 Cột mốc | Chống gian lận, Streak Freeze, 9 mốc thưởng (1..365 ngày), 12 huy hiệu thành tựu | Học viên | `IMPLEMENTED` |
+| `F-08` | Trò chơi học tập | 18 Trò chơi chấm điểm phía máy chủ | 18 chế độ chơi, ẩn đáp án, chống sửa điểm, tự đẩy từ sai vào SRS | Học viên | `IMPLEMENTED` |
+| `F-09` | Thi thử JLPT | 10 Bộ đề thi thử N5–N1 | 2 đề mỗi cấp độ, chấm điểm từng phần, cảnh báo điểm liệt `<19/60`, chống gửi đúp | Khách (xem) / Học viên | `IMPLEMENTED` |
+| `F-10` | AI & Ngôn ngữ | AI Sensei, Luyện nói, Voice Call, OCR, Nhật ký | Kết nối Gemini API (`GEMINI_API_KEY`) + bộ phân tích câu/chia thể/phát âm nội bộ | Khách / Học viên | `IMPLEMENTED` |
+| `F-11` | Cộng đồng & Thẻ | Đấu trường 1v1 WS, BXH, Clan & Anki CSV | Phòng đấu `/ws/arena`, BXH tuần, Study Clans, 3 bộ thẻ mẫu + nhập/xuất CSV an toàn | Khách (xem) / Học viên | `IMPLEMENTED` |
+| `F-12` | Thực chiến V3 | Kana 104×2, Tượng thanh, Sinh tồn, CV, Sakura | Học viện Kana, 14 tượng thanh, 10 thành ngữ, 4 nghe nhiễu, 6 sinh tồn, CV, A4, Pomodoro | Khách (xem) / Học viên | `IMPLEMENTED` |
+| `F-13` | Quản trị CMS | Thống kê, Quản lý User, Lớp học, Upload MP4 | Bảo vệ RBAC `/admin`, kiểm tra `ftyp` MP4, bắt buộc lý do, Audit Log bất biến | Admin | `IMPLEMENTED` |
+| `F-14` | Offline / Mobile | PWA Cache công khai & Capacitor Android | Service Worker chỉ cache catalog công khai (`public/sw.js`) + dự án `android/` | Tất cả | `CONFIGURED` |
+| `F-15` | DevOps | Docker & CI/CD Pipelines | Đóng gói `Dockerfile` và luồng tự động GitHub Actions | DevOps | `NOT IMPLEMENTED` |
 
 ---
 
-## Visual Assets & Screenshots
+## Hình ảnh minh họa & Ảnh chụp màn hình
 
-The repository includes 6 custom N5 Kanji visual mnemonic plates located under `public/images/kanji/` (rendered inside `N5KanjiAcademyView.tsx`):
+Kho mã nguồn đã tích hợp sẵn **6 bảng tranh minh họa học Kanji N5** tại thư mục `public/images/kanji/` (hiển thị trực tiếp trong `N5KanjiAcademyView.tsx`):
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/ninja-7-radicals.jpg" alt="7 Radical Positions Ninja Guide" width="100%" /><br />
-      <sub><strong>7 Radical Positions</strong> — Visual guide to Japanese radical placements</sub>
+      <img src="./public/images/kanji/ninja-7-radicals.jpg" alt="7 vị trí bộ thủ Kanji Ninja" width="100%" /><br />
+      <sub><strong>7 Vị trí Bộ thủ</strong> — Phân loại vị trí bộ thủ trong chữ Hán</sub>
     </td>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/kanji-slicing-structure.jpg" alt="Kanji Slicing Structure" width="100%" /><br />
-      <sub><strong>Kanji Structure Slicing</strong> — Decomposing compound Kanji into components</sub>
+      <img src="./public/images/kanji/kanji-slicing-structure.jpg" alt="Tư duy tách cấu trúc Kanji" width="100%" /><br />
+      <sub><strong>Tách cấu trúc Kanji</strong> — Ghi nhớ chữ ghép từ các thành phần gốc</sub>
     </td>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/nature-pictograms.jpg" alt="Nature Pictograms N5 Kanji" width="100%" /><br />
-      <sub><strong>Nature Pictograms</strong> — Pictographic origin mnemonics for N5 Kanji</sub>
+      <img src="./public/images/kanji/nature-pictograms.jpg" alt="Kanji tượng hình thiên nhiên N5" width="100%" /><br />
+      <sub><strong>Tượng hình Thiên nhiên</strong> — Nguồn gốc hình ảnh các chữ Kanji N5</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/human-pictograms.jpg" alt="Human Pictograms N5 Kanji" width="100%" /><br />
-      <sub><strong>Human Pictograms</strong> — Body and action N5 Kanji visual cues</sub>
+      <img src="./public/images/kanji/human-pictograms.jpg" alt="Kanji tượng hình con người N5" width="100%" /><br />
+      <sub><strong>Tượng hình Con người</strong> — Cơ thể và hành động cơ bản trình độ N5</sub>
     </td>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/four-seasons-town.jpg" alt="Four Seasons and Town N5 Kanji" width="100%" /><br />
-      <sub><strong>Four Seasons & Town</strong> — Contextual N5 vocabulary & Kanji scene</sub>
+      <img src="./public/images/kanji/four-seasons-town.jpg" alt="Bốn mùa và phố xá Nhật Bản N5" width="100%" /><br />
+      <sub><strong>Bốn mùa & Phố xá</strong> — Học Kanji và từ vựng theo ngữ cảnh</sub>
     </td>
     <td align="center" width="33%">
-      <img src="./public/images/kanji/daily-life-japan.jpg" alt="Daily Life in Japan N5 Banner" width="100%" /><br />
-      <sub><strong>Daily Life in Japan</strong> — Situational learning plate</sub>
+      <img src="./public/images/kanji/daily-life-japan.jpg" alt="Đời sống hằng ngày tại Nhật N5" width="100%" /><br />
+      <sub><strong>Đời sống tại Nhật</strong> — Minh họa bối cảnh giao tiếp thực tế</sub>
     </td>
   </tr>
 </table>
 
-> **UI Screenshots Status:** Full-page browser UI screenshots are not committed inside the repository yet. To complete visual documentation, capture and add screenshots under `docs/screenshots/` for: Dashboard (`/dashboard`), N5–N1 Curriculum & Kaiwa Video Player (`/courses/N5`), 220 N5 Kanji Academy (`/kanji`), Daily Streak Heatmap (`/streak`), 18-Game Center (`/games`), Live 1v1 Arena (`/arena`), Kana Academy (`/kana`), Sakura Garden (`/garden`), and Admin CMS (`/admin`).
+> **Trạng thái ảnh chụp giao diện (UI Screenshots):** Kho mã nguồn hiện chưa lưu các ảnh chụp toàn màn hình giao diện ứng dụng. Bạn có thể chụp bổ sung vào thư mục `docs/screenshots/` cho các màn hình chính: Trang chủ (`/dashboard`), Lộ trình & Video Kaiwa (`/courses/N5`), Học viện 220 Kanji N5 (`/kanji`), Lịch Streak Heatmap (`/streak`), Trung tâm 18 Trò chơi (`/games`), Đấu trường 1v1 (`/arena`), Học viện Kana (`/kana`), Vườn Sakura (`/garden`) và Quản trị CMS (`/admin`).
 
 ---
 
-## System Architecture
+## Kiến trúc hệ thống
 
-HUST Nihongo uses a **Client–Server Modular Monolith** architecture. A single Node.js HTTP server (`server.ts`) serves the React 19 SPA (via Vite middleware in development or static `dist/` in production), 11 versioned Express REST routers (`/api/v1/*`), HTTP `206` MP4 media streaming (`/api/v1/media/*`), and a real-time WebSocket server (`/ws/arena`), backed by an embedded SQLite 3 database (`node:sqlite`, WAL mode).
+**HUST Nihongo** được thiết kế theo mô hình **Client–Server Modular Monolith**. Một tiến trình Node.js duy nhất (`server.ts`) phục vụ đồng thời giao diện React 19 SPA (thông qua Vite middleware ở môi trường phát triển hoặc thư mục `dist/` ở Production), 11 nhóm Router REST API (`/api/v1/*`), bộ phát video HTTP `206` (`/api/v1/media/*`) và máy chủ WebSocket thời gian thực (`/ws/arena`), lưu trữ trực tiếp trên SQLite 3 (`node:sqlite`, chế độ WAL).
 
 ```mermaid
 flowchart LR
-  subgraph Client["Client (Browser / PWA / Capacitor)"]
-    SPA["React 19 SPA\n37 Routes • RAM Access Token"]
-    SW["Service Worker\nPublic Catalog Only"]
+  subgraph Client["Tầng Client (Trình duyệt / PWA / Capacitor)"]
+    SPA["React 19 SPA\n37 Tuyến đường • Token chỉ lưu RAM"]
+    SW["Service Worker\nChỉ cache danh mục công khai"]
     WS["WebSocket Client\n/ws/arena"]
   end
 
-  subgraph Edge["Edge Security Layer"]
+  subgraph Edge["Tầng Phòng Thủ Biên (Middleware)"]
     CORS["CORS Allowlist + CSP\nSecurity Headers + no-store"]
-    RL["Bounded Rate Limiters\n+ Payload Size Guards"]
-    JWT["JWT HS256 (iss/aud)\nSession Check + RBAC + CSRF"]
+    RL["Rate Limit giới hạn bộ nhớ\n+ Chặn kích thước Payload"]
+    JWT["JWT HS256 (iss/aud)\nKiểm tra Phiên + RBAC + CSRF"]
   end
 
-  subgraph Server["Express 4 Core + Services"]
-    API["11 Express Routers\n+ 6 Health/AI Routes"]
+  subgraph Server["Lõi Express 4 & Dịch Vụ Nghiệp Vụ"]
+    API["11 Express Routers\n+ 6 Endpoint Health/AI"]
     SVC["10 Domain Services\nZod + Idempotency + SM-2"]
-    WSS["Arena WS Server\nOrigin Guard + 16KB Limit"]
+    WSS["Arena WS Server\nKiểm tra Origin + Giới hạn 16KB"]
     MEDIA["HTTP 206 Media Streamer"]
   end
 
-  subgraph Storage["Persistence & External APIs"]
-    DB[("SQLite 3 (WAL)\n47 Tables • 17 Indexes")]
-    FS["Local Media Storage\nmedia/kaiwa-n5 & uploads"]
-    EXT["Gemini API (Optional)\nKanjiVG SVG (Cached)"]
+  subgraph Storage["Lưu Trữ & Dịch Vụ Ngoài"]
+    DB[("SQLite 3 (WAL)\n47 Bảng • 17 Chỉ mục")]
+    FS["Lưu trữ Media cục bộ\nmedia/kaiwa-n5 & uploads"]
+    EXT["Gemini API (Tùy chọn)\nKanjiVG SVG (Có cache)"]
   end
 
   SPA -->|JSON + HttpOnly Cookie| CORS --> RL --> JWT --> API --> SVC
-  SW -->|Public GET Only| CORS
-  WS -->|WS Upgrade| WSS --> SVC
+  SW -->|Chỉ GET công khai| CORS
+  WS -->|Nâng cấp WS| WSS --> SVC
   JWT --> MEDIA --> FS
   SVC -->|Parameterized SQL| DB
-  SVC -->|Validated ftyp MP4| FS
+  SVC -->|MP4 đã kiểm tra ftyp| FS
   SVC -.-> EXT
 ```
 
-For full component design, authentication token rotation diagrams, Live Arena WebSocket flows, and Architecture Decision Records (ADRs), see [docs/architecture.md](./docs/architecture.md).
+Xem chi tiết thiết kế thành phần, sơ đồ tuần tự xác thực xoay vòng token, luồng Đấu trường WebSocket và các quyết định kiến trúc (ADR) tại [docs/architecture.md](./docs/architecture.md).
 
 ---
 
-## Technology Stack
+## Công nghệ sử dụng
 
-Every version below is verified directly against `package-lock.json` and the active Node.js runtime.
+Toàn bộ phiên bản dưới đây được trích xuất và xác minh trực tiếp từ `package-lock.json` và môi trường chạy thực tế.
 
-| Layer | Technology | Verified Version | Purpose | Evidence |
+| Lớp hệ thống | Công nghệ | Phiên bản xác minh | Vai trò | Bằng chứng mã nguồn |
 | --- | --- | --- | --- | --- |
-| **Runtime** | Node.js / npm | `v24.19.0` / `11.17.0` (`v22.5+` req.) | Native `node:sqlite` + ESM server runtime | `server/db/database.ts`, `package.json` |
-| **Language** | TypeScript | `7.0.2` (strict, `allowJs: false`) | End-to-end type safety across frontend, backend & tests | `tsconfig.json` |
-| **Frontend UI** | React / React DOM | `19.3.1` | Component-driven SPA UI | `src/main.tsx`, `package-lock.json` |
-| **Routing** | React Router DOM | `7.18.6` | 37 client routes with Auth/Guest/Admin route guards | `src/App.tsx` |
-| **Styling & UI** | Tailwind CSS / Lucide / Recharts / Motion | `4.3.5` / `0.546.0` / `3.11.0` / `12.43.0` | Mobile-first responsive design, icons, analytics charts, animations | `vite.config.ts`, `src/pages/*` |
-| **Build Tool** | Vite / esbuild | `8.3.8` / `0.25.0` | Dev HMR middleware & chunk-split production bundler (`dist/`) | `vite.config.ts`, `server.ts` |
-| **Backend Web** | Express / tsx | `4.22.3` / `4.23.15` | REST API routing, middleware pipeline, TypeScript execution | `server/app.ts`, `package.json` |
-| **Real-Time** | `ws` | `8.23.1` | Live 1v1 Vocab/Kanji Arena (`/ws/arena`) | `server/services/arenaWsServer.ts` |
-| **Validation** | Zod | `4.6.7` | Strict runtime schema validation for auth, quizzes, AI, uploads | `server/services/*.ts`, `server/routes/*.ts` |
-| **Auth & Crypto** | `jsonwebtoken` / `bcryptjs` / `cookie-parser` | `9.0.3` / `3.0.3` / `1.4.7` | HS256 JWTs, bcrypt cost-10 hashing, `HttpOnly` refresh cookies | `server/middleware/auth.ts`, `server/routes/authRoutes.ts` |
-| **Database** | SQLite 3 (`node:sqlite`) | Built-in (`DatabaseSync`) | 47 relational tables, 17 indexes, WAL mode, `BEGIN IMMEDIATE` tx | `server/db/database.ts`, `server/db/schema.sql` |
-| **AI Integration** | `@google/genai` | `3.6.1` (optional) | Optional Gemini 2.5 Flash AI Sensei, Journal, OCR & Voice Call | `server/app.ts`, `server/services/advancedLearningService.ts` |
-| **PWA & Mobile** | Service Worker + Capacitor Android | Custom SW + Capacitor config | Offline public catalog caching & Android WebView wrapper | `public/sw.js`, `public/manifest.json`, `capacitor.config.ts` |
-| **QA & Linting** | `node:test` (`tsx --test`) / ESLint | Built-in / `10.15.0` | 57 automated tests on `:memory:` SQLite + custom static/security lint | `tests/*.test.ts`, `scripts/lint.mjs` |
+| **Runtime** | Node.js / npm | `v24.19.0` / `11.17.0` (tối thiểu `v22.5+`) | Chạy `node:sqlite` tích hợp và ESM server | `server/db/database.ts`, `package.json` |
+| **Ngôn ngữ** | TypeScript | `7.0.2` (`strict`, `allowJs: false`) | Kiểm tra kiểu dữ liệu chặt chẽ toàn dự án | `tsconfig.json` |
+| **Frontend UI** | React / React DOM | `19.3.1` | Xây dựng giao diện SPA đa trang | `src/main.tsx`, `package-lock.json` |
+| **Định tuyến** | React Router DOM | `7.18.6` | 37 tuyến đường + lớp bảo vệ Guest/Auth/Admin | `src/App.tsx` |
+| **Giao diện & Biểu đồ** | Tailwind CSS / Lucide / Recharts / Motion | `4.3.5` / `0.546.0` / `3.11.0` / `12.43.0` | Thiết kế đáp ứng Mobile-First, biểu đồ & hiệu ứng | `vite.config.ts`, `src/pages/*` |
+| **Công cụ đóng gói** | Vite / esbuild | `8.3.8` / `0.25.0` | HMR khi phát triển & tách chunk khi build `dist/` | `vite.config.ts`, `server.ts` |
+| **Backend API** | Express / tsx | `4.22.3` / `4.23.15` | Định tuyến REST API, middleware, thực thi TS trực tiếp | `server/app.ts`, `package.json` |
+| **Thời gian thực** | `ws` | `8.23.1` | Máy chủ WebSocket Đấu trường 1v1 (`/ws/arena`) | `server/services/arenaWsServer.ts` |
+| **Kiểm tra dữ liệu** | Zod | `4.6.7` | Xác thực schema đầu vào cho Auth, Quiz, AI, Upload | `server/services/*.ts`, `server/routes/*.ts` |
+| **Xác thực & Mã hóa** | `jsonwebtoken` / `bcryptjs` / `cookie-parser` | `9.0.3` / `3.0.3` / `1.4.7` | JWT HS256, băm mật khẩu cost 10, HttpOnly Cookie | `server/middleware/auth.ts`, `server/routes/authRoutes.ts` |
+| **Cơ sở dữ liệu** | SQLite 3 (`node:sqlite`) | Tích hợp sẵn (`DatabaseSync`) | 47 bảng, 17 chỉ mục, chế độ WAL, giao dịch `BEGIN IMMEDIATE` | `server/db/database.ts`, `server/db/schema.sql` |
+| **Tích hợp AI** | `@google/genai` | `3.6.1` (tùy chọn) | AI Sensei, chấm nhật ký, OCR, Voice Call (Gemini 2.5 Flash) | `server/app.ts`, `server/services/advancedLearningService.ts` |
+| **PWA & Di động** | Service Worker + Capacitor Android | Custom SW + Capacitor config | Hỗ trợ cài lên màn hình & đóng gói Android WebView | `public/sw.js`, `public/manifest.json`, `capacitor.config.ts` |
+| **Kiểm thử & Lint** | `node:test` (`tsx --test`) / ESLint | Tích hợp / `10.15.0` | 57 bài kiểm thử trên `:memory:` + linter bảo mật tùy biến | `tests/*.test.ts`, `scripts/lint.mjs` |
 
 ---
 
-## Project Structure
+## Cấu trúc thư mục dự án
 
 ```text
-hust-nihongo/
-├── docs/                                # Supplementary engineering documentation
-│   ├── README.md                        # Documentation index
-│   ├── architecture.md                  # System architecture, sequences & ADRs
-│   ├── api.md                           # Full reference for 146 HTTP endpoints + /ws/arena
-│   ├── database.md                      # 47-table SQLite schema, 17 indexes & ERD
-│   ├── security.md                      # Security controls matrix & audit summary
-│   ├── deployment.md                    # Local, VPS/Nginx, WAL backup & Capacitor guide
-│   └── user-guide.md                    # Role-based user guide (Guest / User / Admin)
-├── public/                              # Static web & PWA assets
-│   ├── images/kanji/                    # 6 visual mnemonic plates for 220 N5 Kanji Academy
-│   ├── logo.png                         # Official brand logo
-│   ├── manifest.json                    # PWA web app manifest
-│   └── sw.js                            # Public-only offline Service Worker
-├── media/
-│   ├── kaiwa-n5/                        # 25 bundled N5 Kaiwa MP4 videos (kaiwa-01..25.mp4)
-│   └── kaiwa-uploads/                   # Git-ignored directory for Admin MP4 uploads
-├── server/                              # Backend application (Express 4 + SQLite + WS)
-│   ├── app.ts                           # Express factory, CORS/CSP/headers, routers, AI routes
-│   ├── index.ts                         # Standalone API-only server entry point
+HUST-NIHONGO/
+├── docs/                                # Bộ tài liệu kỹ thuật chuyên sâu (tiếng Việt)
+│   ├── README.md                        # Mục lục tài liệu
+│   ├── architecture.md                  # Kiến trúc hệ thống, sơ đồ tuần tự & ADR
+│   ├── api.md                           # Đặc tả đủ 146 HTTP endpoints + /ws/arena
+│   ├── database.md                      # Thiết kế đủ 47 bảng SQLite, 17 chỉ mục & ERD
+│   ├── security.md                      # Ma trận 17 lớp bảo mật & điều kiện Production
+│   ├── deployment.md                    # Triển khai Local, VPS/Nginx, sao lưu WAL & Android
+│   └── user-guide.md                    # Hướng dẫn sử dụng theo vai trò Khách / Học viên / Admin
+├── public/                              # Tài nguyên tĩnh Web & PWA
+│   ├── images/kanji/                    # 6 bảng tranh minh họa cho Học viện 220 Kanji N5
+│   ├── logo.png                         # Logo chính thức HUST Nihongo
+│   ├── manifest.json                    # Cấu hình cài đặt PWA
+│   └── sw.js                            # Service Worker chỉ cache danh mục công khai
+├── media/                               # Thư mục lưu video Kaiwa cục bộ (không đẩy file nặng lên Git)
+│   ├── kaiwa-n5/                        # 25 video Kaiwa N5 MP4 cục bộ (kaiwa-01..25.mp4)
+│   └── kaiwa-uploads/                   # Video Kaiwa N5–N1 do Admin tải lên
+├── server/                              # Mã nguồn Backend (Express 4 + SQLite + WebSocket)
+│   ├── app.ts                           # Khởi tạo Express, CORS/CSP/Headers, 11 Routers & AI
+│   ├── index.ts                         # Điểm vào chạy độc lập API-only
 │   ├── db/
-│   │   ├── database.ts                  # DatabaseManager (WAL, 57 column migrations, tx)
-│   │   ├── schema.sql                   # Authoritative 47-table + 17-index DDL
-│   │   ├── seeds.ts                     # Idempotent N5–N1 curriculum & demo seeder
-│   │   └── curriculum/                  # Structured N5–N1 vocab, kanji, grammar, readers, V3 data
+│   │   ├── database.ts                  # DatabaseManager (WAL, 57 migration cột, giao dịch)
+│   │   ├── schema.sql                   # Khai báo DDL 47 bảng + 17 chỉ mục
+│   │   ├── seeds.ts                     # Khởi tạo dữ liệu chuẩn N5–N1 (idempotent)
+│   │   └── curriculum/                  # Kho dữ liệu từ vựng, Kanji, ngữ pháp, đọc hiểu, V3
 │   ├── middleware/
-│   │   ├── auth.ts                      # JWT HS256, session verification, RBAC, CSRF, rate limiter
-│   │   └── errorHandler.ts              # AppError, ZodError, JSON/413/409/500 normalizer
-│   ├── routes/                          # 11 modular Express routers (auth, users, learning,
-│   │                                    # progress, streak, rewards, games, admin, media, v2, v3)
-│   └── services/                        # 10 domain services + arenaWsServer.ts
-├── src/                                 # React 19 + TypeScript SPA frontend
-│   ├── App.tsx                          # 37 routes + ShellRoute / AuthOnlyRoute / AdminRoute
-│   ├── main.tsx                         # App bootstrap & production SW registration
-│   ├── api/                             # Typed fetch client (RAM JWT + silent refresh) & 8 APIs
-│   ├── components/                      # AppShell, Kanji academy/animator, Kaiwa player, AI panels, Streak UI
+│   │   ├── auth.ts                      # JWT HS256, kiểm tra phiên, RBAC, CSRF, Rate Limiter
+│   │   └── errorHandler.ts              # Chuẩn hóa lỗi AppError, ZodError, JSON/413/409/500
+│   ├── routes/                          # 11 tệp Router: auth, user, learning, progress, streak,
+│   │                                    # reward, game, admin, media, v2, v3
+│   └── services/                        # 10 dịch vụ nghiệp vụ + arenaWsServer.ts
+├── src/                                 # Mã nguồn Frontend (React 19 + TypeScript)
+│   ├── App.tsx                          # 37 tuyến đường + ShellRoute / AuthOnlyRoute / AdminRoute
+│   ├── main.tsx                         # Khởi chạy ứng dụng & đăng ký Service Worker ở Prod
+│   ├── api/                             # Client fetch (lưu token trên RAM + tự refresh) & 8 API module
+│   ├── components/                      # AppShell, Kanji Academy, Kaiwa Player, AI Coach, Streak UI
 │   ├── context/                         # AuthContext & StreakContext
-│   ├── pages/                           # 30 page modules (Landing → Admin CMS)
-│   └── types/                           # Shared TypeScript interfaces
-├── tests/                               # 7 automated test suites (57 test cases on :memory:)
-│   ├── auth.test.ts                     # 18 auth, session rotation & profile tests
-│   ├── streak.test.ts                   # 20 streak, timezone, freeze & 365d milestone tests
-│   ├── learning_games.test.ts           # 9 curriculum, SRS, 18 games, mock exams & N5 Kanji tests
-│   ├── admin_security.test.ts           # 4 admin RBAC, moderation & audit log tests
-│   ├── v2_features.test.ts              # 4 V2 tools, studio, career, decks & arena tests
-│   ├── v3_features.test.ts              # 7 V3 Kana, expressions, survival, CV, garden & Pomodoro tests
-│   └── security_audit_regression.test.ts# 6 deep security regression suites (SA01–SA06)
-├── scripts/lint.mjs                     # Custom ESLint + localStorage/asset security linter
-├── android/                             # Capacitor Android Gradle wrapper project
-├── server.ts                            # Unified Full-Stack entry point (Express + Vite/dist + WS)
-├── star.bat                             # Windows one-click local launcher
-├── capacitor.config.ts                  # Capacitor appId & dist/ mobile wrapper config
-├── vite.config.ts                       # Vite 8 + Tailwind CSS v4 + Rollup manual chunks
-├── tsconfig.json                        # Strict TypeScript compiler config
-├── package.json                         # Dependencies & npm scripts
-├── .env.example                         # Environment configuration template (no secrets)
-├── .gitignore                           # Excludes .env*, DB files, uploads, cache, dist
-└── HUST_Nihongo_Cybersecurity_Audit_Report.pdf  # Full white-box security audit & retest report
+│   ├── pages/                           # 30 tệp trang từ Landing đến Admin CMS
+│   └── types/                           # Định nghĩa kiểu dữ liệu TypeScript dùng chung
+├── tests/                               # 7 bộ kiểm thử tự động (57 ca test trên SQLite :memory:)
+│   ├── auth.test.ts                     # 18 ca kiểm thử Auth, xoay vòng phiên & hồ sơ
+│   ├── streak.test.ts                   # 20 ca kiểm thử Streak, múi giờ, Freeze & mốc 365 ngày
+│   ├── learning_games.test.ts           # 9 ca kiểm thử Giáo trình, SRS, 18 Game, Thi thử & Kanji N5
+│   ├── admin_security.test.ts           # 4 ca kiểm thử Admin RBAC, khóa tài khoản & Audit Log
+│   ├── v2_features.test.ts              # 4 ca kiểm thử hệ sinh thái HUST Nihongo 2.0
+│   ├── v3_features.test.ts              # 7 ca kiểm thử hệ sinh thái HUST Nihongo 3.0
+│   └── security_audit_regression.test.ts# 6 bộ kiểm thử hồi quy bảo mật chuyên sâu (SA01–SA06)
+├── scripts/lint.mjs                     # ESLint tĩnh + quy tắc cấm lưu token ở localStorage
+├── android/                             # Dự án Gradle Capacitor cho Android
+├── server.ts                            # Điểm khởi chạy Full-Stack (Express + Vite/dist + WS)
+├── star.bat                             # Tệp khởi động nhanh 1 chạm trên Windows
+├── capacitor.config.ts                  # Cấu hình Capacitor (appId & webDir: dist)
+├── vite.config.ts                       # Cấu hình Vite 8, Tailwind CSS v4 & tách chunk
+├── tsconfig.json                        # Cấu hình biên dịch TypeScript Strict Mode
+├── package.json                         # Khai báo thư viện & các lệnh npm scripts
+├── .env.example                         # Mẫu biến môi trường (không chứa bí mật thật)
+├── .gitignore                           # Loại trừ .env*, DB, video nặng, uploads, cache, dist
+└── HUST_Nihongo_Cybersecurity_Audit_Report.pdf  # Báo cáo kiểm toán bảo mật hộp trắng (8 trang A4)
 ```
 
 ---
 
-## Requirements
+## Yêu cầu hệ thống
 
-- **Operating System:** Windows 10/11, Linux, or macOS.
-- **Node.js:** `v22.5+` minimum (required for built-in `node:sqlite`), **`v22.14+` or `v24.x` LTS recommended** (verified on `v24.19.0`).
-- **Package Manager:** `npm` (verified on `11.17.0`).
-- **Database:** Embedded SQLite 3 (no external database server installation required).
-- **Optional External Service:** Google Gemini API key (`GEMINI_API_KEY`) to enable generative responses on `/api/v1/ai/tutor` and enhanced AI corrections. All core N5–N1 lessons, SRS, 18 games, 10 mock tests, Kana, Kanji, and deterministic drills work without it.
+- **Hệ điều hành:** Windows 10/11, Linux hoặc macOS.
+- **Node.js:** Tối thiểu `v22.5+` (bắt buộc để dùng `node:sqlite`), **khuyến nghị `v22.14+` hoặc `v24.x` LTS** (đã kiểm chứng trên `v24.19.0`).
+- **Trình quản lý gói:** `npm` (đã kiểm chứng trên `11.17.0`).
+- **Cơ sở dữ liệu:** SQLite 3 nhúng sẵn (không cần cài đặt máy chủ cơ sở dữ liệu bên ngoài).
+- **Dịch vụ ngoài (Tùy chọn):** Khóa Google Gemini API (`GEMINI_API_KEY`) để bật trợ lý tạo sinh trên `/api/v1/ai/tutor` và nâng cao chấm lỗi AI. Toàn bộ bài học N5–N1, SRS, 18 trò chơi, 10 đề thi thử, Kana, Kanji và các công cụ chia thể/phát âm hoạt động hoàn toàn bình thường mà không cần khóa này.
 
 ---
 
-## Installation Guide
+## Hướng dẫn cài đặt
 
 ```bash
-# 1. Clone or navigate to the project directory
+# 1. Tải mã nguồn về máy
 git clone https://github.com/cuonghk1108/HUST-NIHONGO.git
 cd HUST-NIHONGO
 
-# 2. Install dependencies
+# 2. Cài đặt thư viện phụ thuộc
 npm install --legacy-peer-deps
 
-# 3. Create your local environment file from the template
+# 3. Tạo tệp cấu hình môi trường cục bộ từ tệp mẫu
 cp .env.example .env
-# (Windows PowerShell: Copy-Item .env.example .env)
+# (Trên Windows PowerShell: Copy-Item .env.example .env)
 
-# 4. Initialize SQLite schema and seed N5–N1 curriculum data (idempotent)
+# 4. Khởi tạo bảng SQLite và nạp dữ liệu giáo trình chuẩn N5–N1 (an toàn chạy lại nhiều lần)
 npm run seed
 
-# 5. Start the full-stack development server (Express API + WebSocket + Vite HMR)
+# 5. Khởi chạy máy chủ Full-Stack (Express API + WebSocket + Vite HMR)
 npm run dev
 ```
 
-Open `http://localhost:5000` (when `PORT=5000` is set in `.env`; defaults to `3000` if `PORT` is omitted).
+Mở trình duyệt tại `http://localhost:5000` (nếu giữ `PORT=5000` trong `.env`; mặc định là `3000` khi bỏ trống `PORT`).
 
-**Windows Quick Start:** You can also double-click [`star.bat`](./star.bat) in the project root to verify Node/npm, auto-install dependencies, seed `hust_nihongo.db` if absent, launch the server, and open the browser automatically.
+**Khởi chạy nhanh trên Windows:** Bạn có thể nhấn đúp vào tệp [`star.bat`](./star.bat) để tự động kiểm tra Node/npm, tự cài đặt `node_modules` & khởi tạo `hust_nihongo.db` nếu chưa có, khởi chạy máy chủ và tự mở trình duyệt.
 
-**Verify the Server:**
+**Kiểm tra máy chủ hoạt động:**
 ```bash
 curl http://localhost:5000/api/v1/health
 ```
-Expected response (`200 OK`): JSON containing `"status": "healthy"`, `"ok": true`, and `"version": "1.0.0"`.
+Phản hồi hợp lệ (`200 OK`) trả về JSON có `"status": "healthy"`, `"ok": true` và `"version": "1.0.0"`.
 
 ---
 
-## Environment Variables
+## Biến môi trường
 
-All variables below are verified directly against `process.env.*` / `import.meta.env.*` usages in the codebase. Never commit `.env` or real secrets.
+Toàn bộ 15 biến môi trường dưới đây được đối chiếu trực tiếp từ mã nguồn (`process.env.*` / `import.meta.env.*`). Tuyệt đối không đưa tệp `.env` thật lên Git.
 
-| Variable | Required | Default / Behavior | Description | Example |
+| Biến môi trường | Bắt buộc | Mặc định / Hành vi | Mô tả | Giá trị ví dụ |
 | --- | --- | --- | --- | --- |
-| `PORT` | No | `3000` in `server.ts` (`5000` in `.env.example`) | HTTP & WebSocket server port for `npm run dev` / `npm start` | `5000` |
-| `API_PORT` | No | Falls back to `PORT` or `3001` | Port for standalone API-only entry (`server/index.ts`) | `3001` |
-| `NODE_ENV` | Prod: Yes | `development` | Enables static `dist/` serving, `Secure` cookies, HSTS, strict JWT/seed checks in `production` | `production` |
-| `JWT_SECRET` | **Prod: Yes** | Dev fallback only when `NODE_ENV !== 'production'` | HS256 signing key (must be >= 16 chars in production; recommend 32+ random bytes) | `replace-with-32-byte-random-hex` |
-| `CORS_ALLOWED_ORIGINS` | Prod: Yes | `localhost` / `127.0.0.1` allowed in non-prod | Comma-separated origin allowlist enforced across CORS, CSRF `/auth/refresh`, and `/ws/arena` | `https://app.example.com` |
-| `TRUST_PROXY` | Prod behind proxy | `true` automatically in `production` | Enables Express `trust proxy` for accurate client IP & rate limiting behind Nginx/Caddy | `true` |
-| `DB_PATH` | No | `./hust_nihongo.db` | Custom SQLite database file path (use `:memory:` for ephemeral testing) | `/var/lib/hust-nihongo/hust_nihongo.db` |
-| `VITE_API_URL` | No | Empty (same-origin `/api/v1`) | Frontend API origin override for split deployments or Capacitor mobile builds | `https://api.example.com` |
-| `REQUIRE_EMAIL_VERIFICATION` | No | `false` | When `true`, blocks login until email verification code is submitted | `false` |
-| `GEMINI_API_KEY` | No | Disabled (`503` on `/ai/tutor`) | Optional Google Gemini API key for AI Sensei, Journal, OCR & Voice Call | `your-gemini-api-key` |
-| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model ID passed to `@google/genai` | `gemini-2.5-flash` |
-| `SEED_ADMIN_PASSWORD` | Prod seed: Yes | Dev-only fallback in non-prod | Password for seeded Admin account (`>= 12` chars required if seeding in `production`) | `ReplaceWithStrongAdminPass123` |
-| `SEED_DEMO_PASSWORD` | Prod seed: Yes | Dev-only fallback in non-prod | Password for seeded Demo Learner account (`>= 12` chars required if seeding in `production`) | `ReplaceWithStrongDemoPass123` |
-| `DISABLE_HMR` | No | `false` | Set `true` to disable Vite HMR in `vite.config.ts` | `false` |
-| `DISABLE_RATE_LIMIT` | Test only | Active | Only honored when `NODE_ENV === 'test'` AND set to `true` or `1` | `true` |
+| `PORT` | Không | `3000` trong `server.ts` (`5000` ở `.env.example`) | Cổng chạy máy chủ HTTP & WebSocket cho `npm run dev` / `npm start` | `5000` |
+| `API_PORT` | Không | Fallback sang `PORT` hoặc `3001` | Cổng riêng khi chạy chế độ chỉ API (`server/index.ts`) | `3001` |
+| `NODE_ENV` | Prod: Có | `development` | Bật phục vụ `dist/`, cookie `Secure`, HSTS và kiểm tra chặt `JWT_SECRET` ở `production` | `production` |
+| `JWT_SECRET` | **Prod: Có** | Chỉ có giá trị dev khi `NODE_ENV !== 'production'` | Khóa ký JWT HS256 (tối thiểu 16 ký tự ở Prod; khuyến nghị chuỗi ngẫu nhiên >= 32 byte) | `thay-bang-chuoi-ngau-nhien-32-ky-tu` |
+| `CORS_ALLOWED_ORIGINS` | Prod: Có | Tự cho phép `localhost`/`127.0.0.1` ngoài Prod | Danh sách miền hợp lệ cách nhau bởi dấu phẩy cho CORS, CSRF `/auth/refresh` & `/ws/arena` | `https://app.example.com` |
+| `TRUST_PROXY` | Prod sau Proxy | Tự bật `true` khi `NODE_ENV=production` | Bật `trust proxy` của Express để đọc đúng IP thật sau Nginx/Caddy | `true` |
+| `DB_PATH` | Không | `./hust_nihongo.db` | Đường dẫn tệp cơ sở dữ liệu SQLite (dùng `:memory:` khi kiểm thử) | `/var/lib/hust-nihongo/hust_nihongo.db` |
+| `VITE_API_URL` | Không | Để trống (dùng cùng miền `/api/v1`) | Địa chỉ máy chủ API khi tách Frontend/Backend hoặc đóng gói Capacitor | `https://api.example.com` |
+| `REQUIRE_EMAIL_VERIFICATION` | Không | `false` | Đặt `true` để yêu cầu xác minh mã email trước khi đăng nhập | `false` |
+| `GEMINI_API_KEY` | Không | Tắt (trả `503` trên `/ai/tutor`) | Khóa Google Gemini API tùy chọn cho AI Sensei, Nhật ký AI, OCR & Voice Call | `your-gemini-api-key` |
+| `GEMINI_MODEL` | Không | `gemini-2.5-flash` | Tên mô hình Gemini truyền vào `@google/genai` | `gemini-2.5-flash` |
+| `SEED_ADMIN_PASSWORD` | Seed Prod: Có | Chỉ có fallback khi không ở Prod | Mật khẩu tài khoản Admin khi chạy `npm run seed` (bắt buộc >= 12 ký tự ở Prod) | `ReplaceWithStrongAdminPass123` |
+| `SEED_DEMO_PASSWORD` | Seed Prod: Có | Chỉ có fallback khi không ở Prod | Mật khẩu tài khoản Học viên mẫu khi seed (bắt buộc >= 12 ký tự ở Prod) | `ReplaceWithStrongDemoPass123` |
+| `DISABLE_HMR` | Không | `false` | Đặt `true` để tắt Vite HMR trong `vite.config.ts` | `false` |
+| `DISABLE_RATE_LIMIT` | Chỉ Test | Luôn bật giới hạn tốc độ | Chỉ có tác dụng khi đồng thời `NODE_ENV === 'test'` và đặt `true`/`1` | `true` |
 
 ---
 
-## Configuration & Startup Commands
+## Cấu hình & Các lệnh khởi chạy
 
-All scripts below are verified from `package.json`:
+Toàn bộ lệnh dưới đây đã được xác minh trực tiếp trong `package.json`:
 
-| Task | Command | Description |
+| Tác vụ | Câu lệnh | Mô tả |
 | --- | --- | --- |
-| **Install** | `npm install --legacy-peer-deps` | Installs frontend, backend, and test dependencies. |
-| **Seed Database** | `npm run seed` | Runs `tsx server/db/seeds.ts` idempotently (N5–N1 curriculum, 18 games, 10 mock tests, 9 milestones, 3 starter decks). |
-| **Development (Full-Stack)** | `npm run dev` | Starts `server.ts` with Express API, `/ws/arena`, and Vite HMR on one port. |
-| **Development (API Only)** | `npm run server` | Starts standalone Express API via `server/index.ts` (without Vite middleware). |
-| **Windows One-Click** | `.\star.bat` | Checks Node/npm, auto-installs/seeds if needed, starts server, opens browser. |
-| **Type Check** | `npm run typecheck` | Runs `tsc --noEmit` in strict mode across `src/`, `server/`, and `tests/`. |
-| **Static Lint & Guards** | `npm run lint` | Runs strict unused-symbol TS checks + `scripts/lint.mjs` (ESLint + `localStorage` token guard). |
-| **Automated Tests** | `npm test` | Runs all 7 test suites (**57 tests**) against isolated SQLite `:memory:`. |
-| **Production Build** | `npm run build` | Compiles optimized chunk-split frontend bundle into `dist/`. |
-| **Preview Build** | `npm run preview` | Previews `dist/` locally via Vite. |
-| **Production Start** | `npm start` | Starts `NODE_ENV=production tsx server.ts` serving `dist/` + API + WebSocket. *(Windows PowerShell: `$env:NODE_ENV="production"; npx tsx server.ts`)* |
-| **Clean Build** | `npm run clean` | Deletes the `dist/` build output directory. |
+| **Cài đặt thư viện** | `npm install --legacy-peer-deps` | Cài đặt toàn bộ gói phụ thuộc cho Frontend, Backend và Kiểm thử. |
+| **Khởi tạo dữ liệu** | `npm run seed` | Chạy `tsx server/db/seeds.ts` nạp giáo trình N5–N1, 18 game, 10 đề thi thử, 9 mốc và 3 bộ thẻ mẫu. |
+| **Phát triển Full-Stack** | `npm run dev` | Chạy `server.ts` gộp Express API, WebSocket `/ws/arena` và Vite HMR trên cùng một cổng. |
+| **Chỉ chạy API** | `npm run server` | Chạy độc lập máy chủ REST API qua `server/index.ts`. |
+| **Khởi động nhanh Windows** | `.\star.bat` | Tự kiểm tra Node/npm, cài đặt/seed nếu thiếu, chạy server và mở trình duyệt. |
+| **Kiểm tra TypeScript** | `npm run typecheck` | Chạy `tsc --noEmit` chế độ Strict cho toàn bộ `src/`, `server/` và `tests/`. |
+| **Kiểm tra Lint & Bảo mật** | `npm run lint` | Kiểm tra biến thừa TS + `scripts/lint.mjs` (ESLint & chặn lưu token vào `localStorage`). |
+| **Chạy kiểm thử tự động** | `npm test` | Chạy toàn bộ 7 bộ kiểm thử (**57 ca test**) trên SQLite `:memory:` cách ly. |
+| **Đóng gói Production** | `npm run build` | Biên dịch và tối ưu phân mảnh giao diện SPA vào thư mục `dist/`. |
+| **Xem trước bản Build** | `npm run preview` | Chạy thử bản đóng gói `dist/` qua Vite preview. |
+| **Chạy bản Production** | `npm start` | Chạy `NODE_ENV=production tsx server.ts`. *(Trên Windows PowerShell: `$env:NODE_ENV="production"; npx tsx server.ts`)* |
+| **Dọn thư mục build** | `npm run clean` | Xóa thư mục `dist/`. |
 
 ---
 
-## Getting Started & User Guide
+## Hướng dẫn bắt đầu & Sử dụng
 
-1. **Quick Exploration (Guest Mode):** Visit `/` and enter Guest Mode to browse the N5–N1 curriculum, Kana tables, 220 N5 Kanji roadmap, Graded Readers, and conjugation drills immediately.
-2. **Create a Learner Account:** Register at `/register` (password >= 8 chars with letter + digit) and complete `/onboarding` to set your target JLPT level, daily study minutes, and timezone. Any local Guest progress can be merged into your new account.
-3. **Complete Your First Verified Lesson:** Open `/courses/N5` → pick a Unit → finish a Lesson quiz with `>= 60%` to activate Day 1 of your **Daily Streak** and claim your first Milestone reward at `/streak`.
-4. **Daily Loop:** Review due SM-2 cards (`/review`), clear mistakes (`/drills`), practice speaking or N5 Kaiwa videos (`/courses/N5`, `/skills`), train with 18 games (`/games`) or Live 1v1 Arena (`/arena`), and track progress at `/analytics`.
-5. **Administration:** Sign in with an account having `role = 'admin'` to open `/admin` for analytics, user moderation, CMS content management, classrooms, and MP4 Kaiwa video uploads.
+1. **Khám phá nhanh không cần tài khoản (Chế độ Khách):** Mở `/` và chọn chế độ Khách để xem giáo trình N5–N1, bảng chữ cái Kana, lộ trình 220 Kanji N5, truyện ngắn Graded Reader và luyện chia thể.
+2. **Đăng ký & Thiết lập mục tiêu:** Đăng ký tại `/register` (mật khẩu >= 8 ký tự gồm cả chữ và số), hoàn thành `/onboarding` để chọn cấp độ mục tiêu, số phút học mỗi ngày và múi giờ. Tiến độ học ở chế độ Khách sẽ được gộp an toàn vào tài khoản.
+3. **Hoàn thành bài học đầu tiên:** Vào `/courses/N5` → chọn một Unit → hoàn thành bài kiểm tra trong bài học đạt tối thiểu `60%` để kích hoạt Ngày 1 của **Daily Streak** và nhận thưởng cột mốc đầu tiên tại `/streak`.
+4. **Chu trình ôn tập hằng ngày:** Ôn thẻ SRS đến hạn (`/review`), xóa lỗi sai (`/drills`), luyện nói hoặc xem video Kaiwa N5 (`/courses/N5`, `/skills`), thi đấu qua 18 trò chơi (`/games`) hoặc Đấu trường 1v1 (`/arena`), theo dõi biểu đồ tiến độ tại `/analytics`.
+5. **Quản trị hệ thống:** Đăng nhập bằng tài khoản có `role = 'admin'` và truy cập `/admin` để xem thống kê DAU/MAU, quản lý người dùng, chỉnh sửa học liệu, quản lý lớp học và tải lên video Kaiwa MP4.
 
-For full step-by-step instructions across all 37 frontend routes, see [docs/user-guide.md](./docs/user-guide.md).
+Xem hướng dẫn chi tiết từng bước theo từng vai trò trên đủ 37 trang tại [docs/user-guide.md](./docs/user-guide.md).
 
 ---
 
-## User Roles & Permission Matrix
+## Vai trò người dùng & Ma trận phân quyền
 
-Exactly **three access tiers** exist in the source code (`users.role IN ('user', 'admin')` plus unauthenticated **Guest** access):
+Hệ thống chỉ có đúng **3 mức truy cập thực tế** trong mã nguồn (`users.role IN ('user', 'admin')` và **Khách chưa đăng nhập**):
 
-| Feature / Resource | Admin (`role='admin'`) | User (`role='user'`) | Guest (Unauthenticated) | Backend Enforcement |
+| Chức năng / Tài nguyên | Quản trị viên (`admin`) | Học viên (`user`) | Khách (Chưa đăng nhập) | Cơ chế kiểm soát Backend |
 | --- | --- | --- | --- | --- |
-| Public Curriculum Catalog (N5–N1, 220 Kanji, Kana, Readers, Counters, Confusables, Idioms) | Read + Progress | Read + Progress | Read-Only | `optionalAuthMiddleware` |
-| Auth Endpoints (Register, Login, Forgot/Reset Password, Verify Email, Refresh) | Allowed (Rate-limited) | Allowed (Rate-limited) | Allowed (Rate-limited) | `authRateLimit`, `verifySameOriginMiddleware` |
-| Own Profile, Sessions, Settings, Notifications, JSON Export, Password/Email Change | Own Account (No self-delete) | Own Account | `401 Unauthorized` | `authMiddleware` + `user_id = req.user.id` |
-| Verified Lessons, SM-2 SRS, Daily Streak, Freeze, 9 Milestones, 18 Games, 10 Mock Tests | Allowed (Own) | Allowed (Own) | `401 Unauthorized` | `authMiddleware` + Server grading + Idempotency |
-| Custom Decks & Anki CSV Import/Export | Edit Own & System Starter Decks | Edit Own Only (`403` on System/Other) | Export Public Decks Only | `authMiddleware` + Owner/Admin BOLA check |
-| Live Arena Match Save, Study Clans, Journals, Rirekisho CV, Sakura Coin Shop, Pomodoro | Allowed (Own) | Allowed (Own) | `401 Unauthorized` | `authMiddleware` + Atomic SQLite tx + Bounds |
-| Admin CMS (`/admin`, Analytics, Users, Milestones, Content CRUD, Classrooms, MP4 Uploads, Audit Logs) | Full Access + Mandatory Audit Log | `403 Forbidden` | `401 Unauthorized` | `authMiddleware` + `adminOnly` |
+| Danh mục học công khai (N5–N1, 220 Kanji, Kana, Reader, Từ đếm, Thành ngữ) | Đọc + Tiến độ | Đọc + Tiến độ | Chỉ đọc | `optionalAuthMiddleware` |
+| Xác thực (Đăng ký, Đăng nhập, Quên/Đặt lại MK, Xác minh Email, Refresh) | Được phép (RL) | Được phép (RL) | Được phép (RL) | `authRateLimit`, `verifySameOriginMiddleware` |
+| Hồ sơ cá nhân, Phiên thiết bị, Cài đặt, Thông báo, Xuất JSON, Đổi MK/Email | Tài khoản mình (cấm tự xóa Admin) | Tài khoản mình | `401 Unauthorized` | `authMiddleware` + `user_id = req.user.id` |
+| Bài học xác thực, SRS SM-2, Daily Streak, Freeze, 9 Mốc, 18 Game, 10 Đề thi thử | Được phép (cá nhân) | Được phép (cá nhân) | `401 Unauthorized` | `authMiddleware` + Chấm điểm server + Idempotency |
+| Bộ thẻ chuyên ngành & Nhập/Xuất Anki CSV | Sửa bộ của mình & bộ mẫu hệ thống | Chỉ sửa bộ mình tạo (`403` bộ hệ thống/người khác) | Chỉ xuất bộ công khai | `authMiddleware` + Kiểm tra chủ sở hữu/Admin |
+| Lưu trận Arena, Study Clans, Nhật ký AI, CV `履歴書`, Cửa hàng Sakura, Pomodoro | Được phép (cá nhân) | Được phép (cá nhân) | `401 Unauthorized` | `authMiddleware` + Giao dịch SQLite nguyên tử |
+| Quản trị CMS (`/admin`, Thống kê, Users, Mốc thưởng, Nội dung, Lớp học, Upload MP4, Audit Log) | Toàn quyền + Bắt buộc ghi Audit Log | `403 Forbidden` | `401 Unauthorized` | `authMiddleware` + `adminOnly` |
 
 ---
 
-## Main Business Workflows
+## Luồng nghiệp vụ chính
 
-### Verified Lesson Completion & Daily Streak Engine
+### Luồng Hoàn thành Bài học có Xác thực & Cập nhật Daily Streak
 
 ```mermaid
 flowchart TD
-  A["Learner starts lesson\nPOST /api/v1/learning/lessons/:id/start"] --> B["Server creates lesson_attempts row\nQuiz answers hidden from client"]
-  B --> C["Learner submits quiz + idempotencyKey\nPOST /api/v1/learning/lessons/:id/complete"]
-  C --> D{"Duplicate\nidempotencyKey?"}
-  D -->|Yes| E["Return prior completion\n(No double XP / Streak)"]
-  D -->|No| F{"Server-graded score\n>= min_pass_score (60%)?"}
-  F -->|No| G["Record failed attempt\n0 XP • Streak unchanged"]
-  F -->|Yes| H["SQLite BEGIN IMMEDIATE tx\nCompute local_date via user timezone\nUpsert streak_days & user_streaks\nCredit XP/Coins & unlock Milestones"]
+  A["Học viên bắt đầu bài học\nPOST /api/v1/learning/lessons/:id/start"] --> B["Máy chủ tạo bản ghi lesson_attempts\nĐáp án trắc nghiệm được ẩn khỏi Client"]
+  B --> C["Học viên nộp bài + idempotencyKey\nPOST /api/v1/learning/lessons/:id/complete"]
+  C --> D{"Trùng khóa\nidempotencyKey?"}
+  D -->|Có| E["Trả lại kết quả đã ghi nhận\n(Không cộng trùng XP / Streak)"]
+  D -->|Không| F{"Điểm máy chủ chấm\n>= min_pass_score (60%)?"}
+  F -->|Không| G["Lưu kết quả chưa đạt\n0 XP • Giữ nguyên Streak"]
+  F -->|Có| H["Giao dịch SQLite BEGIN IMMEDIATE\nTính local_date theo múi giờ người dùng\nCập nhật streak_days & user_streaks\nCộng XP/Coin & mở khóa Mốc thưởng"]
 ```
 
-Additional workflows (Authentication & Refresh Token Rotation with Reuse Detection, and Real-Time 1v1 Arena WebSocket protocol) are documented with sequence diagrams in [docs/architecture.md](./docs/architecture.md).
+Các luồng nghiệp vụ quan trọng khác (Xác thực & Xoay vòng Refresh Token phát hiện tái sử dụng, Đấu trường 1v1 WebSocket `/ws/arena`) được vẽ chi tiết bằng sơ đồ tuần tự trong [docs/architecture.md](./docs/architecture.md).
 
 ---
 
-## API Documentation
+## Tài liệu API
 
-The backend exposes **146 HTTP endpoints** across **11 modular Express routers** + **6 direct health/AI endpoints** + **1 WebSocket endpoint (`/ws/arena`)**:
+Backend cung cấp tổng cộng **146 HTTP endpoints** trên **11 Express Routers** + **6 endpoint trực tiếp** + **1 kênh WebSocket (`/ws/arena`)**:
 
-| Prefix / Endpoint | Source File | Count | Primary Responsibilities |
-| --- | --- | --- | --- |
-| `/api/health`, `/api/v1/health`, `/api/v1/ai/*` | `server/app.ts` | 6 | Health probes, AI Sensei Tutor, AI Speaking Evaluate & Roleplay |
-| `/api/v1/auth/*` | `server/routes/authRoutes.ts` | 15 | Register, login, refresh rotation, logout/logout-all, reset/verify, sessions, guest-merge |
-| `/api/v1/users/*` | `server/routes/userRoutes.ts` | 11 | Profile CRUD, password/email change, account deletion, JSON export, settings, notifications |
-| `/api/v1/learning/*` | `server/routes/learningRoutes.ts` | 23 | N5–N1 levels/units/lessons, SM-2 SRS, vocab/grammar/kanji/N5 roadmap, Kaiwa, 4 skills, 10 mock tests, search |
-| `/api/v1/progress/*` | `server/routes/progressRoutes.ts` | 4 | Overview, weekly/monthly series, unified study session history |
-| `/api/v1/streak/*` | `server/routes/streakRoutes.ts` | 7 | Streak status, monthly heatmap calendar, milestones, rewards claim, history, Streak Freeze |
-| `/api/v1/rewards/*` | `server/routes/rewardRoutes.ts` | 6 | Leaderboard, milestones claim, 12 achievements, reward ledger, coin-to-freeze exchange |
-| `/api/v1/games/*` | `server/routes/gameRoutes.ts` | 6 | 18 game definitions, history, server-managed start/answer/complete |
-| `/api/v1/v2/*` | `server/routes/v2Routes.ts` | 44 | Pitch, KanjiVG, conjugation, mistakes SM-2, readers, placement, X-Ray, OCR, journal, voice call, career, decks/CSV, arena/clans, admin classrooms & video upload |
-| `/api/v1/v3/*` | `server/routes/v3Routes.ts` | 13 | Kana 104×2, onomatopoeia, idioms, noise listening, survival simulator, Rirekisho CV, A4 worksheets, Sakura Garden shop, Pomodoro |
-| `/api/v1/admin/*` | `server/routes/adminRoutes.ts` | 9 | Admin analytics, user listing/status, milestones config, CMS content CRUD, streak & audit logs |
-| `/api/v1/media/*` | `server/routes/mediaRoutes.ts` | 2 | HTTP `206 Partial Content` streaming for 25 bundled N5 Kaiwa videos & Admin uploads |
-| `ws://<host>/ws/arena` | `server/services/arenaWsServer.ts` | 1 WS | Real-time 1v1 Vocab/Kanji Arena rooms (`Origin` verified, 16 KB maxPayload, server-clamped scores) |
+| Tiền tố / Điểm cuối | Tệp mã nguồn | Số lượng | Chức năng chính |
+| --- | --- | :---: | --- |
+| `/api/health`, `/api/v1/health`, `/api/v1/ai/*` | `server/app.ts` | 6 | Kiểm tra sức khỏe hệ thống, AI Sensei Tutor, Chấm phát âm & Roleplay AI |
+| `/api/v1/auth/*` | `server/routes/authRoutes.ts` | 15 | Đăng ký, đăng nhập, xoay vòng refresh, đăng xuất/toàn bộ, quên MK, xác minh, phiên, gộp Guest |
+| `/api/v1/users/*` | `server/routes/userRoutes.ts` | 11 | Hồ sơ, đổi mật khẩu/email, xóa tài khoản, xuất JSON, cài đặt, thông báo |
+| `/api/v1/learning/*` | `server/routes/learningRoutes.ts` | 23 | N5–N1 cấp độ/Unit/bài học, SRS SM-2, từ vựng/ngữ pháp/Kanji/lộ trình N5, Kaiwa, 4 kỹ năng, 10 đề thi thử, tìm kiếm |
+| `/api/v1/progress/*` | `server/routes/progressRoutes.ts` | 4 | Tổng quan tiến độ, chuỗi 7 ngày/30 ngày, lịch sử phiên học hợp nhất |
+| `/api/v1/streak/*` | `server/routes/streakRoutes.ts` | 7 | Trạng thái Streak, lịch Heatmap tháng, mốc thưởng, nhận thưởng, lịch sử, Streak Freeze |
+| `/api/v1/rewards/*` | `server/routes/rewardRoutes.ts` | 6 | Bảng xếp hạng, nhận mốc thưởng, 12 huy hiệu thành tựu, sổ cái thưởng, đổi Coin lấy Freeze |
+| `/api/v1/games/*` | `server/routes/gameRoutes.ts` | 6 | Danh sách 18 trò chơi, lịch sử chơi, bắt đầu/trả lời từng câu/hoàn thành trên server |
+| `/api/v1/v2/*` | `server/routes/v2Routes.ts` | 44 | Trọng âm, KanjiVG, chia thể, sổ lỗi SM-2, Reader, kiểm tra đầu vào, X-Ray, OCR, nhật ký, Voice Call, công sở, bộ thẻ/CSV, Arena/Clans, quản trị lớp học & upload MP4 |
+| `/api/v1/v3/*` | `server/routes/v3Routes.ts` | 13 | Kana 104×2, tượng thanh, thành ngữ, nghe nhiễu, sinh tồn Nhật, CV `履歴書`, phiếu A4, Vườn Sakura, Pomodoro |
+| `/api/v1/admin/*` | `server/routes/adminRoutes.ts` | 9 | Thống kê quản trị, danh sách/khóa user, cấu hình mốc thưởng, CRUD học liệu, log Streak & Audit Log |
+| `/api/v1/media/*` | `server/routes/mediaRoutes.ts` | 2 | Phát video MP4 chuẩn HTTP `206 Partial Content` cho 25 video Kaiwa N5 và video Admin tải lên |
+| `ws://<host>/ws/arena` | `server/services/arenaWsServer.ts` | 1 WS | Phòng đấu từ vựng/Kanji 1v1 thời gian thực (kiểm tra `Origin`, giới hạn khung 16 KB, kẹp điểm server) |
 
-See [docs/api.md](./docs/api.md) for the complete endpoint-by-endpoint table, Zod validation rules, rate limits, error codes, and request/response payloads.
+Xem bảng đặc tả đầy đủ từng endpoint, tham số, giới hạn tốc độ, mã lỗi chuẩn và ví dụ Request/Response thực tế tại [docs/api.md](./docs/api.md).
 
 ---
 
-## Database Schema & ERD
+## Cơ sở dữ liệu & Sơ đồ ERD
 
-Persistence runs on SQLite 3 (`node:sqlite` `DatabaseSync`) with `PRAGMA foreign_keys = ON`, `PRAGMA journal_mode = WAL`, `PRAGMA busy_timeout = 5000`, **47 tables**, **17 secondary indexes**, and **57 idempotent column migrations**.
+Dữ liệu lưu trên SQLite 3 (`node:sqlite` `DatabaseSync`) với `PRAGMA foreign_keys = ON`, `PRAGMA journal_mode = WAL`, `PRAGMA busy_timeout = 5000`, gồm **47 bảng**, **17 chỉ mục phụ** và **57 migration cột tự động**.
 
 ```mermaid
 erDiagram
-  users ||--|| user_profiles : "profile"
-  users ||--o{ user_sessions : "sessions"
-  users ||--|| user_streaks : "streak"
-  users ||--o{ streak_days : "calendar"
-  users ||--o{ lesson_completion_events : "validated_lessons"
-  users ||--o{ vocabulary_progress : "sm2_vocab"
-  users ||--o{ user_mistakes : "sm2_mistakes"
-  users ||--o{ game_sessions : "18_games"
-  users ||--o{ mock_test_attempts : "10_mock_tests"
-  jlpt_levels ||--o{ curriculum_units : "87_units"
-  curriculum_units ||--o{ lessons : "348_lessons"
-  jlpt_levels ||--o{ vocabulary_items : "5637_words"
-  jlpt_levels ||--o{ grammar_points : "554_grammar"
+  users ||--|| user_profiles : "ho_so"
+  users ||--o{ user_sessions : "phien_thiet_bi"
+  users ||--|| user_streaks : "chuoi_ngay_hoc"
+  users ||--o{ streak_days : "lich_heatmap"
+  users ||--o{ lesson_completion_events : "bai_hoc_xac_thuc"
+  users ||--o{ vocabulary_progress : "srs_tu_vung"
+  users ||--o{ user_mistakes : "so_loi_sm2"
+  users ||--o{ game_sessions : "18_tro_choi"
+  users ||--o{ mock_test_attempts : "10_de_thi_thu"
+  jlpt_levels ||--o{ curriculum_units : "87_unit"
+  curriculum_units ||--o{ lessons : "348_bai_hoc"
+  jlpt_levels ||--o{ vocabulary_items : "5637_tu_vung"
+  jlpt_levels ||--o{ grammar_points : "554_ngu_phap"
   jlpt_levels ||--o{ kanji_items : "2330_kanji"
-  users ||--o{ custom_decks : "decks"
-  custom_decks ||--o{ custom_deck_cards : "cards"
+  users ||--o{ custom_decks : "bo_the_tu_tao"
+  custom_decks ||--o{ custom_deck_cards : "the_flashcard"
 ```
 
-See [docs/database.md](./docs/database.md) for all 47 table specifications, index definitions, seeding behavior, and WAL backup/restore procedures.
+Xem danh mục chi tiết đủ **47/47 bảng**, 17 chỉ mục, cơ chế seed và hướng dẫn sao lưu nóng WAL tại [docs/database.md](./docs/database.md).
 
 ---
 
-## Security Architecture
+## Kiến trúc bảo mật
 
-| Security Control | Implementation Summary | Source Location | Status |
+| Lớp bảo vệ | Triển khai thực tế trong mã nguồn | Vị trí tệp | Trạng thái |
 | --- | --- | --- | --- |
-| **JWT & Session Integrity** | HS256 with `iss`/`aud` pinning; Access Token (`2h`) in browser RAM only; `HttpOnly; SameSite=Lax` Refresh Cookie (`30d`) with SHA-256 hash rotation & reuse revocation | `server/middleware/auth.ts`, `src/api/client.ts` | `IMPLEMENTED` |
-| **Password & Brute-Force** | `bcryptjs` cost 10; min 8 chars (letter + digit); generic `401` login & non-enumerating forgot/resend endpoints; rate limit (`25/15m`) | `server/services/authService.ts`, `server/routes/authRoutes.ts` | `IMPLEMENTED` |
-| **RBAC & BOLA/IDOR** | Strict `authMiddleware` + `adminOnly`; owner/admin checks on Custom Decks (protects `user_id IS NULL` starter decks) & private CSV export | `server/middleware/auth.ts`, `server/services/advancedLearningService.ts` | `IMPLEMENTED` |
-| **CORS, CSRF & Headers** | Strict `isAllowedOrigin()` allowlist; CSRF Origin/Referer check on `/auth/refresh`; `X-Powered-By` disabled; CSP, COOP, CORP, `Permissions-Policy`, `no-store`, prod HSTS | `server/app.ts`, `server/middleware/auth.ts` | `IMPLEMENTED` |
-| **Injection & Upload Defenses** | 100% parameterized SQL (`?`); zero `dangerouslySetInnerHTML`/`eval` in `src/`; `avatarUrl` URL-scheme guard; CSV formula sanitization; pre-auth 55 MB DoS guard + MP4 `ftyp` magic-byte check | `server/app.ts`, `server/routes/v2Routes.ts`, `server/routes/mediaRoutes.ts` | `IMPLEMENTED` |
-| **WebSocket & Anti-Cheat** | CSWSH `Origin` guard, 16 KB `maxPayload`, 200-room cap/TTL, server-clamped `deltaScore` (`0\|100`); server-side grading & idempotency on lessons, games, exams, arena, Pomodoro | `server/services/arenaWsServer.ts`, `server/services/gameService.ts`, `server/routes/v3Routes.ts` | `IMPLEMENTED` |
-| **PWA Cache Privacy** | Service Worker caches only public read-only catalog endpoints; bypasses authenticated and PII paths | `public/sw.js` | `IMPLEMENTED` |
+| **Toàn vẹn JWT & Phiên** | Ghim thuật toán HS256 + `iss`/`aud`; Access Token (`2h`) chỉ lưu RAM; Refresh Cookie (`30d`) `HttpOnly; SameSite=Lax`, xoay vòng băm SHA-256 & thu hồi toàn bộ phiên khi phát hiện tái sử dụng | `server/middleware/auth.ts`, `src/api/client.ts` | `IMPLEMENTED` |
+| **Mật khẩu & Chống vét cạn** | `bcryptjs` cost 10; mật khẩu >= 8 ký tự (chữ + số); phản hồi `401`/`200` đồng nhất chống dò email; giới hạn tốc độ `25 req / 15 phút` | `server/services/authService.ts`, `server/routes/authRoutes.ts` | `IMPLEMENTED` |
+| **RBAC & Chống BOLA/IDOR** | Chặn chặt `authMiddleware` + `adminOnly`; khóa quyền sửa bộ thẻ hệ thống (`user_id IS NULL`) & chặn xuất CSV bộ thẻ riêng tư người khác | `server/middleware/auth.ts`, `server/services/advancedLearningService.ts` | `IMPLEMENTED` |
+| **CORS, CSRF & Security Headers** | Danh sách trắng `isAllowedOrigin()`; kiểm tra `Origin`/`Referer` trên `/auth/refresh`; tắt `X-Powered-By`; đủ CSP, COOP, CORP, `Permissions-Policy`, `no-store`, HSTS ở Prod | `server/app.ts`, `server/middleware/auth.ts` | `IMPLEMENTED` |
+| **Chống Injection & Bảo vệ Upload** | 100% SQL dùng tham số hóa (`?`); 0 chỗ dùng `dangerouslySetInnerHTML`/`eval` ở `src/`; lọc URL `avatarUrl`; khử công thức CSV (`'=`); chặn DoS 55 MB trước xác thực & kiểm tra magic bytes `ftyp` MP4 | `server/app.ts`, `server/routes/v2Routes.ts`, `server/routes/mediaRoutes.ts` | `IMPLEMENTED` |
+| **WebSocket & Chống gian lận** | Kiểm tra `Origin` chống CSWSH, `maxPayload: 16 KB`, tối đa 200 phòng/TTL 30p, kẹp `deltaScore` (`0\|100`); chấm điểm & idempotency phía server cho bài học, game, thi thử, Arena, Pomodoro | `server/services/arenaWsServer.ts`, `server/services/gameService.ts`, `server/routes/v3Routes.ts` | `IMPLEMENTED` |
+| **Riêng tư PWA Cache** | Service Worker chỉ cache danh sách trắng các API đọc công khai; bỏ qua hoàn toàn request có `Authorization` hoặc dữ liệu riêng tư | `public/sw.js` | `IMPLEMENTED` |
 
-Detailed security analysis and remediation evidence are available in [docs/security.md](./docs/security.md) and the full white-box audit report [HUST_Nihongo_Cybersecurity_Audit_Report.pdf](./HUST_Nihongo_Cybersecurity_Audit_Report.pdf).
+Xem chi tiết 17 lớp kiểm soát bảo mật tại [docs/security.md](./docs/security.md) và báo cáo kiểm toán bảo mật toàn diện 8 trang PDF tại [HUST_Nihongo_Cybersecurity_Audit_Report.pdf](./HUST_Nihongo_Cybersecurity_Audit_Report.pdf).
 
 ---
 
-## Testing & Quality Assurance
+## Kiểm thử & Đảm bảo chất lượng
 
-All verification checks below were executed directly against this repository on isolated SQLite `:memory:` databases:
+Toàn bộ kết quả dưới đây được thực thi và xác minh trực tiếp trên mã nguồn hiện tại (cơ sở dữ liệu SQLite `:memory:` cô lập):
 
-| Verification Suite | Command | Scope | Execution Status |
+| Hạng mục kiểm định | Câu lệnh | Phạm vi kiểm tra | Trạng thái thực thi |
 | --- | --- | --- | --- |
-| **TypeScript Strict Check** | `npm run typecheck` | Full-stack `src/`, `server/`, `tests/` | **Executed successfully** (`0` errors) |
-| **Static & Security Linter** | `npm run lint` | TS unused checks + ESLint + token/logo static guards (`scripts/lint.mjs`) | **Executed successfully** (`111` files, `0` errors) |
-| **Automated Test Suite** | `npm test` | 7 suites (`auth`, `streak`, `learning_games`, `admin_security`, `v2_features`, `v3_features`, `security_audit_regression`) | **Executed successfully** (`57/57 PASS` in `~2.9s`) |
-| **Dependency Security Audit** | `npm audit` | 350 installed packages | **Verified** (`0` vulnerabilities) |
-| **Production Build** | `npm run build` | Vite 8 + Rollup chunked SPA bundle (`dist/`) | **Verified** |
-| **Load Testing / Production Pen-Test** | N/A | Live TLS/WAF/k6 distributed load testing | **Not executed / Out of local scope** |
+| **Kiểm tra kiểu TypeScript** | `npm run typecheck` | Toàn bộ `src/`, `server/`, `tests/` | **Đã chạy thành công** (`0` lỗi) |
+| **Linter tĩnh & Bảo mật** | `npm run lint` | Biến thừa TS + ESLint + chặn lưu token ở `localStorage` (`scripts/lint.mjs`) | **Đã chạy thành công** (`111` tệp, `0` lỗi) |
+| **Bộ kiểm thử tự động** | `npm test` | 7 bộ test (`auth`, `streak`, `learning_games`, `admin_security`, `v2_features`, `v3_features`, `security_audit_regression`) | **Đã chạy thành công** (`57/57 PASS` trong ~2.9 giây) |
+| **Kiểm toán gói phụ thuộc** | `npm audit` | 350 gói phụ thuộc đã cài đặt | **Đã xác minh** (`0` lỗ hổng CVE) |
+| **Đóng gói Production** | `npm run build` | Bundle Vite 8 tách chunk (`dist/`) | **Đã xác minh** |
+| **Kiểm thử tải & Hạ tầng Prod** | N/A | TLS/WAF thực tế, kiểm thử tải phân tán k6 | **Chưa thực thi / Ngoài phạm vi local** |
 
 ---
 
-## CI/CD & Deployment
+## CI/CD & Triển khai Production
 
-- **CI/CD Pipelines:** `NOT IMPLEMENTED` — no `.github/workflows/` or GitLab CI configuration currently exists in the repository (no `.git` directory is initialized in this workspace).
-- **Docker:** `NOT IMPLEMENTED` — no `Dockerfile` or `docker-compose.yml` exists in the repository.
-- **Supported Production Path:** Single-node Node.js `v22.14+` / `v24.x` (`npm run build` → `npm start`) deployed behind an HTTPS reverse proxy (Nginx / Caddy / Cloudflare) with `NODE_ENV=production`, `TRUST_PROXY=true`, `CORS_ALLOWED_ORIGINS`, strong `JWT_SECRET` (32+ bytes), and WebSocket upgrade forwarding for `/ws/arena`.
-- **Mobile Packaging:** `CONFIGURED` via `capacitor.config.ts` (`appId: vn.edu.hust.nihongo`, `webDir: dist`) and `android/`.
+- **CI/CD Pipelines:** `NOT IMPLEMENTED` — hiện chưa có tệp cấu hình `.github/workflows/` hay GitLab CI trong kho mã nguồn.
+- **Docker:** `NOT IMPLEMENTED` — hiện chưa có `Dockerfile` hoặc `docker-compose.yml`.
+- **Mô hình Production được hỗ trợ:** Chạy đơn nút Node.js `v22.14+` / `v24.x` (`npm run build` → `npm start`) đặt sau Reverse Proxy có HTTPS/TLS (Nginx / Caddy / Cloudflare), bật `NODE_ENV=production`, `TRUST_PROXY=true`, `CORS_ALLOWED_ORIGINS`, `JWT_SECRET` mạnh (>= 32 byte) và cấu hình nâng cấp WebSocket cho `/ws/arena`.
+- **Đóng gói Di động:** `CONFIGURED` sẵn qua `capacitor.config.ts` (`appId: vn.edu.hust.nihongo`, `webDir: dist`) và thư mục `android/`.
 
-See [docs/deployment.md](./docs/deployment.md) for the complete Nginx TLS/WebSocket config, SQLite WAL backup/restore commands, health checks, and Capacitor steps.
-
----
-
-## Performance, Scalability & Maintenance
-
-- **Frontend Code Splitting:** `vite.config.ts` separates `vendor-react`, `vendor-router`, `vendor-icons`, and `vendor-charts` chunks to keep initial payloads lean.
-- **SQLite Concurrency:** WAL mode (`PRAGMA journal_mode = WAL`), `busy_timeout = 5000`, and 17 composite indexes support fast single-node reads and atomic writes.
-- **Media Efficiency:** Kaiwa MP4 videos stream via HTTP `206 Partial Content` capped at 2 MB chunks for instant scrubbing.
-- **Scaling Path:** For horizontal multi-instance deployments (>500 concurrent writers), replace the in-memory rate limiter (`server/middleware/auth.ts`) and WebSocket room map (`server/services/arenaWsServer.ts`) with Redis, and migrate SQLite to PostgreSQL.
-- **Health Monitoring:** Poll `GET /api/v1/health` (`200 OK`) and schedule daily online backups via SQLite `VACUUM INTO` (see [docs/deployment.md](./docs/deployment.md)).
+Xem đầy đủ cấu hình mẫu Nginx TLS + WebSocket, lệnh sao lưu/khôi phục SQLite WAL và quy trình đóng gói Android tại [docs/deployment.md](./docs/deployment.md).
 
 ---
 
-## Troubleshooting
+## Hiệu năng, Mở rộng & Bảo trì
 
-| Issue | Possible Cause | Solution |
+- **Phân mảnh mã Frontend:** `vite.config.ts` tách riêng các chunk `vendor-react`, `vendor-router`, `vendor-icons` và `vendor-charts` giúp tối ưu thời gian tải lần đầu.
+- **Tối ưu truy vấn SQLite:** Chế độ `WAL`, `busy_timeout = 5000` và 17 chỉ mục ghép đáp ứng tốt tác vụ đọc/ghi đồng thời trên một máy chủ.
+- **Phát video tối ưu:** Video Kaiwa MP4 stream chuẩn HTTP `206 Partial Content` với kích thước mỗi mảnh mặc định tối đa 2 MB giúp tua video mượt mà.
+- **Định hướng mở rộng:** Khi triển khai đa tiến trình vượt trên 500 người dùng ghi đồng thời, cần chuyển bộ giới hạn tốc độ (`server/middleware/auth.ts`) và trạng thái phòng WebSocket (`server/services/arenaWsServer.ts`) sang Redis, đồng thời chuyển cơ sở dữ liệu sang PostgreSQL.
+- **Giám sát & Sao lưu:** Theo dõi sức khỏe dịch vụ qua `GET /api/v1/health` (`200 OK`) và lập lịch sao lưu hằng ngày bằng `VACUUM INTO` (chi tiết tại [docs/deployment.md](./docs/deployment.md)).
+
+---
+
+## Xử lý sự cố thường gặp
+
+| Sự cố | Nguyên nhân có thể | Cách khắc phục |
 | --- | --- | --- |
-| **Installation failed (`ERESOLVE` peer dependency conflict)** | Strict peer resolution in newer `npm` versions against Vite/ESLint ecosystem packages | Run `npm install --legacy-peer-deps`. |
-| **Runtime error: `Cannot find module 'node:sqlite'`** | Node.js version is older than `v22.5.0` | Upgrade to **Node.js v22.14+ or v24.x LTS** (`node -v` to verify). |
-| **Server refuses to start in production (`JWT_SECRET` error)** | `NODE_ENV=production` requires `JWT_SECRET` with at least 16 characters | Generate a 32+ character cryptographically random `JWT_SECRET` in `.env`. |
-| **Port already in use (`EADDRINUSE`)** | Another process is listening on `PORT` (`5000` or `3000`) | Change `PORT` in `.env` or stop the conflicting process; on Windows, `star.bat` detects an already-running server automatically. |
-| **Database locked or corrupt backup (`SQLITE_BUSY` / missing writes)** | Backing up `hust_nihongo.db` without WAL checkpoint while writes are active | Use SQLite `VACUUM INTO './backup.db'` or stop the server before copying `hust_nihongo.db`, `-wal`, and `-shm`. |
-| **`403 CSRF_ORIGIN_REJECTED` or CORS blocked in production** | Frontend domain is missing from `CORS_ALLOWED_ORIGINS` | Add the exact protocol + domain (e.g., `https://your-domain.example`) to `CORS_ALLOWED_ORIGINS` in `.env`. |
-| **AI Sensei returns `503 Service Unavailable`** | `GEMINI_API_KEY` is unset or left as placeholder in `.env` | Set a valid `GEMINI_API_KEY` in `.env` and restart the server. All non-AI modules continue working without it. |
-| **`npm start` fails on Windows (`NODE_ENV` not recognized)** | `package.json` `"start"` uses POSIX inline env syntax | On Windows PowerShell run `$env:NODE_ENV="production"; npx tsx server.ts`. |
-| **Admin video upload returns `400 INVALID_MP4_SIGNATURE`** | Uploaded file is not a valid MP4 container (missing `ftyp` header bytes 4..7) or exceeds `55 MB` | Re-encode/export as standard `.mp4` (`video/mp4`) under 55 MB and retry with an Admin account. |
+| **Cài đặt thất bại (`ERESOLVE` peer dependency)** | Phiên bản `npm` mới kiểm tra peer dependency chặt giữa các gói hệ sinh thái Vite/ESLint | Chạy `npm install --legacy-peer-deps`. |
+| **Lỗi chạy: `Cannot find module 'node:sqlite'`** | Phiên bản Node.js cũ hơn `v22.5.0` | Nâng cấp lên **Node.js v22.14+ hoặc v24.x LTS** (kiểm tra bằng `node -v`). |
+| **Server từ chối khởi động ở Production (`JWT_SECRET`)** | `NODE_ENV=production` yêu cầu `JWT_SECRET` tối thiểu 16 ký tự | Khai báo chuỗi ngẫu nhiên >= 32 ký tự cho `JWT_SECRET` trong `.env`. |
+| **Cổng đã được sử dụng (`EADDRINUSE`)** | Tiến trình khác đang chiếm cổng `PORT` (`5000` hoặc `3000`) | Đổi `PORT` trong `.env` hoặc tắt tiến trình cũ; trên Windows `star.bat` tự phát hiện nếu server đã chạy sẵn. |
+| **Lỗi khóa DB hoặc bản sao lưu thiếu dữ liệu** | Sao chép trực tiếp `hust_nihongo.db` khi tiến trình đang ghi ở chế độ WAL | Dùng lệnh SQLite `VACUUM INTO './backup.db'` hoặc dừng server trước khi sao chép cả 3 tệp `.db`, `-wal`, `-shm`. |
+| **Lỗi `403 CSRF_ORIGIN_REJECTED` hoặc bị chặn CORS ở Prod** | Tên miền Frontend chưa được thêm vào `CORS_ALLOWED_ORIGINS` | Thêm chính xác giao thức + miền (vd: `https://your-domain.example`) vào `CORS_ALLOWED_ORIGINS`. |
+| **AI Sensei báo lỗi `503 Service Unavailable`** | Chưa cấu hình `GEMINI_API_KEY` hợp lệ trong `.env` | Điền `GEMINI_API_KEY` hợp lệ và khởi động lại server. Các phân hệ khác vẫn hoạt động bình thường. |
+| **`npm start` lỗi trên Windows (`NODE_ENV` không hợp lệ)** | Lệnh `start` trong `package.json` dùng cú pháp biến môi trường POSIX | Trên Windows PowerShell chạy: `$env:NODE_ENV="production"; npx tsx server.ts`. |
+| **Upload video Admin báo `400 INVALID_MP4_SIGNATURE`** | Tệp không phải định dạng MP4 chuẩn (thiếu byte `ftyp` ở vị trí 4..7) hoặc lớn hơn `55 MB` | Xuất lại tệp định dạng `.mp4` (`video/mp4`) dung lượng <= 55 MB và tải lên bằng tài khoản Admin. |
 
 ---
 
-## Known Limitations & Roadmap
+## Giới hạn hiện tại & Lộ trình phát triển
 
-### Known Limitations (Verified)
-- **No External SMTP Integration Yet:** Verification and password reset tokens are persisted and hashed in SQLite, but outbound email delivery via SMTP/Resend/SES is not yet connected.
-- **Single-Process State:** Rate limiting (`server/middleware/auth.ts`) and Live Arena rooms (`server/services/arenaWsServer.ts`) reside in process memory and require Redis for multi-instance horizontal scaling.
-- **Legacy Unused Config Files:** `firebase-applet-config.json`, `firebase-blueprint.json`, `firestore.rules`, and `public/assets/aistudio/*` remain in the directory from earlier prototyping even though the `firebase` package has been removed and the app runs exclusively on SQLite.
-- **No Automated CI/CD or Container Files:** `Dockerfile`, `docker-compose.yml`, and `.github/workflows/` are not yet included.
-- **No `LICENSE` File Present:** Software licensing terms are not yet formalized in a root `LICENSE` file.
+### Giới hạn hiện tại (Đã xác minh)
+- **Chưa tích hợp máy chủ gửi email SMTP ngoài:** Mã xác minh email và đặt lại mật khẩu đã được sinh, băm SHA-256 và lưu trong SQLite, nhưng chưa kết nối dịch vụ gửi thư thật (SMTP / Resend / SES).
+- **Trạng thái bộ nhớ đơn tiến trình:** Rate Limiter và phòng Đấu trường WebSocket lưu trong bộ nhớ tiến trình, cần Redis khi mở rộng ngang nhiều instance.
+- **Tệp cấu hình cũ không còn sử dụng:** `firebase-blueprint.json`, `firestore.rules` và `public/assets/aistudio/*` còn tồn tại từ giai đoạn thử nghiệm ban đầu dù gói `firebase` đã được gỡ bỏ hoàn toàn (tệp chứa key `firebase-applet-config.json` đã được loại trừ khỏi Git qua `.gitignore`).
+- **Chưa có Docker, CI/CD & tệp `LICENSE`:** Chưa bao gồm `Dockerfile`, `.github/workflows/` và tệp giấy phép `LICENSE` trong kho mã nguồn.
+- **25 video Kaiwa N5 MP4 (~300 MB) không đẩy lên Git:** Thư mục `media/kaiwa-n5/` được loại trừ qua `.gitignore` để giữ kho GitHub gọn nhẹ; triển khai thực tế cần đặt các tệp `kaiwa-01.mp4`..`kaiwa-25.mp4` vào đúng đường dẫn hoặc tải lên qua Admin CMS.
 
-### Roadmap (`PLANNED`)
-- Integrate transactional email delivery (SMTP / Resend / SES) for production verification and password resets.
-- Add `Dockerfile`, `docker-compose.yml`, and GitHub Actions CI (`typecheck` + `lint` + `test` + `build` + `npm audit`).
-- Remove legacy unused Firebase configuration artifacts before public release packaging.
-- Support optional Redis backing for multi-instance rate limiting and WebSocket Arena scaling, plus PostgreSQL adapter for high-concurrency deployments.
+### Lộ trình phát triển (`PLANNED`)
+- Tích hợp gửi email thực tế qua SMTP / Resend / AWS SES cho luồng xác minh và đặt lại mật khẩu.
+- Bổ sung `Dockerfile`, `docker-compose.yml` và quy trình CI GitHub Actions (`typecheck` + `lint` + `test` + `build` + `npm audit`).
+- Dọn sạch các tệp cấu hình thử nghiệm cũ trước khi đóng gói phát hành chính thức.
+- Hỗ trợ tùy chọn Redis cho Rate Limit & WebSocket đa máy chủ và bộ chuyển đổi PostgreSQL cho quy mô lớn.
 
 ---
 
-## Contributing & Development Guidelines
+## Đóng góp & Quy chuẩn phát triển
 
-1. **Before Submitting Changes:** Ensure all quality gates pass cleanly with zero regressions:
+1. **Kiểm tra bắt buộc trước khi gửi thay đổi:**
    ```bash
    npm run typecheck
    npm run lint
    npm test
    npm run build
    ```
-2. **Coding & Security Standards:**
-   - Maintain strict TypeScript (`strict: true`, no `any` escapes, no unused locals/parameters).
-   - Never persist access/refresh tokens in `localStorage` (enforced by `scripts/lint.mjs`).
-   - Use parameterized SQL queries (`?`) exclusively and validate all external input with `zod`.
-   - Keep security-sensitive grading, streak increments, and reward ledgers strictly server-side with `idempotency_key` protection.
-   - Add regression tests in `tests/` using isolated SQLite `:memory:` for every new endpoint or security fix.
+2. **Tiêu chuẩn mã nguồn & bảo mật:**
+   - Tuân thủ TypeScript Strict Mode (`strict: true`, không để biến hoặc tham số dư thừa).
+   - Không bao giờ lưu Access/Refresh Token trong `localStorage` (được kiểm soát tự động bởi `scripts/lint.mjs`).
+   - Sử dụng 100% truy vấn SQL tham số hóa (`?`) và xác thực đầu vào bằng `zod`.
+   - Mọi logic chấm điểm, tăng Daily Streak, giao dịch Coin/Thưởng phải xử lý phía máy chủ kèm `idempotency_key`.
+   - Bổ sung bài kiểm thử tự động trong `tests/` trên SQLite `:memory:` cho mọi tính năng hoặc bản vá mới.
 
 ---
 
-## Versioning & Changelog
+## Phiên bản & Nhật ký thay đổi
 
-- **Current Version:** `1.0.0` (verified in `package.json` and `/api/v1/health`).
-- **Highlights of Current Release (`1.0.0`):**
-  - Full JLPT N5–N1 curriculum (87 Units, 348 Lessons, 5,637 Vocabulary, 2,330 Kanji including 220 N5 Kanji Academy with visual illustrations, 554 Grammar points, 25 N5 Kaiwa MP4 videos).
-  - HUST Nihongo 2.0 & 3.0 suites (Kana 104×2 Academy, Conjugation Drill, Smart Mistake Notebook, 6 Graded Readers, Language Studio, Career Japanese, Custom Decks/Anki CSV, Live 1v1 WebSocket Arena, Expressions & Noise Listening, Japan Survival, `履歴書` CV Builder, Printable A4 Worksheets, Sakura Garden & Pomodoro).
-  - Comprehensive white-box cybersecurity remediation (`SEC-001`–`SEC-018`), `0` npm CVEs, and `57/57` passing automated & security regression tests.
-
----
-
-## License & Acknowledgements
-
-### License
-
-No `LICENSE` file is currently included in this repository (`Not verified` / unlicensed open-source distribution). Unless a separate license is explicitly granted in writing by the author, all rights remain reserved under the copyright notice below.
-
-### Acknowledgements
-
-- **Tatoeba Project (CC BY 2.0):** Referenced for selected Japanese–Vietnamese example sentences in the curriculum data.
-- **KanjiVG Project:** Referenced for open vector stroke-order SVG rendering in the Kanji stroke animator.
-- ***Minna no Nihongo Shokyu I Kanji I* Structure:** Used as the pedagogical roadmap reference for organizing the 220 N5 Kanji into 20 units, 35 basic strokes, and 4 review stages.
+- **Phiên bản hiện tại:** `1.0.0` (xác minh trong `package.json` và `/api/v1/health`).
+- **Điểm nhấn bản `1.0.0`:**
+  - Hoàn thiện giáo trình JLPT N5–N1 (87 Unit, 348 bài học, 5.637 từ vựng, 2.330 Kanji bao gồm Học viện 220 Kanji N5 kèm tranh minh họa, 554 ngữ pháp, 25 video Kaiwa N5).
+  - Triển khai đồng bộ hệ sinh thái HUST Nihongo 2.0 & 3.0 (Kana 104×2, Chia thể, Sổ lỗi SM-2, 6 Graded Reader, Language Studio AI/OCR/Voice Call, Tiếng Nhật công sở, Bộ thẻ Anki CSV, Đấu trường 1v1 WebSocket, Tượng thanh & Nghe nhiễu, Sinh tồn tại Nhật, CV `履歴書`, Phiếu A4, Vườn Sakura & Pomodoro).
+  - Hoàn tất kiểm toán & vá bảo mật hộp trắng (`SEC-001`–`SEC-018`), đạt `0` CVE trên `npm audit` và `57/57` kiểm thử tự động thành công.
 
 ---
 
-## 👨‍💻 Author & Contact
+## Giấy phép & Ghi nhận nguồn
+
+### Giấy phép (License)
+
+Hiện chưa có tệp `LICENSE` trong kho mã nguồn này (`Not verified`). Khi chưa có văn bản cấp phép riêng từ tác giả, toàn bộ quyền sở hữu và phân phối phần mềm được bảo lưu theo mục Bản quyền bên dưới.
+
+### Ghi nhận nguồn tham khảo
+
+- **Dự án Tatoeba (CC BY 2.0):** Tham khảo một số câu ví dụ song ngữ Nhật – Việt trong dữ liệu học liệu.
+- **Dự án KanjiVG:** Tham khảo dữ liệu vector nét viết Kanji mở cho tính năng hoạt ảnh thứ tự nét.
+- **Cấu trúc *Minna no Nihongo Shokyu I Kanji I*:** Tham khảo khung sư phạm để hệ thống hóa 220 Kanji N5 theo 20 Unit, 35 nét cơ bản và 4 chặng ôn tập.
+
+---
+
+## 👨‍💻 Tác giả & Liên hệ (Author & Contact)
 
 **Võ Xuân Cường**  
-*Project Developer & Maintainer*
+*Project Developer & Maintainer (Nhà phát triển & Duy trì Dự án)*
 
-For project inquiries, technical discussions, collaboration opportunities, feedback, or support, feel free to contact the project author through the channels below.
+Mọi thắc mắc về dự án, trao đổi kỹ thuật, cơ hội hợp tác, góp ý hoặc yêu cầu hỗ trợ, vui lòng liên hệ trực tiếp với tác giả qua các kênh bên dưới.
 
-| Platform | Contact |
+| Kênh liên hệ | Thông tin |
 | --- | --- |
 | **Facebook** | [facebook.com/cuonghk1108](https://facebook.com/cuonghk1108) |
 | **Gmail** | [cuonghk1108@gmail.com](mailto:cuonghk1108@gmail.com) |
-| **Phone** | [0987995282](tel:0987995282) |
+| **Số điện thoại** | [0987995282](tel:0987995282) |
 
 <p>
   <a href="https://facebook.com/cuonghk1108"><img src="https://img.shields.io/badge/Facebook-cuonghk1108-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook Võ Xuân Cường" /></a>
   <a href="mailto:cuonghk1108@gmail.com"><img src="https://img.shields.io/badge/Gmail-cuonghk1108%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Võ Xuân Cường" /></a>
-  <a href="tel:0987995282"><img src="https://img.shields.io/badge/Phone-0987995282-16A34A?style=for-the-badge" alt="Phone Võ Xuân Cường" /></a>
+  <a href="tel:0987995282"><img src="https://img.shields.io/badge/Điện_thoại-0987995282-16A34A?style=for-the-badge" alt="Số điện thoại Võ Xuân Cường" /></a>
 </p>
 
 ---
 
-## Copyright
+## Bản quyền
 
-Developed and maintained by **Võ Xuân Cường**.  
-For questions, technical support, collaboration or project-related inquiries, please contact the author through the information above.
+Phát triển và duy trì bởi **Võ Xuân Cường** *(Developed and maintained by Võ Xuân Cường)*.  
+Mọi câu hỏi, hỗ trợ kỹ thuật, hợp tác hoặc trao đổi liên quan đến dự án, vui lòng liên hệ tác giả qua thông tin ở trên.
 
 Copyright © 2026 Võ Xuân Cường. All rights reserved.
