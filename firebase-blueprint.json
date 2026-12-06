@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile, goals, gamification totals, and role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "jlptTarget": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1"] },
+        "currentLevel": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1"] },
+        "dailyGoalMinutes": { "type": "integer" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "xp": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "streakFreezes": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 16 },
+        "totalStudyMinutes": { "type": "integer" },
+        "completedLessonsCount": { "type": "integer" },
+        "learnedVocabCount": { "type": "integer" },
+        "learnedKanjiCount": { "type": "integer" },
+        "learnedGrammarCount": { "type": "integer" },
+        "role": { "type": "string", "enum": ["learner", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "jlptTarget",
+        "currentLevel",
+        "dailyGoalMinutes",
+        "timezone",
+        "xp",
+        "coins",
+        "currentStreak",
+        "longestStreak",
+        "streakFreezes",
+        "lastStudyDate",
+        "totalStudyMinutes",
+        "completedLessonsCount",
+        "learnedVocabCount",
+        "learnedKanjiCount",
+        "learnedGrammarCount",
+        "role",
+        "accountStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin privilege grant indexed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SrsItem": {
+      "title": "SrsItem",
+      "description": "Spaced Repetition progress record for a vocabulary, grammar, or kanji item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["vocab", "grammar", "kanji"] },
+        "level": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1"] },
+        "status": { "type": "string", "enum": ["new", "learning", "review", "relearning", "mastered"] },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "repetitions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "personalNote": { "type": "string", "maxLength": 500 },
+        "lastReviewedAt": { "type": "string", "maxLength": 32 },
+        "nextReviewAt": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "itemId",
+        "itemType",
+        "level",
+        "status",
+        "easeFactor",
+        "intervalDays",
+        "repetitions",
+        "correctCount",
+        "wrongCount",
+        "favorite",
+        "personalNote",
+        "lastReviewedAt",
+        "nextReviewAt",
+        "updatedAt"
+      ]
+    },
+    "LearningHistoryEntry": {
+      "title": "LearningHistoryEntry",
+      "description": "Immutable record of a completed study, game, review, or mock test session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityType": { "type": "string", "enum": ["lesson", "vocab", "grammar", "kanji", "game", "mock_test", "review", "skill"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1"] },
+        "score": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "studyDate": { "type": "string", "maxLength": 16 },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "activityType",
+        "referenceId",
+        "title",
+        "level",
+        "score",
+        "xpEarned",
+        "coinsEarned",
+        "durationSeconds",
+        "studyDate",
+        "idempotencyKey",
+        "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry for a learner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["streak", "milestone", "reward", "lesson", "review", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "CurriculumCmsItem": {
+      "title": "CurriculumCmsItem",
+      "description": "Admin-managed Japanese curriculum item with editorial review workflow.",
+      "type": "object",
+      "properties": {
+        "itemType": { "type": "string", "enum": ["lesson", "vocab", "grammar", "kanji"] },
+        "level": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "sourceNote": { "type": "string", "maxLength": 240 },
+        "workflowStatus": { "type": "string", "enum": ["draft", "in_review", "approved", "published", "archived"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "itemType",
+        "level",
+        "title",
+        "subtitle",
+        "summary",
+        "sourceNote",
+        "workflowStatus",
+        "createdBy",
+        "updatedBy",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RewardConfig": {
+      "title": "RewardConfig",
+      "description": "Admin-configurable streak milestone and reward policy.",
+      "type": "object",
+      "properties": {
+        "milestoneDays": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "xpReward": { "type": "integer" },
+        "coinReward": { "type": "integer" },
+        "badgeName": { "type": "string", "maxLength": 120 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["milestoneDays", "title", "xpReward", "coinReward", "badgeName", "updatedBy", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetCollection": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile, gamification totals, and account status."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin privileges registry."
+    },
+    "/users/{userId}/srsItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SrsItem" },
+      "description": "Per-user spaced repetition progress for vocab, grammar, and kanji."
+    },
+    "/users/{userId}/learningHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/LearningHistoryEntry" },
+      "description": "Immutable study, game, and mock test history records."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user in-app notifications."
+    },
+    "/curriculumItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CurriculumCmsItem" },
+      "description": "Admin CMS curriculum records with Draft -> In Review -> Approved -> Published workflow."
+    },
+    "/rewardConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/RewardConfig" },
+      "description": "Admin-managed streak milestones and XP/Coin reward settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit trail."
+    }
+  }
+}

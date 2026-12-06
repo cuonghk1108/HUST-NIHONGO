@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+hust_nihongo.db
+hust_nihongo.db-shm
+hust_nihongo.db-wal
+media/kaiwa-n5/
+media/kaiwa-uploads/
+media/kanjivg-cache/
+cache/
+.aistudio/
+firebase-applet-config.json

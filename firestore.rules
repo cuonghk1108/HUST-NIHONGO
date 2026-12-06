@@ -1,0 +1,434 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidJlptLevel(val) {
+      return val is string && val in ['N5', 'N4', 'N3', 'N2', 'N1'];
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'cuonghk1108@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isActiveUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.accountStatus == 'active';
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'email', 'jlptTarget', 'currentLevel',
+        'dailyGoalMinutes', 'timezone', 'xp', 'coins', 'currentStreak',
+        'longestStreak', 'streakFreezes', 'lastStudyDate', 'totalStudyMinutes',
+        'completedLessonsCount', 'learnedVocabCount', 'learnedKanjiCount',
+        'learnedGrammarCount', 'role', 'accountStatus', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'photoURL', 'jlptTarget', 'currentLevel',
+        'dailyGoalMinutes', 'timezone', 'xp', 'coins', 'currentStreak',
+        'longestStreak', 'streakFreezes', 'lastStudyDate', 'totalStudyMinutes',
+        'completedLessonsCount', 'learnedVocabCount', 'learnedKanjiCount',
+        'learnedGrammarCount', 'role', 'accountStatus', 'createdAt', 'updatedAt'
+      ]) &&
+      data.uid is string && data.uid == userId && isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+      (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500)) &&
+      isValidJlptLevel(data.jlptTarget) &&
+      isValidJlptLevel(data.currentLevel) &&
+      data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 5 && data.dailyGoalMinutes <= 240 &&
+      data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64 &&
+      data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+      data.coins is int && data.coins >= 0 && data.coins <= 1000000 &&
+      data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+      data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+      data.streakFreezes is int && data.streakFreezes >= 0 && data.streakFreezes <= 30 &&
+      data.lastStudyDate is string && data.lastStudyDate.size() <= 16 &&
+      data.totalStudyMinutes is int && data.totalStudyMinutes >= 0 && data.totalStudyMinutes <= 1000000 &&
+      data.completedLessonsCount is int && data.completedLessonsCount >= 0 && data.completedLessonsCount <= 10000 &&
+      data.learnedVocabCount is int && data.learnedVocabCount >= 0 && data.learnedVocabCount <= 50000 &&
+      data.learnedKanjiCount is int && data.learnedKanjiCount >= 0 && data.learnedKanjiCount <= 10000 &&
+      data.learnedGrammarCount is int && data.learnedGrammarCount >= 0 && data.learnedGrammarCount <= 10000 &&
+      data.role is string && data.role in ['learner', 'admin'] &&
+      data.accountStatus is string && data.accountStatus in ['active', 'suspended'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSrsItem(data, userId, itemId) {
+      return data.keys().hasAll([
+        'userId', 'itemId', 'itemType', 'level', 'status', 'easeFactor',
+        'intervalDays', 'repetitions', 'correctCount', 'wrongCount',
+        'favorite', 'personalNote', 'lastReviewedAt', 'nextReviewAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'itemId', 'itemType', 'level', 'status', 'easeFactor',
+        'intervalDays', 'repetitions', 'correctCount', 'wrongCount',
+        'favorite', 'personalNote', 'lastReviewedAt', 'nextReviewAt', 'updatedAt'
+      ]) &&
+      data.userId is string && data.userId == userId && isValidId(data.userId) &&
+      data.itemId is string && data.itemId == itemId && isValidId(data.itemId) &&
+      data.itemType is string && data.itemType in ['vocab', 'grammar', 'kanji'] &&
+      isValidJlptLevel(data.level) &&
+      data.status is string && data.status in ['new', 'learning', 'review', 'relearning', 'mastered'] &&
+      data.easeFactor is number && data.easeFactor >= 1.3 && data.easeFactor <= 3.5 &&
+      data.intervalDays is int && data.intervalDays >= 0 && data.intervalDays <= 3650 &&
+      data.repetitions is int && data.repetitions >= 0 && data.repetitions <= 10000 &&
+      data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 100000 &&
+      data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 100000 &&
+      data.favorite is bool &&
+      data.personalNote is string && data.personalNote.size() <= 500 &&
+      data.lastReviewedAt is string && data.lastReviewedAt.size() <= 32 &&
+      data.nextReviewAt is string && data.nextReviewAt.size() <= 32 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLearningHistory(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'activityType', 'referenceId', 'title', 'level', 'score',
+        'xpEarned', 'coinsEarned', 'durationSeconds', 'studyDate', 'idempotencyKey', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'userId', 'activityType', 'referenceId', 'title', 'level', 'score',
+        'xpEarned', 'coinsEarned', 'durationSeconds', 'studyDate', 'idempotencyKey', 'createdAt'
+      ]) &&
+      data.userId is string && data.userId == userId && isValidId(data.userId) &&
+      data.activityType is string && data.activityType in ['lesson', 'vocab', 'grammar', 'kanji', 'game', 'mock_test', 'review', 'skill'] &&
+      data.referenceId is string && data.referenceId.size() >= 1 && data.referenceId.size() <= 128 &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      isValidJlptLevel(data.level) &&
+      data.score is int && data.score >= 0 && data.score <= 100 &&
+      data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 500 &&
+      data.coinsEarned is int && data.coinsEarned >= 0 && data.coinsEarned <= 200 &&
+      data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 14400 &&
+      data.studyDate is string && data.studyDate.size() >= 8 && data.studyDate.size() <= 16 &&
+      data.idempotencyKey is string && data.idempotencyKey.size() >= 4 && data.idempotencyKey.size() <= 128 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidNotification(data, userId) {
+      return data.keys().hasAll(['userId', 'type', 'title', 'message', 'read', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'type', 'title', 'message', 'read', 'createdAt']) &&
+        data.userId is string && data.userId == userId && isValidId(data.userId) &&
+        data.type is string && data.type in ['streak', 'milestone', 'reward', 'lesson', 'review', 'system'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+        data.read is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCurriculumCmsItem(data) {
+      return data.keys().hasAll([
+        'itemType', 'level', 'title', 'subtitle', 'summary', 'sourceNote',
+        'workflowStatus', 'createdBy', 'updatedBy', 'version', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'itemType', 'level', 'title', 'subtitle', 'summary', 'sourceNote',
+        'workflowStatus', 'createdBy', 'updatedBy', 'version', 'createdAt', 'updatedAt'
+      ]) &&
+      data.itemType is string && data.itemType in ['lesson', 'vocab', 'grammar', 'kanji'] &&
+      isValidJlptLevel(data.level) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.subtitle is string && data.subtitle.size() <= 240 &&
+      data.summary is string && data.summary.size() <= 1000 &&
+      data.sourceNote is string && data.sourceNote.size() <= 240 &&
+      data.workflowStatus is string && data.workflowStatus in ['draft', 'in_review', 'approved', 'published', 'archived'] &&
+      data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+      data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+      data.version is int && data.version >= 1 && data.version <= 10000 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidRewardConfig(data) {
+      return data.keys().hasAll([
+        'milestoneDays', 'title', 'xpReward', 'coinReward', 'badgeName', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'milestoneDays', 'title', 'xpReward', 'coinReward', 'badgeName', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.milestoneDays is int && data.milestoneDays >= 1 && data.milestoneDays <= 1000 &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.xpReward is int && data.xpReward >= 0 && data.xpReward <= 2000 &&
+      data.coinReward is int && data.coinReward >= 0 && data.coinReward <= 500 &&
+      data.badgeName is string && data.badgeName.size() <= 120 &&
+      data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+        'actorUid', 'actorEmail', 'action', 'targetCollection', 'targetId', 'summary', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'actorUid', 'actorEmail', 'action', 'targetCollection', 'targetId', 'summary', 'createdAt'
+      ]) &&
+      data.actorUid is string && data.actorUid == request.auth.uid && isValidId(data.actorUid) &&
+      data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 160 &&
+      data.action is string && data.action.size() >= 1 && data.action.size() <= 120 &&
+      data.targetCollection is string && data.targetCollection.size() >= 1 && data.targetCollection.size() <= 80 &&
+      data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection probe doc (read-only)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admins registry
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) &&
+        isValidAdminRecord(incoming(), userId) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Private User Profiles (PII Isolated)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().email == request.auth.token.email &&
+        incoming().accountStatus == 'active' &&
+        (incoming().role == 'learner' || (incoming().role == 'admin' && isBootstrappedAdmin())) &&
+        incoming().xp == 0 &&
+        incoming().coins <= 50 &&
+        incoming().currentStreak == 0 &&
+        incoming().longestStreak == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            existing().accountStatus == 'active' &&
+            incoming().email == existing().email &&
+            incoming().role == existing().role &&
+            incoming().accountStatus == existing().accountStatus &&
+            (
+              // Action 1: Profile & Goal settings update
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'displayName', 'photoURL', 'jlptTarget', 'currentLevel', 'dailyGoalMinutes', 'timezone', 'updatedAt'
+              ]) ||
+              // Action 2: Bounded study progress & gamification update
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'xp', 'coins', 'currentStreak', 'longestStreak', 'streakFreezes',
+                  'lastStudyDate', 'totalStudyMinutes', 'completedLessonsCount',
+                  'learnedVocabCount', 'learnedKanjiCount', 'learnedGrammarCount', 'updatedAt'
+                ]) &&
+                incoming().xp >= existing().xp &&
+                incoming().xp <= existing().xp + 500 &&
+                incoming().coins >= 0 &&
+                incoming().coins <= existing().coins + 200 &&
+                incoming().currentStreak <= existing().currentStreak + 1 &&
+                incoming().longestStreak >= existing().longestStreak
+              )
+            )
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Subcollection: SRS Items
+      match /srsItems/{itemId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(itemId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          (isOwner(userId) && resource.data.userId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(itemId) &&
+          isOwner(userId) &&
+          isValidSrsItem(incoming(), userId, itemId) &&
+          incoming().updatedAt == request.time &&
+          isActiveUser(userId);
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(itemId) &&
+          isValidSrsItem(incoming(), userId, itemId) &&
+          incoming().userId == existing().userId &&
+          incoming().itemId == existing().itemId &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              isActiveUser(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'status', 'easeFactor', 'intervalDays', 'repetitions', 'correctCount',
+                'wrongCount', 'favorite', 'personalNote', 'lastReviewedAt', 'nextReviewAt', 'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isAdmin() && isValidId(userId) && isValidId(itemId);
+      }
+
+      // Subcollection: Immutable Learning History Ledger
+      match /learningHistory/{entryId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(entryId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          (isOwner(userId) && resource.data.userId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(entryId) &&
+          isOwner(userId) &&
+          isValidLearningHistory(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          isActiveUser(userId);
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // Subcollection: Notifications
+      match /notifications/{notifId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(notifId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          (isOwner(userId) && resource.data.userId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(notifId) &&
+          isValidNotification(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          (isAdmin() || (isOwner(userId) && isActiveUser(userId)));
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(notifId) &&
+          isValidNotification(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            isAdmin() ||
+            (
+              isOwner(userId) &&
+              isActiveUser(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+            )
+          );
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(notifId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Curriculum CMS Items (Published readable by learners; full CRUD by Admin)
+    match /curriculumItems/{itemId} {
+      allow get: if isValidId(itemId) && (
+        existing().workflowStatus == 'published' || isAdmin()
+      );
+      allow list: if resource.data.workflowStatus == 'published' || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCurriculumCmsItem(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCurriculumCmsItem(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'itemType', 'level', 'title', 'subtitle', 'summary', 'sourceNote',
+          'workflowStatus', 'updatedBy', 'version', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Reward Configs (Readable by signed-in learners, editable by Admin)
+    match /rewardConfigs/{configId} {
+      allow get: if isValidId(configId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isAdmin() &&
+        isValidId(configId) &&
+        isValidRewardConfig(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(configId) &&
+        isValidRewardConfig(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'milestoneDays', 'title', 'xpReward', 'coinReward', 'badgeName', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    // Immutable Admin Audit Logs
+    match /auditLogs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(logId) &&
+        isValidAuditLog(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

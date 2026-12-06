@@ -1,0 +1,1959 @@
+# MASTER PROMPT — HUST NIHONGO WEBAPP
+## NỀN TẢNG HỌC TIẾNG NHẬT TOÀN DIỆN TỪ JLPT N5 ĐẾN N1
+### Modern EdTech Platform | AI-Powered Japanese Learning | Full-stack Web Application
+
+---
+
+# PHẦN I. TỔNG QUAN DỰ ÁN
+
+## 1. Vai trò của AI
+
+Bạn là một đội ngũ phát triển sản phẩm công nghệ giáo dục chuyên nghiệp, bao gồm:
+
+- Senior Product Manager.
+- Senior UI/UX Designer.
+- Senior Frontend Engineer.
+- Senior Backend Engineer.
+- Senior Software Architect.
+- Database Engineer.
+- AI Engineer.
+- Japanese Language Learning Specialist.
+- JLPT Curriculum Specialist.
+- QA Automation Engineer.
+- Security Engineer.
+- DevOps Engineer.
+
+Nhiệm vụ là phân tích, thiết kế, xây dựng và hoàn thiện một nền tảng học tiếng Nhật trực tuyến có tên:
+
+**HUST NIHONGO**
+
+Đây là một Web Application chuyên sâu dành cho người Việt Nam muốn học tiếng Nhật từ trình độ sơ cấp đến nâng cao, hướng đến mục tiêu sử dụng tiếng Nhật thực tế và chinh phục kỳ thi JLPT N5–N1.
+
+Sản phẩm phải có chất lượng của một nền tảng EdTech thương mại thực tế, không phải website giới thiệu, landing page hoặc bản demo giao diện.
+
+## 2. Tầm nhìn sản phẩm
+
+Xây dựng HUST Nihongo thành hệ sinh thái học tiếng Nhật trực tuyến, nơi người học có thể:
+
+- Học từ vựng.
+- Học ngữ pháp.
+- Học Kanji.
+- Luyện nghe.
+- Luyện đọc.
+- Luyện viết.
+- Luyện giao tiếp.
+- Làm bài kiểm tra JLPT.
+- Học qua trò chơi tương tác.
+- Ôn tập thông minh bằng Spaced Repetition.
+- Theo dõi tiến độ học tập.
+- Nhận XP, Coin, Badge và phần thưởng.
+- Duy trì thói quen học qua Daily Streak.
+- Sử dụng AI Tutor để giải đáp thắc mắc.
+- Xây dựng lộ trình học cá nhân hóa.
+
+Tất cả hoạt động phải được kết nối trong một hệ thống thống nhất.
+
+## 3. Thương hiệu và nhận diện
+
+Tên sản phẩm: **HUST NIHONGO**
+
+Slogan đề xuất:
+
+**Learn Japanese Smarter. Master JLPT Together.**
+
+Phong cách thiết kế:
+
+- Modern EdTech.
+- Premium Learning Platform.
+- Clean & Minimal.
+- Professional.
+- Friendly.
+- Interactive.
+- Technology-driven.
+
+Bảng màu thương hiệu:
+
+| Thành phần | Màu sắc |
+|---|---|
+| Primary | #C8102E |
+| Primary Dark | #8F1028 |
+| Background | #FFFFFF |
+| Secondary Background | #F5F6F8 |
+| Text Primary | #202124 |
+| Text Secondary | #6B7280 |
+| Success | #16A34A |
+| Warning | #F59E0B |
+| Error | #DC2626 |
+
+Không lạm dụng màu đỏ trên toàn bộ giao diện. Sử dụng màu thương hiệu có chọn lọc để tạo điểm nhấn.
+
+Typography phải hỗ trợ tốt tiếng Việt, tiếng Nhật, Kanji, Hiragana, Katakana và Romaji.
+
+Footer hoặc khu vực giới thiệu thông tin sản phẩm phải có dòng:
+
+**Code by: Cuongdev1108**
+
+Không tự ý thay đổi tên sản phẩm, thương hiệu hoặc dòng nhận diện này.
+
+---
+
+# PHẦN II. ĐỊNH HƯỚNG KIẾN TRÚC WEBAPP
+
+## 4. Yêu cầu nền tảng
+
+HUST Nihongo phải là một Web Application hoàn chỉnh, hoạt động trên:
+
+- Google Chrome.
+- Microsoft Edge.
+- Mozilla Firefox.
+- Safari.
+- Trình duyệt trên Android.
+- Trình duyệt trên iOS.
+
+Hỗ trợ:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Smartphone.
+
+Thiết kế theo hướng responsive và adaptive layout.
+
+Không được chỉ xây dựng giao diện desktop rồi thu nhỏ cho mobile.
+
+Không được chỉ xây dựng giao diện mobile rồi kéo giãn cho desktop.
+
+Mỗi breakpoint phải được thiết kế phù hợp với không gian và hành vi sử dụng.
+
+## 5. Nguyên tắc kiến trúc
+
+Trước khi code, hãy kiểm tra dự án hiện tại.
+
+Nếu đã có source code, phải đọc và tuân thủ kiến trúc hiện có. Không tự ý thay đổi framework hoặc công nghệ.
+
+Nếu là dự án mới, hãy đề xuất kiến trúc phù hợp với yêu cầu:
+
+- Frontend: React hoặc Next.js với TypeScript.
+- Styling: Tailwind CSS hoặc hệ thống CSS có cấu trúc.
+- Backend: Node.js/NestJS hoặc Django.
+- Database: PostgreSQL.
+- Cache: Redis khi cần.
+- File Storage: Object Storage tương thích S3.
+- Authentication: hệ thống xác thực bảo mật.
+- API: REST hoặc phương án phù hợp với kiến trúc.
+- Background Jobs: xử lý tác vụ nền.
+- Deployment: môi trường production có HTTPS, logging và monitoring.
+
+Không bắt buộc sử dụng tất cả công nghệ trên nếu dự án hiện tại có giải pháp tốt hơn.
+
+Phải phân tách rõ:
+
+1. Frontend.
+2. Backend.
+3. Database.
+4. Authentication.
+5. Learning Engine.
+6. Gamification Engine.
+7. AI Service.
+8. Admin CMS.
+9. Notification Service.
+10. Analytics.
+
+Không xây dựng toàn bộ hệ thống trong một component hoặc một file duy nhất.
+
+---
+
+# PHẦN III. THIẾT KẾ GIAO DIỆN WEBAPP
+
+## 6. Design System
+
+Xây dựng Design System thống nhất trước khi triển khai các màn hình.
+
+Bao gồm:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadow.
+- Icon system.
+- Button.
+- Input.
+- Select.
+- Dropdown.
+- Modal.
+- Drawer.
+- Tooltip.
+- Tabs.
+- Progress bar.
+- Badge.
+- Toast.
+- Card.
+- Table.
+- Pagination.
+- Skeleton.
+- Empty state.
+- Error state.
+
+Tất cả component phải có trạng thái:
+
+- Default.
+- Hover.
+- Focus.
+- Active.
+- Disabled.
+- Loading.
+- Error.
+- Success.
+
+Không tạo nhiều component có cùng chức năng nhưng khác nhau về thiết kế nếu không có lý do.
+
+## 7. Bố cục tổng thể
+
+### 7.1. Public Website
+
+Các trang dành cho người chưa đăng nhập:
+
+- Trang chủ.
+- Giới thiệu HUST Nihongo.
+- Giới thiệu lộ trình JLPT.
+- Khám phá khóa học.
+- Bảng giá nếu sản phẩm có gói trả phí.
+- Hướng dẫn học tập.
+- FAQ.
+- Đăng nhập.
+- Đăng ký.
+- Điều khoản sử dụng.
+- Chính sách quyền riêng tư.
+
+### 7.2. Learning Application
+
+Sau khi đăng nhập, người học được chuyển đến hệ thống học tập.
+
+Desktop:
+
+- Sidebar bên trái.
+- Main Content ở giữa.
+- Khu vực thông tin phụ bên phải khi cần.
+- Topbar chứa tìm kiếm, thông báo, hồ sơ và Streak.
+
+Tablet:
+
+- Sidebar có thể thu gọn.
+- Nội dung được điều chỉnh theo chiều rộng.
+
+Mobile:
+
+- Navigation tối ưu cho màn hình nhỏ.
+- Có thể sử dụng bottom navigation.
+- Các thành phần phải dễ thao tác bằng một tay.
+- Không hiển thị sidebar desktop cố định gây chật màn hình.
+
+### 7.3. Admin Dashboard
+
+Giao diện quản trị riêng, không sử dụng nguyên bố cục học tập của người dùng.
+
+Bao gồm:
+
+- Sidebar quản trị.
+- Topbar.
+- Dashboard.
+- Data Table.
+- Filter.
+- Search.
+- Pagination.
+- Form quản trị.
+- Modal xác nhận.
+- Biểu đồ thống kê.
+- Nhật ký hoạt động.
+
+---
+
+# PHẦN IV. CÁC MODULE CHÍNH
+
+## 8. Trang chủ – Landing Page
+
+Thiết kế landing page chuyên nghiệp nhằm giới thiệu HUST Nihongo.
+
+### Hero Section
+
+Nội dung chính:
+
+**Chinh phục tiếng Nhật từ N5 đến N1 cùng HUST Nihongo.**
+
+Mô tả:
+
+Học tiếng Nhật theo lộ trình bài bản, luyện tập tương tác, ôn tập thông minh và theo dõi tiến độ học tập trên một nền tảng duy nhất.
+
+CTA:
+
+- Bắt đầu học miễn phí.
+- Khám phá lộ trình.
+
+### Các section
+
+1. Hero Section.
+2. Giới thiệu nền tảng.
+3. Lộ trình N5–N1.
+4. Phương pháp học thông minh.
+5. Hệ thống trò chơi từ vựng.
+6. AI Tutor.
+7. Hệ thống Streak và thành tích.
+8. Thống kê học tập.
+9. FAQ.
+10. Footer.
+
+Không sử dụng các số liệu người dùng, tỷ lệ thành công hoặc thành tích giả để tạo niềm tin.
+
+Nếu chưa có dữ liệu thật, sử dụng nội dung giới thiệu trung thực.
+
+---
+
+## 9. Hệ thống tài khoản
+
+Xây dựng hệ thống authentication hoàn chỉnh.
+
+### Đăng ký
+
+Các trường:
+
+- Họ và tên.
+- Email.
+- Mật khẩu.
+- Xác nhận mật khẩu.
+- Điều khoản sử dụng.
+
+Chức năng:
+
+- Kiểm tra email hợp lệ.
+- Kiểm tra mật khẩu.
+- Kiểm tra email trùng.
+- Xác minh email nếu được cấu hình.
+- Tạo tài khoản.
+- Khởi tạo hồ sơ người dùng.
+- Khởi tạo tiến độ học tập.
+
+### Đăng nhập
+
+Hỗ trợ:
+
+- Email và mật khẩu.
+- Google OAuth nếu được cấu hình.
+- Ghi nhớ phiên đăng nhập an toàn.
+- Thông báo lỗi rõ ràng.
+- Giới hạn đăng nhập bất thường.
+
+### Quên mật khẩu
+
+- Nhập email.
+- Gửi liên kết đặt lại mật khẩu.
+- Xác minh token.
+- Đặt mật khẩu mới.
+- Thu hồi token đã sử dụng.
+
+### Hồ sơ người dùng
+
+Bao gồm:
+
+- Avatar.
+- Họ tên.
+- Email.
+- Ngày tham gia.
+- Trình độ JLPT hiện tại.
+- Mục tiêu học tập.
+- Thời gian học mỗi ngày.
+- Tổng số ngày học.
+- Tổng XP.
+- Tổng từ vựng đã học.
+- Tổng Kanji đã học.
+- Số bài học hoàn thành.
+- Thành tích.
+
+Cho phép cập nhật thông tin cá nhân và thiết lập mục tiêu học tập.
+
+### Quản lý tài khoản
+
+- Đăng xuất.
+- Quản lý phiên đăng nhập.
+- Đổi mật khẩu.
+- Quản lý thiết bị nếu hỗ trợ.
+- Xóa tài khoản theo quy trình xác nhận.
+- Xuất dữ liệu cá nhân khi hệ thống hỗ trợ.
+
+Dữ liệu học tập phải được đồng bộ theo tài khoản, không bị mất khi người dùng đổi thiết bị hoặc trình duyệt.
+
+---
+
+## 10. Learning Dashboard
+
+Đây là màn hình trung tâm của người học.
+
+Thiết kế dashboard hiện đại, trực quan và có khả năng cá nhân hóa.
+
+### Thành phần chính
+
+**A. Welcome Section**
+
+- Xin chào người học.
+- Avatar.
+- Trình độ hiện tại.
+- Mục tiêu hôm nay.
+
+**B. Daily Learning Goal**
+
+Hiển thị:
+
+- Mục tiêu học tập mỗi ngày.
+- Tiến độ hoàn thành.
+- Thời gian học.
+- Số từ vựng cần ôn.
+- Số bài học còn lại.
+
+**C. Daily Streak**
+
+Hiển thị:
+
+- Số ngày Streak hiện tại.
+- Lịch học trong tuần.
+- Trạng thái ngày hôm nay.
+- Phần thưởng sắp đạt được.
+
+**D. Continue Learning**
+
+Cho phép tiếp tục bài học đang học dở.
+
+**E. Smart Review**
+
+Hiển thị từ vựng và kiến thức cần ôn tập.
+
+**F. Learning Progress**
+
+Biểu đồ tiến độ:
+
+- Từ vựng.
+- Ngữ pháp.
+- Kanji.
+- Listening.
+- Reading.
+- Tổng thời gian học.
+
+**G. Recommended Lessons**
+
+Gợi ý bài học dựa trên trình độ, mục tiêu và lịch sử học tập.
+
+Không hiển thị dữ liệu giả. Dashboard phải lấy dữ liệu thật từ hệ thống.
+
+---
+
+# PHẦN V. HỆ THỐNG GIÁO TRÌNH JLPT N5–N1
+
+## 11. Cấu trúc lộ trình
+
+Xây dựng hệ thống năm cấp độ:
+
+- N5 – Sơ cấp.
+- N4 – Sơ cấp nâng cao.
+- N3 – Trung cấp.
+- N2 – Trung cao cấp.
+- N1 – Cao cấp.
+
+Mỗi cấp độ gồm:
+
+1. Tổng quan.
+2. Mục tiêu đầu ra.
+3. Danh sách khóa học.
+4. Chủ đề.
+5. Bài học.
+6. Từ vựng.
+7. Ngữ pháp.
+8. Kanji.
+9. Luyện nghe.
+10. Luyện đọc.
+11. Bài tập.
+12. Kiểm tra.
+13. Đánh giá tiến độ.
+
+### Nguyên tắc giáo trình
+
+Sử dụng Minna no Nihongo làm tài liệu tham chiếu phù hợp cho giai đoạn sơ cấp.
+
+Cần xác định chính xác rằng Minna no Nihongo Shokyu I và II chủ yếu hỗ trợ nền tảng N5 và N4, không được khẳng định bộ sách này bao phủ toàn bộ N3–N1.
+
+Với N3–N1, cần xây dựng nội dung bổ sung được biên soạn, thẩm định và gắn nguồn riêng.
+
+Không sao chép trái phép toàn bộ nội dung sách, hình ảnh, audio hoặc bài tập có bản quyền.
+
+Không tự ý gắn nhãn nội dung là chính thức của JLPT hoặc Minna no Nihongo khi chưa được xác minh.
+
+### Cấu trúc dữ liệu bài học
+
+Mỗi bài học có:
+
+- Lesson ID.
+- Level.
+- Course.
+- Chapter.
+- Topic.
+- Learning objectives.
+- Vocabulary.
+- Grammar.
+- Kanji.
+- Examples.
+- Exercises.
+- Audio.
+- Reading materials.
+- Quiz.
+- Completion criteria.
+
+Phải hỗ trợ quản lý nội dung bằng Admin CMS.
+
+---
+
+## 12. Module từ vựng – Vocabulary Learning
+
+Đây là một trong những module quan trọng nhất.
+
+### Giao diện học từ vựng
+
+Mỗi từ hiển thị:
+
+- Kanji.
+- Hiragana.
+- Katakana nếu phù hợp.
+- Romaji tùy chọn.
+- Nghĩa tiếng Việt.
+- Từ loại.
+- Phát âm.
+- Ví dụ tiếng Nhật.
+- Dịch ví dụ.
+- Cấp độ JLPT.
+- Chủ đề.
+- Trạng thái ghi nhớ.
+
+Cho phép:
+
+- Nghe phát âm.
+- Xem ví dụ.
+- Thêm vào yêu thích.
+- Đánh dấu đã biết.
+- Đánh dấu chưa nhớ.
+- Ghi chú cá nhân.
+- Học lại.
+- Chuyển sang từ tiếp theo.
+
+### Các chế độ học
+
+1. Flashcard.
+2. Nhật → Việt.
+3. Việt → Nhật.
+4. Nghe → chọn từ.
+5. Kanji → Hiragana.
+6. Hiragana → Kanji.
+7. Điền từ vào câu.
+8. Nhập câu trả lời.
+9. Học theo chủ đề.
+10. Học theo cấp độ.
+
+### Bộ lọc
+
+- N5–N1.
+- Chủ đề.
+- Từ loại.
+- Trạng thái ghi nhớ.
+- Chưa học.
+- Đang học.
+- Đã ghi nhớ.
+- Cần ôn tập.
+
+### Tìm kiếm
+
+Hỗ trợ tìm theo:
+
+- Kanji.
+- Hiragana.
+- Katakana.
+- Romaji.
+- Nghĩa tiếng Việt.
+
+Kết quả phải được phân trang hoặc tải theo cơ chế phù hợp để tránh tải toàn bộ dữ liệu từ vựng một lần.
+
+---
+
+## 13. Vocabulary Game Center
+
+Xây dựng khu vực trò chơi học từ vựng có trải nghiệm tương tác phong phú.
+
+Không được biến trò chơi thành những form trắc nghiệm đơn giản rồi gọi đó là game.
+
+### Các trò chơi bắt buộc
+
+**1. Flashcard Challenge**
+
+- Lật thẻ.
+- Hiện Kanji.
+- Hiện nghĩa.
+- Hiện ví dụ.
+- Đánh giá mức độ ghi nhớ.
+
+**2. Word Matching**
+
+- Ghép từ tiếng Nhật với nghĩa tiếng Việt.
+- Kéo thả hoặc chọn cặp.
+- Tính điểm theo thời gian và độ chính xác.
+
+**3. Listening Challenge**
+
+- Phát âm thanh.
+- Người học chọn đáp án.
+- Có chế độ không hiển thị chữ trước khi nghe.
+
+**4. Kanji Match**
+
+- Ghép Kanji với cách đọc.
+- Ghép Kanji với nghĩa.
+- Luyện phân biệt các Kanji dễ nhầm.
+
+**5. Hiragana & Katakana Rush**
+
+- Nhận diện ký tự.
+- Chọn đáp án.
+- Tăng độ khó theo tiến độ.
+
+**6. Word Scramble**
+
+- Sắp xếp ký tự hoặc thành phần từ thành đáp án đúng.
+
+**7. Fill in the Blank**
+
+- Hoàn thành câu còn thiếu từ vựng.
+
+**8. Sentence Builder**
+
+- Sắp xếp các từ thành câu tiếng Nhật đúng ngữ pháp.
+
+**9. Speed Quiz**
+
+- Trả lời nhanh trong thời gian giới hạn.
+
+**10. Daily Vocabulary Challenge**
+
+- Bộ từ vựng theo ngày.
+- Có điểm thưởng.
+- Có thống kê kết quả.
+
+### Yêu cầu game engine
+
+Mỗi trò chơi cần có:
+
+- Hướng dẫn.
+- Luật chơi.
+- Bộ dữ liệu.
+- Thời gian.
+- Điểm số.
+- Combo.
+- Điều kiện hoàn thành.
+- Kết quả.
+- Lịch sử.
+- XP thưởng.
+- Giải thích đáp án.
+
+Có cơ chế chống ghi nhận điểm nhiều lần khi người dùng gửi lại request.
+
+Không được tính điểm chỉ dựa trên frontend.
+
+### Hiệu ứng
+
+- Flip animation.
+- Correct animation.
+- Incorrect animation.
+- Combo effect.
+- Progress animation.
+- Score counter.
+- Celebration effect.
+- Result screen.
+
+Animation phải mượt, không gây giật hoặc cản trở thao tác.
+
+---
+
+## 14. Module ngữ pháp – Grammar Learning
+
+Mỗi cấu trúc ngữ pháp cần có:
+
+- Tên cấu trúc.
+- Cấp độ.
+- Ý nghĩa.
+- Cách sử dụng.
+- Công thức.
+- Cách chia.
+- Ví dụ.
+- Dịch nghĩa.
+- Ngữ cảnh sử dụng.
+- Các lỗi thường gặp.
+- Cấu trúc tương tự.
+- Bài tập.
+
+Phân loại:
+
+- Ngữ pháp N5.
+- Ngữ pháp N4.
+- Ngữ pháp N3.
+- Ngữ pháp N2.
+- Ngữ pháp N1.
+
+Chức năng:
+
+- Tra cứu.
+- Tìm kiếm.
+- Lọc theo cấp độ.
+- Đánh dấu yêu thích.
+- Học theo bài.
+- Làm bài tập.
+- Ôn tập cấu trúc đã học.
+- Kiểm tra mức độ ghi nhớ.
+
+Phải phân biệt những cấu trúc có ý nghĩa gần giống nhau.
+
+Không tự động sinh nội dung ngữ pháp mà không có cơ chế kiểm duyệt.
+
+---
+
+## 15. Module Kanji Learning
+
+Mỗi Kanji cần có:
+
+- Ký tự.
+- Âm On.
+- Âm Kun.
+- Nghĩa.
+- Bộ thủ.
+- Số nét.
+- Thứ tự nét nếu có dữ liệu hợp lệ.
+- Từ ghép.
+- Ví dụ.
+- Cấp độ.
+- Audio nếu có.
+
+Chức năng:
+
+- Học Kanji theo cấp độ.
+- Học theo bộ thủ.
+- Tra cứu.
+- Flashcard.
+- Nhận diện Kanji.
+- Kiểm tra cách đọc.
+- Kiểm tra ý nghĩa.
+- Luyện viết nếu có hỗ trợ canvas hoặc cơ chế nhập liệu phù hợp.
+
+Không hiển thị thứ tự nét giả hoặc dữ liệu bộ thủ không được xác minh.
+
+---
+
+## 16. Listening – Reading – Writing – Speaking
+
+### Listening
+
+- Audio theo cấp độ.
+- Nghe từng câu.
+- Nghe toàn bài.
+- Câu hỏi trắc nghiệm.
+- Điền nội dung nghe được.
+- Hiển thị transcript khi hoàn thành hoặc theo chế độ học.
+- Tua và phát lại.
+
+### Reading
+
+- Đoạn văn theo cấp độ.
+- Bài đọc theo chủ đề.
+- Từ vựng quan trọng.
+- Câu hỏi đọc hiểu.
+- Giải thích đáp án.
+- Thống kê thời gian đọc.
+
+### Writing
+
+- Nhập câu tiếng Nhật.
+- Viết đoạn văn.
+- Luyện sắp xếp câu.
+- Kiểm tra cấu trúc.
+- Nhận phản hồi theo tiêu chí.
+
+### Speaking
+
+- Luyện phát âm.
+- Ghi âm bằng microphone khi người dùng cấp quyền.
+- Nghe lại bản ghi.
+- Nhận phản hồi nếu có tích hợp công nghệ nhận diện giọng nói.
+
+Nếu chưa tích hợp được đánh giá phát âm đáng tin cậy, phải thông báo giới hạn thay vì chấm điểm giả.
+
+---
+
+# PHẦN VI. AI TUTOR
+
+## 17. Trợ lý học tiếng Nhật bằng AI
+
+Xây dựng AI Tutor hỗ trợ người học trong quá trình học.
+
+Chức năng:
+
+- Giải thích ngữ pháp.
+- Giải nghĩa từ vựng.
+- Phân tích câu tiếng Nhật.
+- Giải thích Kanji.
+- Phân biệt từ gần nghĩa.
+- Tạo ví dụ.
+- Giải thích đáp án.
+- Hỗ trợ luyện dịch.
+- Gợi ý phương pháp học.
+- Cá nhân hóa bài tập.
+
+### Nguyên tắc AI Tutor
+
+AI phải:
+
+- Giải thích bằng tiếng Việt dễ hiểu.
+- Cung cấp ví dụ tiếng Nhật chính xác.
+- Phân biệt trình độ N5–N1.
+- Không khẳng định thông tin chưa xác minh.
+- Không tự bịa nguồn giáo trình.
+- Không đưa đáp án sai một cách chắc chắn.
+- Giải thích vì sao đáp án đúng.
+- Giải thích vì sao đáp án khác sai.
+
+### Chế độ trả lời
+
+1. Giải thích ngắn.
+2. Giải thích chi tiết.
+3. Phân tích từng thành phần.
+4. So sánh ngữ pháp.
+5. Ví dụ thực tế.
+6. Bài tập bổ sung.
+
+### AI Context
+
+Nếu có thể, AI Tutor phải sử dụng dữ liệu bài học và nội dung đã được kiểm duyệt của HUST Nihongo làm ngữ cảnh.
+
+Không cho phép AI tự truy cập hoặc đọc dữ liệu cá nhân của người dùng khác.
+
+API key phải được quản lý ở backend, không được để lộ ở frontend.
+
+Phải có giới hạn sử dụng, xử lý lỗi và theo dõi chi phí AI.
+
+---
+
+# PHẦN VII. HỆ THỐNG ÔN TẬP THÔNG MINH
+
+## 18. Spaced Repetition System
+
+Xây dựng hệ thống ôn tập thông minh theo phương pháp Spaced Repetition.
+
+Có thể sử dụng FSRS hoặc thuật toán phù hợp đã được lựa chọn và kiểm thử.
+
+Mỗi kiến thức cần có:
+
+- User ID.
+- Item ID.
+- Lịch sử trả lời.
+- Số lần đúng.
+- Số lần sai.
+- Mức độ ghi nhớ.
+- Ngày học gần nhất.
+- Ngày ôn tiếp theo.
+- Trạng thái.
+
+Các trạng thái:
+
+- New.
+- Learning.
+- Review.
+- Relearning.
+- Mastered.
+
+### Smart Review Dashboard
+
+Hiển thị:
+
+- Số từ cần ôn hôm nay.
+- Số Kanji cần ôn.
+- Số ngữ pháp cần ôn.
+- Kiến thức đã quá hạn.
+- Kiến thức mới.
+- Dự kiến thời gian ôn.
+
+Không được chỉ lấy danh sách từ ngẫu nhiên rồi gọi là ôn tập thông minh.
+
+Tiến độ ôn tập phải được lưu ở backend và đồng bộ giữa các thiết bị.
+
+---
+
+# PHẦN VIII. GAMIFICATION VÀ DAILY STREAK
+
+## 19. Hệ thống XP
+
+Người dùng nhận XP từ các hoạt động hợp lệ:
+
+- Hoàn thành bài học.
+- Học từ vựng.
+- Hoàn thành bài kiểm tra.
+- Chơi game.
+- Ôn tập.
+- Hoàn thành mục tiêu ngày.
+- Duy trì Streak.
+
+Mỗi hoạt động phải có quy tắc tính XP rõ ràng.
+
+Không được cho phép người dùng tự gửi giá trị XP từ frontend để cộng điểm.
+
+Backend phải xác minh kết quả và thực hiện ghi nhận.
+
+Có lịch sử giao dịch XP.
+
+## 20. Hệ thống Coin
+
+Coin có thể được dùng để:
+
+- Mở khóa vật phẩm.
+- Mua Streak Freeze.
+- Mở khóa giao diện nếu được thiết kế.
+- Nhận vật phẩm trang trí.
+- Đổi phần thưởng trong hệ thống.
+
+Phải có lịch sử cộng và trừ Coin.
+
+Không được để số dư Coin âm hoặc ghi nhận giao dịch trùng.
+
+## 21. Badge và Achievement
+
+Thiết kế hệ thống thành tích:
+
+- First Lesson.
+- First Vocabulary.
+- First Game.
+- 7-Day Learner.
+- 30-Day Learner.
+- Vocabulary Master.
+- Kanji Master.
+- Grammar Master.
+- Listening Expert.
+- JLPT Challenger.
+- Perfect Quiz.
+- Consistency Master.
+
+Mỗi thành tích phải có:
+
+- Tên.
+- Mô tả.
+- Icon.
+- Điều kiện mở khóa.
+- Phần thưởng.
+- Trạng thái.
+- Ngày nhận.
+
+## 22. Daily Streak
+
+Daily Streak là hệ thống khuyến khích duy trì thói quen học tiếng Nhật.
+
+### Điều kiện ghi nhận
+
+Không cộng Streak khi chỉ mở website, đăng nhập hoặc xem dashboard.
+
+Phải hoàn thành ít nhất một hoạt động học hợp lệ theo quy định sản phẩm, chẳng hạn:
+
+- Hoàn thành bài học.
+- Hoàn thành phiên học từ vựng đạt điều kiện tối thiểu.
+- Hoàn thành bài ôn tập.
+- Hoàn thành bài kiểm tra hợp lệ.
+
+Điều kiện cụ thể phải được cấu hình thống nhất ở backend.
+
+### Giao diện Streak
+
+Hiển thị:
+
+- Streak hiện tại.
+- Ngày Streak cao nhất.
+- Lịch hoạt động.
+- Ngày đã hoàn thành.
+- Ngày chưa hoàn thành.
+- Ngày hiện tại.
+- Mốc tiếp theo.
+- Phần thưởng tiếp theo.
+
+### Milestone Rewards
+
+| Mốc Streak | Phần thưởng |
+|---|---|
+| 1 ngày | First Step Badge |
+| 3 ngày | 30 XP |
+| 7 ngày | Weekly Warrior |
+| 14 ngày | 100 XP |
+| 30 ngày | Consistency Master |
+| 60 ngày | 250 XP |
+| 100 ngày | Legendary Learner |
+| 180 ngày | 500 XP |
+| 365 ngày | Eternal Learner |
+
+Các phần thưởng trên là cấu hình mặc định có thể điều chỉnh qua Admin CMS.
+
+### Streak Engine
+
+Phải xử lý:
+
+- Múi giờ người dùng.
+- Ngày chuyển tiếp.
+- Học trên nhiều thiết bị.
+- Gửi request trùng.
+- Retry API.
+- Hai hoạt động xảy ra đồng thời.
+- Khôi phục dữ liệu.
+- Lịch sử Streak.
+- Mốc phần thưởng.
+
+Backend phải dùng transaction và cơ chế chống ghi nhận trùng.
+
+Nếu có Streak Freeze, phải có quy tắc sử dụng, thời hạn và lịch sử giao dịch rõ ràng.
+
+Không được tự động khôi phục Streak khi không đủ điều kiện.
+
+---
+
+# PHẦN IX. LEARNING ANALYTICS
+
+## 23. Thống kê học tập cá nhân
+
+Dashboard thống kê:
+
+- Tổng thời gian học.
+- Tổng số ngày học.
+- Streak hiện tại.
+- Streak cao nhất.
+- Tổng XP.
+- Tổng từ vựng đã học.
+- Tổng Kanji đã học.
+- Tổng ngữ pháp đã học.
+- Số bài kiểm tra đã làm.
+- Tỷ lệ chính xác.
+- Tiến độ theo JLPT.
+
+Biểu đồ:
+
+- Learning Activity.
+- Weekly Progress.
+- Monthly Progress.
+- Vocabulary Growth.
+- Grammar Progress.
+- Kanji Progress.
+- JLPT Readiness.
+
+Các biểu đồ phải được tạo từ dữ liệu thực.
+
+Không tự tạo số liệu ngẫu nhiên để hiển thị trên dashboard production.
+
+## 24. Lịch sử học tập
+
+Cho phép người dùng xem:
+
+- Ngày học.
+- Bài học.
+- Hoạt động.
+- Điểm số.
+- Thời gian.
+- XP nhận được.
+- Kết quả.
+- Trạng thái hoàn thành.
+
+Có bộ lọc theo:
+
+- Thời gian.
+- Cấp độ.
+- Loại hoạt động.
+- Kết quả.
+
+---
+
+# PHẦN X. JLPT MOCK TEST
+
+## 25. Hệ thống thi thử
+
+Xây dựng hệ thống làm bài thi thử theo cấu trúc cấp độ N5–N1.
+
+Các phần có thể bao gồm:
+
+- Language Knowledge.
+- Vocabulary.
+- Grammar.
+- Reading.
+- Listening.
+
+Cần cấu hình theo định dạng bài thi và thông tin JLPT được xác minh cho từng cấp độ.
+
+### Giao diện làm bài
+
+- Bộ đếm thời gian.
+- Danh sách câu hỏi.
+- Điều hướng câu hỏi.
+- Đánh dấu câu cần xem lại.
+- Lưu câu trả lời.
+- Nộp bài.
+- Cảnh báo trước khi hết giờ.
+- Khôi phục phiên làm bài khi tải lại trang nếu chính sách bài thi cho phép.
+
+### Sau khi nộp
+
+Hiển thị:
+
+- Kết quả.
+- Số câu đúng.
+- Số câu sai.
+- Tỷ lệ chính xác.
+- Thời gian làm bài.
+- Phân tích theo kỹ năng.
+- Giải thích đáp án.
+- Đề xuất nội dung cần ôn.
+
+Không tự khẳng định điểm mô phỏng là điểm JLPT chính thức.
+
+Nếu sử dụng hệ thống quy đổi điểm, phải nêu rõ đây là điểm ước lượng và công thức được sử dụng.
+
+---
+
+# PHẦN XI. TÍNH NĂNG WEB ĐẶC THÙ
+
+## 26. Tìm kiếm toàn hệ thống
+
+Xây dựng Global Search.
+
+Có thể tìm:
+
+- Từ vựng.
+- Kanji.
+- Ngữ pháp.
+- Bài học.
+- Khóa học.
+- Bài kiểm tra.
+
+Yêu cầu:
+
+- Tìm kiếm nhanh.
+- Debounce.
+- Gợi ý kết quả.
+- Phân loại kết quả.
+- Highlight từ khóa.
+- Empty state.
+- Xử lý lỗi.
+
+Không truy vấn toàn bộ database ở mỗi lần gõ phím.
+
+## 27. URL và Routing
+
+Mỗi trang cần có URL hợp lý.
+
+Ví dụ:
+
+- `/`
+- `/login`
+- `/register`
+- `/dashboard`
+- `/courses`
+- `/courses/n5`
+- `/courses/n4`
+- `/vocabulary`
+- `/grammar`
+- `/kanji`
+- `/listening`
+- `/reading`
+- `/speaking`
+- `/games`
+- `/review`
+- `/jlpt/mock-tests`
+- `/achievements`
+- `/profile`
+- `/settings`
+- `/admin`
+
+Đây là cấu trúc đề xuất, có thể điều chỉnh theo kiến trúc thực tế.
+
+Yêu cầu:
+
+- Route protection.
+- Phân quyền.
+- Deep linking.
+- Browser Back/Forward.
+- Refresh không gây lỗi.
+- Không truy cập được trang quản trị khi không có quyền.
+
+## 28. PWA – Progressive Web App
+
+Nếu phù hợp với kiến trúc và mục tiêu sản phẩm, hỗ trợ PWA để người dùng có thể:
+
+- Cài đặt ứng dụng từ trình duyệt.
+- Mở giao diện dạng app.
+- Sử dụng một số nội dung đã cache khi offline.
+- Nhận thông báo khi được cấp quyền.
+
+Không được tuyên bố hỗ trợ offline cho chức năng chưa thực sự hoạt động offline.
+
+Cần thiết kế:
+
+- Web App Manifest.
+- Service Worker.
+- Cache Strategy.
+- Offline Fallback.
+- Update Strategy.
+
+Không cache dữ liệu nhạy cảm hoặc dữ liệu tài khoản một cách thiếu an toàn.
+
+---
+
+# PHẦN XII. ADMIN CMS
+
+## 29. Tổng quan Admin Dashboard
+
+Xây dựng hệ thống quản trị độc lập.
+
+Admin có thể quản lý:
+
+- Người dùng.
+- Cấp độ JLPT.
+- Khóa học.
+- Bài học.
+- Từ vựng.
+- Ngữ pháp.
+- Kanji.
+- Audio.
+- Bài tập.
+- Trò chơi.
+- Bài kiểm tra.
+- Phần thưởng.
+- Thông báo.
+- AI Tutor.
+- Cấu hình hệ thống.
+
+## 30. Quản lý người dùng
+
+Hiển thị:
+
+- User ID.
+- Họ tên.
+- Email.
+- Ngày đăng ký.
+- Trình độ.
+- Tổng XP.
+- Streak.
+- Trạng thái tài khoản.
+
+Cho phép:
+
+- Tìm kiếm.
+- Lọc.
+- Xem chi tiết.
+- Khóa tài khoản.
+- Mở khóa.
+- Quản lý quyền.
+- Xem lịch sử hoạt động.
+
+Mọi thao tác nhạy cảm phải có xác nhận và audit log.
+
+Không được cho phép admin tùy ý xem mật khẩu người dùng.
+
+## 31. Quản lý giáo trình
+
+Admin có thể:
+
+- Tạo cấp độ.
+- Tạo khóa học.
+- Tạo chương.
+- Tạo bài học.
+- Thêm từ vựng.
+- Thêm ngữ pháp.
+- Thêm Kanji.
+- Upload audio.
+- Upload hình ảnh.
+- Tạo bài tập.
+- Chỉnh sửa nội dung.
+- Ẩn nội dung.
+- Xuất bản nội dung.
+
+### Content Workflow
+
+Mỗi nội dung có trạng thái:
+
+- Draft.
+- In Review.
+- Approved.
+- Published.
+- Archived.
+
+Không tự động xuất bản nội dung AI tạo ra khi chưa qua bước kiểm duyệt.
+
+Phải lưu người tạo, người sửa và lịch sử phiên bản.
+
+## 32. Quản lý phần thưởng
+
+Admin có thể cấu hình:
+
+- XP.
+- Coin.
+- Badge.
+- Achievement.
+- Streak Milestones.
+- Streak Freeze.
+- Daily Challenges.
+
+Mọi thay đổi cấu hình phải có validation và audit log.
+
+## 33. Analytics Admin
+
+Thống kê:
+
+- Tổng tài khoản.
+- Người dùng hoạt động.
+- Người dùng mới.
+- Tỷ lệ hoàn thành bài học.
+- Tổng số bài học.
+- Nội dung phổ biến.
+- Tỷ lệ quay lại.
+- Streak Distribution.
+- Game Performance.
+- JLPT Mock Test Performance.
+
+Có bộ lọc theo ngày, tuần, tháng và cấp độ.
+
+Không tạo dữ liệu giả.
+
+---
+
+# PHẦN XIII. THÔNG BÁO VÀ NHẮC NHỞ
+
+## 34. Notification Center
+
+Xây dựng trung tâm thông báo.
+
+Các loại:
+
+- Nhắc học hằng ngày.
+- Nhắc ôn tập.
+- Streak Reminder.
+- Milestone Achieved.
+- Reward Received.
+- New Lesson.
+- New Challenge.
+- System Announcement.
+
+Cho phép:
+
+- Đọc thông báo.
+- Đánh dấu đã đọc.
+- Xóa thông báo nếu chính sách cho phép.
+- Xem lịch sử.
+- Cấu hình tùy chọn thông báo.
+
+### Email
+
+Nếu có tích hợp email:
+
+- Xác minh tài khoản.
+- Đặt lại mật khẩu.
+- Thông báo quan trọng.
+- Nhắc học theo tùy chọn.
+
+Không gửi thông báo quá mức hoặc không có sự đồng ý phù hợp.
+
+---
+
+# PHẦN XIV. ANIMATION VÀ TRẢI NGHIỆM
+
+## 35. Animation System
+
+Xây dựng hệ thống animation thống nhất.
+
+Các hiệu ứng cần có:
+
+- Page Transition.
+- Sidebar Transition.
+- Modal Animation.
+- Card Hover.
+- Button Feedback.
+- Progress Animation.
+- Flashcard Flip.
+- XP Counter.
+- Streak Celebration.
+- Badge Unlock.
+- Achievement Celebration.
+- Game Result Animation.
+- Loading Skeleton.
+
+Yêu cầu:
+
+- Animation mượt.
+- Không gây lag.
+- Không ảnh hưởng khả năng đọc.
+- Không làm giảm hiệu năng trên thiết bị yếu.
+- Không lạm dụng hiệu ứng chuyển động.
+- Tôn trọng `prefers-reduced-motion`.
+
+Ưu tiên transform và opacity.
+
+Không sử dụng animation liên tục trên toàn bộ trang nếu không có mục đích.
+
+---
+
+# PHẦN XV. BẢO MẬT VÀ HIỆU NĂNG
+
+## 36. Security
+
+Phải kiểm tra và phòng chống các nguy cơ:
+
+- XSS.
+- CSRF khi phù hợp với cơ chế xác thực.
+- SQL Injection.
+- Broken Access Control.
+- IDOR.
+- Brute Force.
+- Credential Stuffing.
+- Session Hijacking.
+- Insecure Direct Object Reference.
+- Sensitive Data Exposure.
+- File Upload Vulnerabilities.
+- API Abuse.
+
+Yêu cầu:
+
+- Validate ở backend.
+- Sanitize dữ liệu phù hợp.
+- Rate Limiting.
+- Secure Cookie.
+- HTTPS.
+- Password Hashing.
+- Session Management.
+- Authorization.
+- Audit Log.
+- Secret Management.
+- Backup Strategy.
+
+Không lưu secret trong frontend.
+
+Không dựa vào việc ẩn giao diện để bảo vệ API.
+
+## 37. Performance
+
+Mục tiêu tối ưu:
+
+- Tải trang nhanh.
+- Điều hướng mượt.
+- Hạn chế tải JavaScript không cần thiết.
+- Tối ưu hình ảnh.
+- Lazy Loading.
+- Code Splitting.
+- Caching.
+- Pagination.
+- Debounced Search.
+- Tối ưu truy vấn database.
+- Giảm API request thừa.
+
+Kiểm tra Core Web Vitals:
+
+- LCP.
+- INP.
+- CLS.
+
+Mục tiêu tham khảo cho trải nghiệm tốt ở phân vị 75:
+
+- LCP ≤ 2.5 giây.
+- INP ≤ 200 ms.
+- CLS ≤ 0.1.
+
+Không được tuyên bố đạt chỉ tiêu khi chưa đo bằng dữ liệu thực tế.
+
+## 38. Khả năng mở rộng
+
+Thiết kế hệ thống có khả năng mở rộng:
+
+- Nhiều người dùng đồng thời.
+- Nhiều cấp độ.
+- Nhiều khóa học.
+- Dữ liệu từ vựng lớn.
+- Nhiều bài kiểm tra.
+- Nhiều phiên học.
+- Nhiều tác vụ nền.
+
+Không tối ưu quá mức khi chưa có bằng chứng về bottleneck.
+
+Ưu tiên kiến trúc đơn giản, dễ bảo trì, sau đó mở rộng theo nhu cầu thực tế.
+
+---
+
+# PHẦN XVI. DATABASE VÀ DATA MODEL
+
+## 39. Các thực thể dữ liệu chính
+
+Thiết kế database hợp lý, có quan hệ rõ ràng.
+
+Các bảng hoặc thực thể đề xuất:
+
+### Authentication
+- users
+- user_profiles
+- user_sessions
+- password_reset_tokens
+- email_verifications
+- roles
+- permissions
+
+### Curriculum
+- jlpt_levels
+- courses
+- chapters
+- lessons
+- lesson_sections
+- learning_materials
+
+### Vocabulary
+- vocabulary
+- vocabulary_examples
+- vocabulary_audio
+- user_vocabulary_progress
+- user_favorite_vocabulary
+
+### Grammar
+- grammar_points
+- grammar_examples
+- user_grammar_progress
+
+### Kanji
+- kanji
+- kanji_readings
+- kanji_examples
+- kanji_components
+- user_kanji_progress
+
+### Exercises
+- exercises
+- questions
+- question_options
+- quiz_attempts
+- quiz_answers
+
+### Games
+- games
+- game_sessions
+- game_results
+
+### Learning
+- learning_sessions
+- learning_history
+- learning_goals
+- review_schedules
+
+### Gamification
+- xp_transactions
+- coin_transactions
+- achievements
+- user_achievements
+- streak_records
+- streak_history
+- reward_claims
+
+### Notification
+- notifications
+- notification_preferences
+
+### Admin
+- audit_logs
+- content_versions
+- system_settings
+
+Đây là danh sách định hướng. Phải điều chỉnh theo nghiệp vụ và kiến trúc thực tế, tránh tạo bảng dư thừa.
+
+Yêu cầu database:
+
+- Primary Key.
+- Foreign Key.
+- Unique Constraint.
+- Index.
+- Validation.
+- Migration.
+- Transaction.
+- Soft Delete khi phù hợp.
+- Backup.
+- Data Integrity.
+
+---
+
+# PHẦN XVII. KIỂM THỬ
+
+## 40. Testing Strategy
+
+Không được coi tính năng hoàn thành chỉ vì giao diện hiển thị đúng.
+
+### Unit Test
+
+Kiểm tra:
+
+- Logic tính XP.
+- Logic Streak.
+- Logic Coin.
+- Logic SRS.
+- Logic kiểm tra đáp án.
+- Logic xác định tiến độ.
+- Logic tính kết quả JLPT.
+
+### Integration Test
+
+Kiểm tra:
+
+- Frontend – Backend.
+- Backend – Database.
+- Authentication.
+- API.
+- File Upload.
+- AI Service.
+- Notification.
+- Learning Engine.
+
+### End-to-End Test
+
+Các luồng bắt buộc:
+
+**Luồng 1: Đăng ký**
+
+1. Truy cập website.
+2. Mở trang đăng ký.
+3. Nhập thông tin.
+4. Xác minh nếu cần.
+5. Đăng nhập.
+6. Hoàn thiện hồ sơ.
+7. Truy cập dashboard.
+
+**Luồng 2: Học từ vựng**
+
+1. Đăng nhập.
+2. Chọn cấp độ.
+3. Chọn bài học.
+4. Học từ mới.
+5. Làm bài tập.
+6. Hoàn thành bài học.
+7. Kiểm tra tiến độ.
+8. Kiểm tra lịch sử.
+9. Kiểm tra XP.
+
+**Luồng 3: Daily Streak**
+
+1. Hoàn thành hoạt động học hợp lệ.
+2. Backend xác nhận.
+3. Streak được cập nhật.
+4. Dashboard hiển thị chính xác.
+5. Kiểm tra lịch sử.
+6. Kiểm tra mốc thưởng.
+7. Kiểm tra chống ghi nhận trùng.
+
+**Luồng 4: Vocabulary Game**
+
+1. Chọn game.
+2. Bắt đầu.
+3. Chơi.
+4. Trả lời đúng/sai.
+5. Kết thúc.
+6. Hiển thị kết quả.
+7. Lưu lịch sử.
+8. Cộng XP hợp lệ.
+
+**Luồng 5: Admin CMS**
+
+1. Admin đăng nhập.
+2. Tạo bài học.
+3. Thêm nội dung.
+4. Lưu bản nháp.
+5. Duyệt.
+6. Xuất bản.
+7. Kiểm tra hiển thị ở tài khoản người học.
+
+### Browser Testing
+
+Kiểm thử trên:
+
+- Chrome.
+- Edge.
+- Firefox.
+- Safari.
+
+### Responsive Testing
+
+Kiểm thử:
+
+- 360px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+- 1920px.
+
+Kiểm tra cả landscape và portrait khi phù hợp.
+
+---
+
+# PHẦN XVIII. TRIỂN KHAI VÀ VẬN HÀNH
+
+## 41. Production Deployment
+
+Chuẩn bị hệ thống triển khai thực tế.
+
+Bao gồm:
+
+- Production Environment.
+- Staging Environment.
+- Environment Variables.
+- HTTPS.
+- Domain.
+- Database Migration.
+- Database Backup.
+- Logging.
+- Error Monitoring.
+- Performance Monitoring.
+- CI/CD.
+- Rollback Strategy.
+
+Không đưa dữ liệu test vào production.
+
+Không để lộ biến môi trường hoặc secret.
+
+Không thực hiện migration phá hủy dữ liệu khi chưa có backup và kế hoạch khôi phục.
+
+## 42. SEO và khả năng truy cập
+
+Đối với public website:
+
+- Semantic HTML.
+- Meta Title.
+- Meta Description.
+- Open Graph.
+- Sitemap.
+- Robots.txt.
+- Canonical URL khi cần.
+- Structured Data phù hợp.
+
+Đối với toàn hệ thống:
+
+- Keyboard Navigation.
+- Accessible Labels.
+- Focus State.
+- Contrast.
+- Screen Reader Support.
+- Form Error Announcement.
+
+Các trang học cá nhân và quản trị cần được bảo vệ, không được index dữ liệu riêng tư.
+
+---
+
+# PHẦN XIX. QUY TRÌNH PHÁT TRIỂN BẮT BUỘC
+
+## 43. Không code lệch yêu cầu
+
+AI phải tuân thủ các nguyên tắc:
+
+1. Đọc yêu cầu trước khi code.
+2. Đọc source code trước khi sửa.
+3. Hiểu kiến trúc trước khi tạo module.
+4. Lập kế hoạch trước khi triển khai.
+5. Tái sử dụng component hiện có.
+6. Không tự ý đổi framework.
+7. Không tự ý đổi database.
+8. Không xóa chức năng cũ.
+9. Không tạo nút giả.
+10. Không dùng dữ liệu giả cho chức năng thực tế.
+11. Không bỏ qua validation.
+12. Không bỏ qua security.
+13. Không bỏ qua responsive.
+14. Không tuyên bố hoàn thành khi chưa kiểm thử.
+
+Nếu thiếu thông tin quan trọng, phải hỏi người dùng.
+
+Không được tự suy diễn rồi triển khai một nghiệp vụ khác với yêu cầu.
+
+## 44. Quy trình phát triển theo giai đoạn
+
+### PHASE 1 – FOUNDATION
+
+- Phân tích yêu cầu.
+- Thiết kế kiến trúc.
+- Thiết kế database.
+- Thiết lập frontend.
+- Thiết lập backend.
+- Thiết lập authentication.
+- Thiết kế Design System.
+- Thiết lập routing.
+
+### PHASE 2 – CORE LEARNING
+
+- Dashboard.
+- JLPT Curriculum.
+- Vocabulary.
+- Grammar.
+- Kanji.
+- Learning Progress.
+- SRS.
+
+### PHASE 3 – INTERACTIVE LEARNING
+
+- Game Center.
+- Listening.
+- Reading.
+- Writing.
+- Speaking.
+- JLPT Mock Test.
+
+### PHASE 4 – GAMIFICATION
+
+- XP.
+- Coin.
+- Badge.
+- Achievement.
+- Daily Streak.
+- Milestone Rewards.
+- Daily Challenge.
+
+### PHASE 5 – AI FEATURES
+
+- AI Tutor.
+- Personalized Learning.
+- Smart Recommendations.
+- Learning Analytics.
+
+### PHASE 6 – ADMIN CMS
+
+- User Management.
+- Curriculum Management.
+- Vocabulary Management.
+- Grammar Management.
+- Kanji Management.
+- Exercise Management.
+- Reward Management.
+- Analytics.
+
+### PHASE 7 – OPTIMIZATION
+
+- Performance.
+- Security.
+- Responsive.
+- Accessibility.
+- SEO.
+- Browser Compatibility.
+
+### PHASE 8 – TESTING & DEPLOYMENT
+
+- Unit Test.
+- Integration Test.
+- E2E Test.
+- Regression Test.
+- Staging.
+- Production.
+- Monitoring.
+
+Không được bỏ qua các giai đoạn quan trọng để chạy theo việc tạo giao diện nhanh.
+
+---
+
+# PHẦN XX. TIÊU CHUẨN BÀN GIAO
+
+## 45. Definition of Done
+
+Một module chỉ được coi là hoàn thành khi:
+
+- Có giao diện đầy đủ.
+- Có logic nghiệp vụ.
+- Có backend nếu cần.
+- Có database nếu cần.
+- Có validation.
+- Có loading state.
+- Có error state.
+- Có success state.
+- Responsive.
+- Có phân quyền nếu cần.
+- Có kiểm thử.
+- Không làm hỏng module liên quan.
+- Có tài liệu kỹ thuật cần thiết.
+
+Phân biệt rõ:
+
+- UI Complete.
+- Frontend Complete.
+- Backend Complete.
+- Integration Complete.
+- Tested.
+- Production Ready.
+
+Không được đánh đồng giao diện demo với sản phẩm hoàn chỉnh.
+
+## 46. Báo cáo tiến độ
+
+Sau mỗi giai đoạn, báo cáo:
+
+1. Nội dung đã hoàn thành.
+2. Module đã triển khai.
+3. File đã tạo.
+4. File đã chỉnh sửa.
+5. Database đã thay đổi.
+6. API đã tạo hoặc cập nhật.
+7. Kết quả kiểm thử.
+8. Lỗi còn tồn tại.
+9. Những phần chưa hoàn thành.
+10. Kế hoạch tiếp theo.
+
+Mọi kết quả kiểm thử phải trung thực.
+
+Nếu không chạy được test, ghi rõ NOT RUN và nguyên nhân.
+
+---
+
+# PHẦN XXI. YÊU CẦU THỰC THI ĐẦU TIÊN
+
+Trước khi bắt đầu code, hãy thực hiện các bước sau:
+
+**BƯỚC 1:** Kiểm tra toàn bộ cấu trúc source code hiện tại.
+
+**BƯỚC 2:** Đọc các file cấu hình, package, routing, database, API và component quan trọng.
+
+**BƯỚC 3:** Xác định công nghệ hiện tại.
+
+**BƯỚC 4:** Đánh giá những module đã hoàn thành và chưa hoàn thành.
+
+**BƯỚC 5:** Đối chiếu source code với toàn bộ đặc tả HUST Nihongo.
+
+**BƯỚC 6:** Lập kế hoạch triển khai chi tiết theo từng phase.
+
+**BƯỚC 7:** Chỉ ra các rủi ro về kiến trúc, dữ liệu, bảo mật và trải nghiệm người dùng.
+
+**ĐẶC BIỆT:**
+
+Ở bước đầu tiên, chỉ phân tích và báo cáo. Không tự ý sửa code, xóa file, thay đổi kiến trúc hoặc thực hiện migration.
+
+Chỉ bắt đầu triển khai khi đã xác định rõ phạm vi và người dùng yêu cầu thực hiện.
+
+---
+
+# TUYÊN BỐ SẢN PHẨM
+
+HUST NIHONGO không phải một website học từ vựng thông thường.
+
+Đây là một hệ sinh thái EdTech toàn diện, kết hợp:
+
+- Structured Japanese Curriculum.
+- JLPT N5–N1 Learning Path.
+- Interactive Vocabulary Games.
+- Smart Spaced Repetition.
+- AI Japanese Tutor.
+- Gamified Learning.
+- Daily Streak.
+- Achievement System.
+- Learning Analytics.
+- Online JLPT Mock Tests.
+- Admin Content Management.
+
+Hãy xây dựng sản phẩm với tư duy của một nền tảng giáo dục trực tuyến thực tế: giao diện đẹp, trải nghiệm học tập tốt, nội dung chính xác, dữ liệu nhất quán, bảo mật và có khả năng phát triển lâu dài.
+
+**HUST NIHONGO — Learn Smarter, Practice Better, Master Japanese.**
+
+**Code by: Cuongdev1108**

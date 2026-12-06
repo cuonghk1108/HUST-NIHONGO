@@ -1,0 +1,24 @@
+{
+  "name": "HUST Nihongo — Học Tiếng Nhật N5–N1",
+  "short_name": "HUST Nihongo",
+  "description": "Nền tảng EdTech học tiếng Nhật N5–N1. Code by: Cuongdev1108",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C8102E",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

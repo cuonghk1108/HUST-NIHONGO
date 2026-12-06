@@ -1,0 +1,6 @@
+{
+  "name": "HUST Nihongo",
+  "description": "Nền tảng học tiếng Nhật toàn diện từ JLPT N5 đến N1 với lộ trình chuẩn hóa, ôn tập SRS, 10 trò chơi từ vựng, thi thử JLPT, AI Tutor và Admin CMS.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
